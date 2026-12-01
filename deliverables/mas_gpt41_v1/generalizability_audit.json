@@ -1,0 +1,51 @@
+{
+ "normalization": "Exact match after case-folding and whitespace normalization. Full conversation includes roles and turn boundaries.",
+ "interpretation": "Exact overlap is a descriptive reuse diagnostic, not proof of leakage or campaign identity. A lack of exact overlap does not establish template/campaign independence.",
+ "fitting_calls": 1018,
+ "fitting_date_min": "2024-08-01",
+ "fitting_date_max": "2026-02-14",
+ "groups": {
+  "dev": {
+   "calls": 80,
+   "date_min": "2024-09-18",
+   "date_max": "2026-01-13",
+   "calls_on_a_date_also_in_fitting": 75,
+   "exact_full_conversation_overlap_calls": 0,
+   "exact_caller_text_overlap_calls": 1,
+   "caller_text_at_least_20_words_calls": 78,
+   "exact_caller_text_overlap_among_at_least_20_words": 1,
+   "duration_groups": {
+    "≤1m": 33,
+    "1-3m": 32,
+    "3-5m": 6,
+    "5-10m": 6,
+    "10-20m": 2,
+    ">20m": 1
+   },
+   "exact_caller_overlap_with_few_shot_library": 0,
+   "exact_caller_overlap_with_few_shot_library_at_least_20_words": 0
+  },
+  "test": {
+   "calls": 583,
+   "date_min": "2024-08-21",
+   "date_max": "2026-02-14",
+   "calls_on_a_date_also_in_fitting": 519,
+   "exact_full_conversation_overlap_calls": 0,
+   "exact_caller_text_overlap_calls": 10,
+   "caller_text_at_least_20_words_calls": 565,
+   "exact_caller_text_overlap_among_at_least_20_words": 9,
+   "duration_groups": {
+    "≤1m": 245,
+    "1-3m": 230,
+    "3-5m": 47,
+    "5-10m": 39,
+    "10-20m": 15,
+    ">20m": 7
+   },
+   "exact_caller_overlap_with_few_shot_library": 0,
+   "exact_caller_overlap_with_few_shot_library_at_least_20_words": 0
+  }
+ },
+ "few_shot_example_calls": 68,
+ "inference_note": "The new compact and MAS call-level requests do not include fitting examples; these overlap audits describe the reference pool and historical example library, not evidence that a model saw target gold."
+}

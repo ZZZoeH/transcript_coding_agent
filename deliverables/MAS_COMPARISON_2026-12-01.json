@@ -1,0 +1,4375 @@
+{
+ "selection": {
+  "mas": "specialist_judge",
+  "compute_control": "vote3",
+  "design_sha256": "260f878817c08971d9b7f6fd482809282a9507a5d281569572ab482fd5c0a3de",
+  "dev_summary_sha256": "e9e13267b58b7abd357423020ea64cb4c01a52c3990630132548f992b5358be8",
+  "rule": {
+   "primary": "Unweighted mean of six prespecified categorical kappas, used ONLY for architecture selection; report every field separately.",
+   "fields": [
+    "category",
+    "subcategory",
+    "hook_phase.consent",
+    "hook_phase.transfer.intent",
+    "hook_phase.transfer.success",
+    "hook_phase.caller_identification.name"
+   ],
+   "mas_candidates": [
+    "specialist_judge",
+    "debate"
+   ],
+   "compute_control_candidates": [
+    "vote3",
+    "self_refine3"
+   ],
+   "tie_break": "Fewer logical requests, then arm name.",
+   "test_arms": "historical adopted baseline, compact_single, selected MAS, selected compute control. Do not tune after test."
+  },
+  "scores": {
+   "adopted_baseline": 0.5545875309313006,
+   "compact_single": 0.6542515503542928,
+   "vote3": 0.6582197117099832,
+   "specialist_judge": 0.71777057950235,
+   "debate": 0.6941342258584804,
+   "self_refine3": 0.6497695244327779
+  },
+  "note": "Architecture comparison is frozen before new test inference. No per-field gold cherry-picking or post-test tuning."
+ },
+ "dev": {
+  "partition": "dev",
+  "calls": 80,
+  "design_sha256": "260f878817c08971d9b7f6fd482809282a9507a5d281569572ab482fd5c0a3de",
+  "exploratory": true,
+  "metrics": {
+   "adopted_baseline": {
+    "category": 0.5733333333333335,
+    "subcategory": 0.8366680277664353,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.3814432989690729,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.8933333333333332,
+    "hook_phase.transfer.success": 0.08829174664107486,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.5544554455445542,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6020761245674742
+   },
+   "compact_single": {
+    "category": 0.7022332506203475,
+    "subcategory": 0.8850574712643677,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.5778364116094982,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.9189189189189189,
+    "hook_phase.transfer.success": 0.33913043478260874,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.5023328149300157,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6
+   },
+   "vote3": {
+    "category": 0.7601918465227818,
+    "subcategory": 0.8850574712643677,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.4152046783625734,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.9189189189189189,
+    "hook_phase.transfer.success": 0.4289617486338797,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.5409836065573771,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6068965517241379
+   },
+   "specialist_judge": {
+    "category": 0.7409326424870466,
+    "subcategory": 0.9013563501849569,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.6491228070175442,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.9189189189189189,
+    "hook_phase.transfer.success": 0.4695431472081218,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.6267496111975118,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6180555555555555
+   },
+   "debate": {
+    "category": 0.7999999999999998,
+    "subcategory": 0.9013563501849569,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.6491228070175442,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.9189189189189189,
+    "hook_phase.transfer.success": 0.44999999999999996,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.4454072790294628,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6245614035087719
+   },
+   "self_refine3": {
+    "category": 0.7409326424870466,
+    "subcategory": 0.9013563501849569,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.5778364116094982,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.9189189189189189,
+    "hook_phase.transfer.success": 0.38165680473372776,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.3779160186625194,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6202090592334495
+   }
+  },
+  "paired_minus_adopted": {
+   "adopted_baseline": {
+    "category": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "subcategory": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "compact_single": {
+    "category": {
+     "difference": 0.128899917287014,
+     "ci95": [
+      0.0,
+      0.35
+     ]
+    },
+    "subcategory": {
+     "difference": 0.048389443497932394,
+     "ci95": [
+      -0.017,
+      0.121
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.19639311264042525,
+     "ci95": [
+      -0.381,
+      0.808
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.025585585585585657,
+     "ci95": [
+      0.0,
+      0.08
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.25083868814153387,
+     "ci95": [
+      -0.012,
+      0.511
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": -0.05212263061453848,
+     "ci95": [
+      -0.366,
+      0.185
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": -0.0020761245674741913,
+     "ci95": [
+      -0.056,
+      0.058
+     ]
+    }
+   },
+   "vote3": {
+    "category": {
+     "difference": 0.18685851318944835,
+     "ci95": [
+      0.0,
+      0.439
+     ]
+    },
+    "subcategory": {
+     "difference": 0.048389443497932394,
+     "ci95": [
+      -0.017,
+      0.121
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.03376137939350049,
+     "ci95": [
+      -0.422,
+      0.597
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.025585585585585657,
+     "ci95": [
+      0.0,
+      0.08
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.34067000199280484,
+     "ci95": [
+      0.099,
+      0.578
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": -0.013471838987177076,
+     "ci95": [
+      -0.337,
+      0.249
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.0048204271566637535,
+     "ci95": [
+      -0.041,
+      0.057
+     ]
+    }
+   },
+   "specialist_judge": {
+    "category": {
+     "difference": 0.16759930915371313,
+     "ci95": [
+      0.0,
+      0.38
+     ]
+    },
+    "subcategory": {
+     "difference": 0.06468832241852152,
+     "ci95": [
+      -0.0,
+      0.14
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.2676795080484713,
+     "ci95": [
+      -0.324,
+      0.851
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.025585585585585657,
+     "ci95": [
+      0.0,
+      0.08
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.3812514005670469,
+     "ci95": [
+      0.173,
+      0.597
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.07229416565295765,
+     "ci95": [
+      -0.184,
+      0.297
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.0159794309880813,
+     "ci95": [
+      -0.047,
+      0.087
+     ]
+    }
+   },
+   "debate": {
+    "category": {
+     "difference": 0.22666666666666635,
+     "ci95": [
+      0.043,
+      0.477
+     ]
+    },
+    "subcategory": {
+     "difference": 0.06468832241852152,
+     "ci95": [
+      -0.0,
+      0.14
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.2676795080484713,
+     "ci95": [
+      -0.324,
+      0.851
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.025585585585585657,
+     "ci95": [
+      0.0,
+      0.08
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.3617082533589251,
+     "ci95": [
+      0.128,
+      0.599
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": -0.10904816651509136,
+     "ci95": [
+      -0.461,
+      0.179
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.022485278941297704,
+     "ci95": [
+      -0.04,
+      0.094
+     ]
+    }
+   },
+   "self_refine3": {
+    "category": {
+     "difference": 0.16759930915371313,
+     "ci95": [
+      0.0,
+      0.38
+     ]
+    },
+    "subcategory": {
+     "difference": 0.06468832241852152,
+     "ci95": [
+      -0.0,
+      0.14
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.19639311264042525,
+     "ci95": [
+      -0.381,
+      0.808
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.025585585585585657,
+     "ci95": [
+      0.0,
+      0.08
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.2933650580926529,
+     "ci95": [
+      0.031,
+      0.565
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": -0.17653942688203478,
+     "ci95": [
+      -0.51,
+      0.105
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.01813293466597532,
+     "ci95": [
+      -0.038,
+      0.079
+     ]
+    }
+   }
+  },
+  "slices": {
+   "adopted_baseline": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.6323119777158774,
+      "subcategory": 0.8061104582843713,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7632653061224489,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.45
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.6515151515151514,
+      "subcategory": 0.81160409556314,
+      "hook_phase.consent": 0.6567164179104482,
+      "hook_phase.transfer.intent": 0.839080459770115,
+      "hook_phase.transfer.success": 0.06474820143884895,
+      "hook_phase.caller_identification.name": 0.4978165938864626
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.8729763387297632,
+      "hook_phase.consent": 0.3780487804878053,
+      "hook_phase.transfer.intent": 0.9051851851851852,
+      "hook_phase.transfer.success": 0.08829174664107486,
+      "hook_phase.caller_identification.name": 0.6679687500000001
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.12727272727272712,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.2258064516129032
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.8834951456310679,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.28888888888888886,
+      "subcategory": 0.8640226628895185,
+      "hook_phase.consent": 0.6521739130434783,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.0327272727272727,
+      "hook_phase.caller_identification.name": 0.6190476190476191
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 0.7666666666666668,
+      "subcategory": 0.8313253012048193,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.01818181818181818,
+      "hook_phase.caller_identification.name": 0.5333333333333332
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.33333333333333326
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 0.7837837837837838,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 0.7931034482758621,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.33333333333333326,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "compact_single": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.6323119777158774,
+      "subcategory": 0.8437869822485207,
+      "hook_phase.consent": 0.47619047619047644,
+      "hook_phase.transfer.intent": 0.8687782805429866,
+      "hook_phase.transfer.success": 0.6666666666666667,
+      "hook_phase.caller_identification.name": 0.7843137254901962
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.6515151515151514,
+      "subcategory": 0.842357779300891,
+      "hook_phase.consent": 0.6461538461538463,
+      "hook_phase.transfer.intent": 0.8885941644562333,
+      "hook_phase.transfer.success": 0.07142857142857136,
+      "hook_phase.caller_identification.name": 0.7278106508875741
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.8940149625935163,
+      "hook_phase.consent": 0.5736677115987461,
+      "hook_phase.transfer.intent": 0.9359359359359359,
+      "hook_phase.transfer.success": 0.33913043478260874,
+      "hook_phase.caller_identification.name": 0.5233644859813081
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.27272727272727276,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.4285714285714286
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.7499999999999999,
+      "subcategory": 1.0,
+      "hook_phase.consent": 0.6249999999999998,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.7192982456140351,
+      "subcategory": 0.9088319088319088,
+      "hook_phase.consent": 0.7837837837837838,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.23121387283236983,
+      "hook_phase.caller_identification.name": 0.7168141592920354
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 0.7666666666666668,
+      "subcategory": 0.8313253012048193,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.20000000000000007,
+      "hook_phase.caller_identification.name": 0.05405405405405412
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": -0.33333333333333337
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.5714285714285715,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "vote3": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.738095238095238,
+      "subcategory": 0.8437869822485207,
+      "hook_phase.consent": 0.47619047619047644,
+      "hook_phase.transfer.intent": 0.8687782805429866,
+      "hook_phase.transfer.success": 0.375,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.7535714285714287,
+      "subcategory": 0.842357779300891,
+      "hook_phase.consent": 0.6461538461538463,
+      "hook_phase.transfer.intent": 0.8885941644562333,
+      "hook_phase.transfer.success": 0.2571428571428571,
+      "hook_phase.caller_identification.name": 0.8456375838926176
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.8940149625935163,
+      "hook_phase.consent": 0.40972222222222265,
+      "hook_phase.transfer.intent": 0.9359359359359359,
+      "hook_phase.transfer.success": 0.4289617486338797,
+      "hook_phase.caller_identification.name": 0.5233644859813081
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.27272727272727276,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.6249999999999998
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.7499999999999999,
+      "subcategory": 1.0,
+      "hook_phase.consent": -0.09090909090909058,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.7192982456140351,
+      "subcategory": 0.9088319088319088,
+      "hook_phase.consent": 0.4666666666666667,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.4692737430167597,
+      "hook_phase.caller_identification.name": 0.6190476190476191
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 0.7666666666666668,
+      "subcategory": 0.8313253012048193,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.20000000000000007,
+      "hook_phase.caller_identification.name": 0.05405405405405412
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": -0.28571428571428586
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.5714285714285715,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "specialist_judge": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.6323119777158774,
+      "subcategory": 0.8437869822485207,
+      "hook_phase.consent": 0.47619047619047644,
+      "hook_phase.transfer.intent": 0.8687782805429866,
+      "hook_phase.transfer.success": 0.11764705882352945,
+      "hook_phase.caller_identification.name": 0.7843137254901962
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.6515151515151514,
+      "subcategory": 0.842357779300891,
+      "hook_phase.consent": 0.7889908256880735,
+      "hook_phase.transfer.intent": 0.8885941644562333,
+      "hook_phase.transfer.success": 0.5357142857142857,
+      "hook_phase.caller_identification.name": 0.7278106508875741
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.915053091817614,
+      "hook_phase.consent": 0.6458333333333338,
+      "hook_phase.transfer.intent": 0.9359359359359359,
+      "hook_phase.transfer.success": 0.4695431472081218,
+      "hook_phase.caller_identification.name": 0.6271929824561406
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.27272727272727276,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.6249999999999998
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.7499999999999999,
+      "subcategory": 1.0,
+      "hook_phase.consent": 0.6249999999999998,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.84,
+      "subcategory": 0.9542203147353362,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.5957446808510639,
+      "hook_phase.caller_identification.name": 0.6190476190476191
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.9141104294478528,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.20000000000000007,
+      "hook_phase.caller_identification.name": 0.43243243243243235
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.5714285714285715
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.5714285714285715,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "debate": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.738095238095238,
+      "subcategory": 0.8437869822485207,
+      "hook_phase.consent": 0.47619047619047644,
+      "hook_phase.transfer.intent": 0.8687782805429866,
+      "hook_phase.transfer.success": 0.11764705882352945,
+      "hook_phase.caller_identification.name": 0.4677419354838713
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.7535714285714287,
+      "subcategory": 0.842357779300891,
+      "hook_phase.consent": 0.7889908256880735,
+      "hook_phase.transfer.intent": 0.8885941644562333,
+      "hook_phase.transfer.success": 0.3809523809523811,
+      "hook_phase.caller_identification.name": 0.5369127516778527
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.915053091817614,
+      "hook_phase.consent": 0.6458333333333338,
+      "hook_phase.transfer.intent": 0.9359359359359359,
+      "hook_phase.transfer.success": 0.44999999999999996,
+      "hook_phase.caller_identification.name": 0.40500000000000014
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.27272727272727276,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.6249999999999998
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.7499999999999999,
+      "subcategory": 1.0,
+      "hook_phase.consent": 0.6249999999999998,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.84,
+      "subcategory": 0.9542203147353362,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.5824175824175823,
+      "hook_phase.caller_identification.name": 0.6190476190476191
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.9141104294478528,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.20000000000000007,
+      "hook_phase.caller_identification.name": 0.15151515151515166
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": -0.20000000000000007
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.5714285714285715,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "self_refine3": {
+    "duration:≤1m": {
+     "calls": 33,
+     "scores": {
+      "category": 0.6323119777158774,
+      "subcategory": 0.8437869822485207,
+      "hook_phase.consent": 0.47619047619047644,
+      "hook_phase.transfer.intent": 0.8687782805429866,
+      "hook_phase.transfer.success": 0.6666666666666667,
+      "hook_phase.caller_identification.name": 0.7843137254901962
+     }
+    },
+    "turns:1-10": {
+     "calls": 46,
+     "scores": {
+      "category": 0.6515151515151514,
+      "subcategory": 0.842357779300891,
+      "hook_phase.consent": 0.6461538461538463,
+      "hook_phase.transfer.intent": 0.8885941644562333,
+      "hook_phase.transfer.success": 0.07142857142857136,
+      "hook_phase.caller_identification.name": 0.7278106508875741
+     }
+    },
+    "category:telemarketing": {
+     "calls": 68,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.915053091817614,
+      "hook_phase.consent": 0.5736677115987461,
+      "hook_phase.transfer.intent": 0.9359359359359359,
+      "hook_phase.transfer.success": 0.38165680473372776,
+      "hook_phase.caller_identification.name": 0.3644859813084109
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 12,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.27272727272727276,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": 0.4285714285714286
+     }
+    },
+    "turns:11-20": {
+     "calls": 12,
+     "scores": {
+      "category": 0.7499999999999999,
+      "subcategory": 1.0,
+      "hook_phase.consent": 0.6249999999999998,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 1.0
+     }
+    },
+    "duration:1-3m": {
+     "calls": 32,
+     "scores": {
+      "category": 0.84,
+      "subcategory": 0.9542203147353362,
+      "hook_phase.consent": 0.7837837837837838,
+      "hook_phase.transfer.intent": 0.926829268292683,
+      "hook_phase.transfer.success": 0.3294117647058823,
+      "hook_phase.caller_identification.name": 0.4336283185840708
+     }
+    },
+    "turns:21-50": {
+     "calls": 14,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.9141104294478528,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.8311688311688313,
+      "hook_phase.transfer.success": 0.3249999999999999,
+      "hook_phase.caller_identification.name": -0.3243243243243244
+     }
+    },
+    "duration:3-5m": {
+     "calls": 6,
+     "scores": {
+      "category": 1.0,
+      "subcategory": 0.76,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.5714285714285715,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": -0.33333333333333337
+     }
+    },
+    "turns:>50": {
+     "calls": 8,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:5-10m": {
+     "calls": 6,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": 0.5714285714285715,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "duration:10-20m": {
+     "calls": 2,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    },
+    "duration:>20m": {
+     "calls": 1,
+     "scores": {
+      "category": null,
+      "subcategory": null,
+      "hook_phase.consent": null,
+      "hook_phase.transfer.intent": null,
+      "hook_phase.transfer.success": null,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   }
+  },
+  "study_usage": {
+   "recorded_usd": 11.148801999999995,
+   "recorded_responses": 800,
+   "tokens": 4829627,
+   "failed_stages": 66,
+   "sum_stage_seconds": 2492.3646366762696
+  },
+  "arm_usage": {
+   "compact_single": {
+    "recorded_usd": 1.2590299999999999,
+    "recorded_responses": 95,
+    "tokens": 545761,
+    "failed_stages": 10,
+    "sum_stage_seconds": 308.44076057884376
+   },
+   "vote3": {
+    "recorded_usd": 3.784883999999996,
+    "recorded_responses": 284,
+    "tokens": 1634010,
+    "failed_stages": 32,
+    "sum_stage_seconds": 909.7125364146195
+   },
+   "specialist_judge": {
+    "recorded_usd": 3.7176719999999976,
+    "recorded_responses": 274,
+    "tokens": 1608426,
+    "failed_stages": 24,
+    "sum_stage_seconds": 864.123127953615
+   },
+   "debate": {
+    "recorded_usd": 7.520515999999997,
+    "recorded_responses": 539,
+    "tokens": 3259366,
+    "failed_stages": 47,
+    "sum_stage_seconds": 1700.1886262961198
+   },
+   "self_refine3": {
+    "recorded_usd": 3.6612360000000024,
+    "recorded_responses": 270,
+    "tokens": 1585656,
+    "failed_stages": 23,
+    "sum_stage_seconds": 836.9574490003288
+   }
+  },
+  "review": {
+   "adopted_baseline": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 52,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 25,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "hook_phase.transfer.intent": 4,
+     "hook_phase.transfer.failure_reason": 19,
+     "hook_phase.transfer.success": 27,
+     "subcategory": 7,
+     "qualification_outcome": 12,
+     "category": 2,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 78,
+      "coverage": 0.975,
+      "accepted_reference_disagreements": 6,
+      "accepted_reference_disagreement_rate": 0.07692307692307693
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.0410958904109589
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04054054054054054
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 66,
+      "coverage": 0.8918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.045454545454545456
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 11,
+      "coverage": 0.2894736842105263,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.2727272727272727
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 8,
+      "accepted_reference_disagreement_rate": 0.10810810810810811
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "compact_single": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 31,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 46,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "subcategory": 2,
+     "hook_phase.transfer.failure_reason": 9,
+     "qualification_outcome": 5,
+     "hook_phase.transfer.success": 5,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "category": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 79,
+      "coverage": 0.9875,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06329113924050633
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 78,
+      "coverage": 0.975,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.0641025641025641
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 4,
+      "accepted_reference_disagreement_rate": 0.05405405405405406
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 68,
+      "coverage": 0.918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04411764705882353
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 29,
+      "coverage": 0.7631578947368421,
+      "accepted_reference_disagreements": 8,
+      "accepted_reference_disagreement_rate": 0.27586206896551724
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 7,
+      "accepted_reference_disagreement_rate": 0.0945945945945946
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "vote3": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 32,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 45,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "subcategory": 2,
+     "hook_phase.transfer.failure_reason": 11,
+     "qualification_outcome": 5,
+     "hook_phase.transfer.success": 4,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "category": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 79,
+      "coverage": 0.9875,
+      "accepted_reference_disagreements": 4,
+      "accepted_reference_disagreement_rate": 0.05063291139240506
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 78,
+      "coverage": 0.975,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.0641025641025641
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06756756756756757
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 68,
+      "coverage": 0.918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04411764705882353
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 29,
+      "coverage": 0.7631578947368421,
+      "accepted_reference_disagreements": 7,
+      "accepted_reference_disagreement_rate": 0.2413793103448276
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 6,
+      "accepted_reference_disagreement_rate": 0.08108108108108109
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "specialist_judge": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 30,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 47,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "subcategory": 1,
+     "hook_phase.transfer.failure_reason": 15,
+     "qualification_outcome": 4,
+     "hook_phase.transfer.success": 3,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 80,
+      "coverage": 1.0,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.0625
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 79,
+      "coverage": 0.9875,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06329113924050633
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04054054054054054
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 68,
+      "coverage": 0.918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04411764705882353
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 29,
+      "coverage": 0.7631578947368421,
+      "accepted_reference_disagreements": 7,
+      "accepted_reference_disagreement_rate": 0.2413793103448276
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06756756756756757
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "debate": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 29,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 48,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "subcategory": 1,
+     "hook_phase.transfer.failure_reason": 13,
+     "qualification_outcome": 4,
+     "hook_phase.transfer.success": 3,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 80,
+      "coverage": 1.0,
+      "accepted_reference_disagreements": 4,
+      "accepted_reference_disagreement_rate": 0.05
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 79,
+      "coverage": 0.9875,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06329113924050633
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04054054054054054
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 68,
+      "coverage": 0.918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04411764705882353
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 29,
+      "coverage": 0.7631578947368421,
+      "accepted_reference_disagreements": 7,
+      "accepted_reference_disagreement_rate": 0.2413793103448276
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 7,
+      "accepted_reference_disagreement_rate": 0.0945945945945946
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "self_refine3": {
+    "calls": 80,
+    "complete_call_review_required": 77,
+    "actionable_review_calls": 29,
+    "evidence_gap_calls": 71,
+    "evidence_gap_only_calls": 48,
+    "fully_unflagged_calls": 3,
+    "uncertainty_call_counts": {
+     "novelty": 24,
+     "hook_phase.caller_identification.organization": 1,
+     "hook_phase.execution": 74,
+     "subcategory": 1,
+     "hook_phase.transfer.failure_reason": 7,
+     "qualification_outcome": 4,
+     "caller_utterances.18.requested_info": 1,
+     "caller_utterances.16.requested_info": 1,
+     "hook_phase.only_greeting_turns": 1,
+     "hook_phase": 6,
+     "caller_utterances.32.requested_info": 1,
+     "hook_phase.transfer.success": 3,
+     "caller_utterances.50.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 80,
+      "coverage": 1.0,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.0625
+     },
+     "subcategory": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 79,
+      "coverage": 0.9875,
+      "accepted_reference_disagreements": 5,
+      "accepted_reference_disagreement_rate": 0.06329113924050633
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 4,
+      "coverage": 0.05,
+      "accepted_reference_disagreements": 2,
+      "accepted_reference_disagreement_rate": 0.5
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 4,
+      "accepted_reference_disagreement_rate": 0.05405405405405406
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 79,
+      "accepted_calls": 72,
+      "coverage": 0.9113924050632911,
+      "accepted_reference_disagreements": 23,
+      "accepted_reference_disagreement_rate": 0.3194444444444444
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 74,
+      "accepted_calls": 68,
+      "coverage": 0.918918918918919,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 0.04411764705882353
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 38,
+      "accepted_calls": 30,
+      "coverage": 0.7894736842105263,
+      "accepted_reference_disagreements": 8,
+      "accepted_reference_disagreement_rate": 0.26666666666666666
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 14,
+      "accepted_reference_disagreement_rate": 0.1891891891891892
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 74,
+      "coverage": 0.925,
+      "accepted_reference_disagreements": 9,
+      "accepted_reference_disagreement_rate": 0.12162162162162163
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 80,
+      "accepted_calls": 73,
+      "coverage": 0.9125,
+      "accepted_reference_disagreements": 20,
+      "accepted_reference_disagreement_rate": 0.273972602739726
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 11,
+      "accepted_calls": 3,
+      "coverage": 0.2727272727272727,
+      "accepted_reference_disagreements": 3,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   }
+  },
+  "novelty": {
+   "adopted_baseline": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   },
+   "compact_single": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   },
+   "vote3": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   },
+   "specialist_judge": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   },
+   "debate": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   },
+   "self_refine3": {
+    "groups": {
+     "known": {
+      "n": 80,
+      "flagged": 22,
+      "rate": 0.275,
+      "ci95": [
+       0.175,
+       0.375
+      ]
+     },
+     "withheld": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "naturally_unseen": {
+      "n": 0,
+      "flagged": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "topic_flagged": 22,
+    "organization_flagged": 4,
+    "all_flagged": 24,
+    "candidate_alias_matches": 14
+   }
+  },
+  "selection_kappa_means": {
+   "adopted_baseline": 0.5545875309313006,
+   "compact_single": 0.6542515503542928,
+   "vote3": 0.6582197117099832,
+   "specialist_judge": 0.71777057950235,
+   "debate": 0.6941342258584804,
+   "self_refine3": 0.6497695244327779
+  },
+  "scope": "Only bounded call-level fields can change. Four turn-label F1 metrics are locked by design."
+ },
+ "test": {
+  "partition": "test",
+  "calls": 583,
+  "design_sha256": "260f878817c08971d9b7f6fd482809282a9507a5d281569572ab482fd5c0a3de",
+  "exploratory": true,
+  "metrics": {
+   "adopted_baseline": {
+    "category": 0.5265542666777406,
+    "subcategory": 0.7504862645487917,
+    "hook_phase.execution": 0.010636093863299837,
+    "hook_phase.consent": 0.39558149228845413,
+    "hook_phase.only_greeting_turns": 0.4770920272347903,
+    "hook_phase.transfer.intent": 0.836577947833887,
+    "hook_phase.transfer.success": 0.06079895942137518,
+    "hook_phase.exists": 0.08492519369489712,
+    "hook_phase.caller_identification.name": 0.47179229535030714,
+    "hook_phase.caller_identification.organization": 0.4626712034998427,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5717579250720461,
+    "complementary_persuasion": 0.640457469621158,
+    "functional_states": 0.6660998937300744,
+    "requested_info": 0.677903608111667,
+    "hook_phase.qualification.question": 0.6330737517178195
+   },
+   "compact_single": {
+    "category": 0.5768463073852294,
+    "subcategory": 0.7715629132585591,
+    "hook_phase.execution": 0.010636093863299837,
+    "hook_phase.consent": 0.3883259204915401,
+    "hook_phase.only_greeting_turns": 0.4770920272347903,
+    "hook_phase.transfer.intent": 0.8795240632214527,
+    "hook_phase.transfer.success": 0.26665556295802806,
+    "hook_phase.exists": 0.08492519369489712,
+    "hook_phase.caller_identification.name": 0.5284074848776077,
+    "hook_phase.caller_identification.organization": 0.4626712034998427,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5717579250720461,
+    "complementary_persuasion": 0.640457469621158,
+    "functional_states": 0.6660998937300744,
+    "requested_info": 0.677903608111667,
+    "hook_phase.qualification.question": 0.6130088909686476
+   },
+   "specialist_judge": {
+    "category": 0.5838765857418845,
+    "subcategory": 0.771608457650536,
+    "hook_phase.execution": 0.010636093863299837,
+    "hook_phase.consent": 0.3883259204915401,
+    "hook_phase.only_greeting_turns": 0.4770920272347903,
+    "hook_phase.transfer.intent": 0.883282303380764,
+    "hook_phase.transfer.success": 0.25484046551411316,
+    "hook_phase.exists": 0.08492519369489712,
+    "hook_phase.caller_identification.name": 0.5462124392730763,
+    "hook_phase.caller_identification.organization": 0.4626712034998427,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5717579250720461,
+    "complementary_persuasion": 0.640457469621158,
+    "functional_states": 0.6660998937300744,
+    "requested_info": 0.677903608111667,
+    "hook_phase.qualification.question": 0.6283269961977186
+   },
+   "vote3": {
+    "category": 0.5906253306528412,
+    "subcategory": 0.7615541922290388,
+    "hook_phase.execution": 0.010636093863299837,
+    "hook_phase.consent": 0.3351368700995008,
+    "hook_phase.only_greeting_turns": 0.4770920272347903,
+    "hook_phase.transfer.intent": 0.8795240632214527,
+    "hook_phase.transfer.success": 0.2750270669941113,
+    "hook_phase.exists": 0.08492519369489712,
+    "hook_phase.caller_identification.name": 0.5324385225825417,
+    "hook_phase.caller_identification.organization": 0.4626712034998427,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5717579250720461,
+    "complementary_persuasion": 0.640457469621158,
+    "functional_states": 0.6660998937300744,
+    "requested_info": 0.677903608111667,
+    "hook_phase.qualification.question": 0.6204005589194224
+   }
+  },
+  "paired_minus_adopted": {
+   "adopted_baseline": {
+    "category": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "subcategory": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "compact_single": {
+    "category": {
+     "difference": 0.05029204070748872,
+     "ci95": [
+      -0.001,
+      0.105
+     ]
+    },
+    "subcategory": {
+     "difference": 0.02107664870976733,
+     "ci95": [
+      0.001,
+      0.041
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": -0.007255571796914051,
+     "ci95": [
+      -0.108,
+      0.108
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.042946115387565764,
+     "ci95": [
+      0.018,
+      0.071
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.2058566035366529,
+     "ci95": [
+      0.13,
+      0.289
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.05661518952730055,
+     "ci95": [
+      -0.028,
+      0.135
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": -0.02006486074917191,
+     "ci95": [
+      -0.039,
+      -0.0
+     ]
+    }
+   },
+   "specialist_judge": {
+    "category": {
+     "difference": 0.05732231906414387,
+     "ci95": [
+      0.003,
+      0.111
+     ]
+    },
+    "subcategory": {
+     "difference": 0.021122193101744235,
+     "ci95": [
+      0.0,
+      0.041
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": -0.007255571796914051,
+     "ci95": [
+      -0.11,
+      0.11
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.04670435554687702,
+     "ci95": [
+      0.021,
+      0.076
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.194041506092738,
+     "ci95": [
+      0.13,
+      0.267
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.07442014392276913,
+     "ci95": [
+      -0.021,
+      0.164
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": -0.004746755520100954,
+     "ci95": [
+      -0.027,
+      0.017
+     ]
+    }
+   },
+   "vote3": {
+    "category": {
+     "difference": 0.06407106397510054,
+     "ci95": [
+      0.012,
+      0.121
+     ]
+    },
+    "subcategory": {
+     "difference": 0.011067927680247003,
+     "ci95": [
+      -0.009,
+      0.031
+     ]
+    },
+    "hook_phase.consent": {
+     "difference": -0.0604446221889533,
+     "ci95": [
+      -0.141,
+      0.032
+     ]
+    },
+    "hook_phase.transfer.intent": {
+     "difference": 0.042946115387565764,
+     "ci95": [
+      0.018,
+      0.071
+     ]
+    },
+    "hook_phase.transfer.success": {
+     "difference": 0.2142281075727361,
+     "ci95": [
+      0.143,
+      0.289
+     ]
+    },
+    "hook_phase.caller_identification.name": {
+     "difference": 0.060646227232234506,
+     "ci95": [
+      -0.029,
+      0.142
+     ]
+    },
+    "hook_phase.qualification.question": {
+     "difference": -0.012673192798397181,
+     "ci95": [
+      -0.029,
+      0.004
+     ]
+    }
+   }
+  },
+  "slices": {
+   "adopted_baseline": {
+    "duration:≤1m": {
+     "calls": 245,
+     "scores": {
+      "category": 0.5256334708308779,
+      "subcategory": 0.6898675584273273,
+      "hook_phase.consent": 0.32957110609480755,
+      "hook_phase.transfer.intent": 0.7921610931319668,
+      "hook_phase.transfer.success": 0.021012416427889213,
+      "hook_phase.caller_identification.name": 0.7089297886843902
+     }
+    },
+    "turns:1-10": {
+     "calls": 320,
+     "scores": {
+      "category": 0.5842130907909695,
+      "subcategory": 0.7347498686591558,
+      "hook_phase.consent": 0.23471121177802917,
+      "hook_phase.transfer.intent": 0.8104924469651524,
+      "hook_phase.transfer.success": 0.03634305835010061,
+      "hook_phase.caller_identification.name": 0.6102513381428902
+     }
+    },
+    "category:telemarketing": {
+     "calls": 463,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.7773853477853098,
+      "hook_phase.consent": 0.4029263687853996,
+      "hook_phase.transfer.intent": 0.84286062324201,
+      "hook_phase.transfer.success": 0.061788762446657194,
+      "hook_phase.caller_identification.name": 0.4170247595661958
+     }
+    },
+    "category:vishing_co": {
+     "calls": 25,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.60801393728223,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7441860465116279,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.5928338762214984
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 95,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.4481605351170569,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.610673665791776,
+      "hook_phase.transfer.success": 0.007633587786259545,
+      "hook_phase.caller_identification.name": 0.46392583635630796
+     }
+    },
+    "turns:11-20": {
+     "calls": 124,
+     "scores": {
+      "category": 0.4107438016528927,
+      "subcategory": 0.7297423523001478,
+      "hook_phase.consent": 0.5461254612546121,
+      "hook_phase.transfer.intent": 0.8588661037394452,
+      "hook_phase.transfer.success": 0.039848197343453524,
+      "hook_phase.caller_identification.name": 0.5212355212355207
+     }
+    },
+    "duration:1-3m": {
+     "calls": 230,
+     "scores": {
+      "category": 0.5262310910846476,
+      "subcategory": 0.7883674754225386,
+      "hook_phase.consent": 0.4003808616995954,
+      "hook_phase.transfer.intent": 0.8435517970401691,
+      "hook_phase.transfer.success": 0.03657575279836039,
+      "hook_phase.caller_identification.name": 0.35192051015868314
+     }
+    },
+    "turns:21-50": {
+     "calls": 83,
+     "scores": {
+      "category": 0.36287508722958817,
+      "subcategory": 0.8491457651762994,
+      "hook_phase.consent": 0.5354477611940297,
+      "hook_phase.transfer.intent": 0.7761092150170649,
+      "hook_phase.transfer.success": -0.011254019292604493,
+      "hook_phase.caller_identification.name": 0.3285625388923462
+     }
+    },
+    "duration:3-5m": {
+     "calls": 47,
+     "scores": {
+      "category": 0.2443729903536974,
+      "subcategory": 0.792494481236203,
+      "hook_phase.consent": 0.4291497975708505,
+      "hook_phase.transfer.intent": 0.5414847161572053,
+      "hook_phase.transfer.success": 0.05263157894736847,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "turns:>50": {
+     "calls": 56,
+     "scores": {
+      "category": 0.5346260387811638,
+      "subcategory": 0.7032551097653293,
+      "hook_phase.consent": 0.3411764705882356,
+      "hook_phase.transfer.intent": 0.7371900826446282,
+      "hook_phase.transfer.success": 0.048076923076922976,
+      "hook_phase.caller_identification.name": 0.16949152542372867
+     }
+    },
+    "duration:5-10m": {
+     "calls": 39,
+     "scores": {
+      "category": 0.46575342465753444,
+      "subcategory": 0.8271276595744681,
+      "hook_phase.consent": 0.27777777777777773,
+      "hook_phase.transfer.intent": 0.6372549019607844,
+      "hook_phase.transfer.success": 0.039301310043668075,
+      "hook_phase.caller_identification.name": 0.34999999999999976
+     }
+    },
+    "duration:10-20m": {
+     "calls": 15,
+     "scores": {
+      "category": 0.7692307692307693,
+      "subcategory": 0.6153846153846153,
+      "hook_phase.consent": 0.2857142857142859,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.3283582089552241
+     }
+    },
+    "duration:>20m": {
+     "calls": 7,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": 0.4545454545454547,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    }
+   },
+   "compact_single": {
+    "duration:≤1m": {
+     "calls": 245,
+     "scores": {
+      "category": 0.6009244992295839,
+      "subcategory": 0.7204100652376514,
+      "hook_phase.consent": 0.25974025974025994,
+      "hook_phase.transfer.intent": 0.8815789473684211,
+      "hook_phase.transfer.success": 0.0598885793871867,
+      "hook_phase.caller_identification.name": 0.7504648568240982
+     }
+    },
+    "turns:1-10": {
+     "calls": 320,
+     "scores": {
+      "category": 0.6510847685081638,
+      "subcategory": 0.7596639049921375,
+      "hook_phase.consent": 0.2005414813382328,
+      "hook_phase.transfer.intent": 0.8812946568362322,
+      "hook_phase.transfer.success": 0.13968957871396895,
+      "hook_phase.caller_identification.name": 0.6968298146765326
+     }
+    },
+    "category:telemarketing": {
+     "calls": 463,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.7871340629683368,
+      "hook_phase.consent": 0.3899204244031832,
+      "hook_phase.transfer.intent": 0.8754484080122991,
+      "hook_phase.transfer.success": 0.28923134749107304,
+      "hook_phase.caller_identification.name": 0.4109419673904648
+     }
+    },
+    "category:vishing_co": {
+     "calls": 25,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.649737302977233,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7441860465116279,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.5928338762214984
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 95,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.5359146010493939,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7688311688311688,
+      "hook_phase.transfer.success": -0.019607843137254912,
+      "hook_phase.caller_identification.name": 0.7343400447427291
+     }
+    },
+    "turns:11-20": {
+     "calls": 124,
+     "scores": {
+      "category": 0.4402407566638007,
+      "subcategory": 0.7665333019534007,
+      "hook_phase.consent": 0.49243466299862476,
+      "hook_phase.transfer.intent": 0.876823582493608,
+      "hook_phase.transfer.success": 0.3809523809523809,
+      "hook_phase.caller_identification.name": 0.558044806517312
+     }
+    },
+    "duration:1-3m": {
+     "calls": 230,
+     "scores": {
+      "category": 0.5880772674939235,
+      "subcategory": 0.8039597691352313,
+      "hook_phase.consent": 0.27937062937062973,
+      "hook_phase.transfer.intent": 0.8809160305343512,
+      "hook_phase.transfer.success": 0.3350515463917526,
+      "hook_phase.caller_identification.name": 0.433397853246525
+     }
+    },
+    "turns:21-50": {
+     "calls": 83,
+     "scores": {
+      "category": 0.5196141479099677,
+      "subcategory": 0.8186453022578295,
+      "hook_phase.consent": 0.5911330049261082,
+      "hook_phase.transfer.intent": 0.8056872037914693,
+      "hook_phase.transfer.success": 0.13957055214723924,
+      "hook_phase.caller_identification.name": 0.3262987012987012
+     }
+    },
+    "duration:3-5m": {
+     "calls": 47,
+     "scores": {
+      "category": 0.29850746268656714,
+      "subcategory": 0.7919203099059214,
+      "hook_phase.consent": 0.6690140845070421,
+      "hook_phase.transfer.intent": 0.5414847161572053,
+      "hook_phase.transfer.success": 0.1506849315068492,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "turns:>50": {
+     "calls": 56,
+     "scores": {
+      "category": 0.3264604810996563,
+      "subcategory": 0.7454545454545455,
+      "hook_phase.consent": 0.4964028776978416,
+      "hook_phase.transfer.intent": 0.7371900826446282,
+      "hook_phase.transfer.success": 0.06043956043956036,
+      "hook_phase.caller_identification.name": 0.2000000000000001
+     }
+    },
+    "duration:5-10m": {
+     "calls": 39,
+     "scores": {
+      "category": 0.24418604651162787,
+      "subcategory": 0.8615794143744455,
+      "hook_phase.consent": 0.3606557377049182,
+      "hook_phase.transfer.intent": 0.6372549019607844,
+      "hook_phase.transfer.success": 0.0799256505576208,
+      "hook_phase.caller_identification.name": 0.3809523809523809
+     }
+    },
+    "duration:10-20m": {
+     "calls": 15,
+     "scores": {
+      "category": 0.4545454545454547,
+      "subcategory": 0.6153846153846153,
+      "hook_phase.consent": 0.5945945945945947,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.3283582089552241
+     }
+    },
+    "duration:>20m": {
+     "calls": 7,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": 1.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    }
+   },
+   "specialist_judge": {
+    "duration:≤1m": {
+     "calls": 245,
+     "scores": {
+      "category": 0.6009244992295839,
+      "subcategory": 0.7157015674935322,
+      "hook_phase.consent": 0.2724550898203593,
+      "hook_phase.transfer.intent": 0.8815789473684211,
+      "hook_phase.transfer.success": 0.07132243684992569,
+      "hook_phase.caller_identification.name": 0.7689393939393937
+     }
+    },
+    "turns:1-10": {
+     "calls": 320,
+     "scores": {
+      "category": 0.6510847685081638,
+      "subcategory": 0.7558771404762743,
+      "hook_phase.consent": 0.2084826762246117,
+      "hook_phase.transfer.intent": 0.8812946568362322,
+      "hook_phase.transfer.success": 0.022859356838434746,
+      "hook_phase.caller_identification.name": 0.6968298146765326
+     }
+    },
+    "category:telemarketing": {
+     "calls": 463,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.7872788567678034,
+      "hook_phase.consent": 0.39636230468749983,
+      "hook_phase.transfer.intent": 0.8803241823080178,
+      "hook_phase.transfer.success": 0.27223814258143747,
+      "hook_phase.caller_identification.name": 0.42502789460132145
+     }
+    },
+    "category:vishing_co": {
+     "calls": 25,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.6491228070175439,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7441860465116279,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.5928338762214984
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 95,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.5359146010493939,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7688311688311688,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.7343400447427291
+     }
+    },
+    "turns:11-20": {
+     "calls": 124,
+     "scores": {
+      "category": 0.47457627118644086,
+      "subcategory": 0.7665333019534007,
+      "hook_phase.consent": 0.5246376811594202,
+      "hook_phase.transfer.intent": 0.8946894689468946,
+      "hook_phase.transfer.success": 0.24914675767918104,
+      "hook_phase.caller_identification.name": 0.558044806517312
+     }
+    },
+    "duration:1-3m": {
+     "calls": 230,
+     "scores": {
+      "category": 0.6063141879041462,
+      "subcategory": 0.8042600787822788,
+      "hook_phase.consent": 0.27937062937062973,
+      "hook_phase.transfer.intent": 0.8902031900424514,
+      "hook_phase.transfer.success": 0.2411271241127125,
+      "hook_phase.caller_identification.name": 0.433397853246525
+     }
+    },
+    "turns:21-50": {
+     "calls": 83,
+     "scores": {
+      "category": 0.5196141479099677,
+      "subcategory": 0.8188761593016912,
+      "hook_phase.consent": 0.549961270333075,
+      "hook_phase.transfer.intent": 0.8056872037914693,
+      "hook_phase.transfer.success": 0.19534184823441028,
+      "hook_phase.caller_identification.name": 0.3543647363872082
+     }
+    },
+    "duration:3-5m": {
+     "calls": 47,
+     "scores": {
+      "category": 0.29850746268656714,
+      "subcategory": 0.7919203099059214,
+      "hook_phase.consent": 0.6690140845070421,
+      "hook_phase.transfer.intent": 0.5414847161572053,
+      "hook_phase.transfer.success": 0.202572347266881,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "turns:>50": {
+     "calls": 56,
+     "scores": {
+      "category": 0.3264604810996563,
+      "subcategory": 0.7660463349791113,
+      "hook_phase.consent": 0.44186046511627924,
+      "hook_phase.transfer.intent": 0.7371900826446282,
+      "hook_phase.transfer.success": 0.0657439446366782,
+      "hook_phase.caller_identification.name": 0.1310344827586209
+     }
+    },
+    "duration:5-10m": {
+     "calls": 39,
+     "scores": {
+      "category": 0.24418604651162787,
+      "subcategory": 0.8615794143744455,
+      "hook_phase.consent": 0.3606557377049182,
+      "hook_phase.transfer.intent": 0.6372549019607844,
+      "hook_phase.transfer.success": 0.07205623901581724,
+      "hook_phase.caller_identification.name": 0.17021276595744653
+     }
+    },
+    "duration:10-20m": {
+     "calls": 15,
+     "scores": {
+      "category": 0.4545454545454547,
+      "subcategory": 0.6891191709844559,
+      "hook_phase.consent": 0.47058823529411775,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.6341463414634146
+     }
+    },
+    "duration:>20m": {
+     "calls": 7,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": 1.0,
+      "hook_phase.caller_identification.name": null
+     }
+    }
+   },
+   "vote3": {
+    "duration:≤1m": {
+     "calls": 245,
+     "scores": {
+      "category": 0.6090009575486752,
+      "subcategory": 0.711046434210276,
+      "hook_phase.consent": 0.2724550898203593,
+      "hook_phase.transfer.intent": 0.8815789473684211,
+      "hook_phase.transfer.success": -0.018181818181818195,
+      "hook_phase.caller_identification.name": 0.7600314712824545
+     }
+    },
+    "turns:1-10": {
+     "calls": 320,
+     "scores": {
+      "category": 0.6700180458881154,
+      "subcategory": 0.7521243134125157,
+      "hook_phase.consent": 0.2084826762246117,
+      "hook_phase.transfer.intent": 0.8812946568362322,
+      "hook_phase.transfer.success": 0.1546040166729822,
+      "hook_phase.caller_identification.name": 0.7019120184013801
+     }
+    },
+    "category:telemarketing": {
+     "calls": 463,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.7815920368302571,
+      "hook_phase.consent": 0.34020996093750017,
+      "hook_phase.transfer.intent": 0.8754484080122991,
+      "hook_phase.transfer.success": 0.29822688726798313,
+      "hook_phase.caller_identification.name": 0.4159784257542558
+     }
+    },
+    "category:vishing_co": {
+     "calls": 25,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.56369982547993,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7441860465116279,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.5928338762214984
+     }
+    },
+    "category:vishing_gov": {
+     "calls": 95,
+     "scores": {
+      "category": 0.0,
+      "subcategory": 0.5240651279298622,
+      "hook_phase.consent": 0.0,
+      "hook_phase.transfer.intent": 0.7688311688311688,
+      "hook_phase.transfer.success": -0.019607843137254912,
+      "hook_phase.caller_identification.name": 0.6943699731903485
+     }
+    },
+    "turns:11-20": {
+     "calls": 124,
+     "scores": {
+      "category": 0.47457627118644086,
+      "subcategory": 0.748085638380997,
+      "hook_phase.consent": 0.49243466299862476,
+      "hook_phase.transfer.intent": 0.876823582493608,
+      "hook_phase.transfer.success": 0.24548736462093876,
+      "hook_phase.caller_identification.name": 0.599137931034483
+     }
+    },
+    "duration:1-3m": {
+     "calls": 230,
+     "scores": {
+      "category": 0.624230237526706,
+      "subcategory": 0.793366355866356,
+      "hook_phase.consent": 0.2671382853292912,
+      "hook_phase.transfer.intent": 0.8809160305343512,
+      "hook_phase.transfer.success": 0.3355026929982046,
+      "hook_phase.caller_identification.name": 0.47518539646320573
+     }
+    },
+    "turns:21-50": {
+     "calls": 83,
+     "scores": {
+      "category": 0.5196141479099677,
+      "subcategory": 0.8186453022578295,
+      "hook_phase.consent": 0.45484400656814455,
+      "hook_phase.transfer.intent": 0.8056872037914693,
+      "hook_phase.transfer.success": 0.15123010130246028,
+      "hook_phase.caller_identification.name": 0.3262987012987012
+     }
+    },
+    "duration:3-5m": {
+     "calls": 47,
+     "scores": {
+      "category": 0.2443729903536974,
+      "subcategory": 0.7662983425414364,
+      "hook_phase.consent": 0.55743879472693,
+      "hook_phase.transfer.intent": 0.5414847161572053,
+      "hook_phase.transfer.success": 0.17455621301775157,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    },
+    "turns:>50": {
+     "calls": 56,
+     "scores": {
+      "category": 0.2900158478605386,
+      "subcategory": 0.7243468383188187,
+      "hook_phase.consent": 0.25581395348837177,
+      "hook_phase.transfer.intent": 0.7371900826446282,
+      "hook_phase.transfer.success": 0.06466512702078517,
+      "hook_phase.caller_identification.name": 0.2000000000000001
+     }
+    },
+    "duration:5-10m": {
+     "calls": 39,
+     "scores": {
+      "category": 0.24418604651162787,
+      "subcategory": 0.8615794143744455,
+      "hook_phase.consent": 0.3606557377049182,
+      "hook_phase.transfer.intent": 0.6372549019607844,
+      "hook_phase.transfer.success": 0.06878306878306872,
+      "hook_phase.caller_identification.name": 0.3809523809523809
+     }
+    },
+    "duration:10-20m": {
+     "calls": 15,
+     "scores": {
+      "category": 0.4545454545454547,
+      "subcategory": 0.6153846153846153,
+      "hook_phase.consent": 0.11764705882352929,
+      "hook_phase.transfer.intent": 1.0,
+      "hook_phase.transfer.success": 0.0,
+      "hook_phase.caller_identification.name": 0.3283582089552241
+     }
+    },
+    "duration:>20m": {
+     "calls": 7,
+     "scores": {
+      "category": null,
+      "subcategory": 1.0,
+      "hook_phase.consent": 1.0,
+      "hook_phase.transfer.intent": 0.0,
+      "hook_phase.transfer.success": 1.0,
+      "hook_phase.caller_identification.name": 0.0
+     }
+    }
+   }
+  },
+  "study_usage": {
+   "recorded_usd": 36.504598,
+   "recorded_responses": 2718,
+   "tokens": 15745049,
+   "failed_stages": 326,
+   "sum_stage_seconds": 17897.752144291415,
+   "raw_saved_response_files": 2721,
+   "checkpoint_replay_copies_removed": 3
+  },
+  "arm_usage": {
+   "compact_single": {
+    "recorded_usd": 8.92285,
+    "recorded_responses": 681,
+    "tokens": 3867632,
+    "failed_stages": 77,
+    "sum_stage_seconds": 4458.888483577524,
+    "raw_saved_response_files": 681,
+    "checkpoint_replay_copies_removed": 0
+   },
+   "specialist_judge": {
+    "recorded_usd": 27.137608,
+    "recorded_responses": 2017,
+    "tokens": 11731175,
+    "failed_stages": 225,
+    "sum_stage_seconds": 13090.975158711779,
+    "raw_saved_response_files": 2019,
+    "checkpoint_replay_copies_removed": 2
+   },
+   "vote3": {
+    "recorded_usd": 27.471072,
+    "recorded_responses": 2079,
+    "tokens": 11848122,
+    "failed_stages": 272,
+    "sum_stage_seconds": 13742.405866699759,
+    "raw_saved_response_files": 2081,
+    "checkpoint_replay_copies_removed": 2
+   }
+  },
+  "review": {
+   "adopted_baseline": {
+    "calls": 583,
+    "complete_call_review_required": 579,
+    "actionable_review_calls": 387,
+    "evidence_gap_calls": 544,
+    "evidence_gap_only_calls": 192,
+    "fully_unflagged_calls": 4,
+    "uncertainty_call_counts": {
+     "hook_phase.transfer.failure_reason": 165,
+     "hook_phase.execution": 560,
+     "hook_phase.transfer.success": 204,
+     "novelty": 162,
+     "qualification_outcome": 74,
+     "subcategory": 47,
+     "hook_phase.transfer.intent": 20,
+     "category": 13,
+     "novelty_candidates": 3,
+     "caller_utterances.6.requested_info": 3,
+     "hook_phase.only_greeting_turns": 11,
+     "caller_utterances.4.requested_info": 4,
+     "caller_utterances.2.requested_info": 2,
+     "caller_utterances.16.requested_info": 2,
+     "caller_utterances.22.requested_info": 4,
+     "pipeline": 1,
+     "caller_utterances.10.requested_info": 2,
+     "hook_phase.qualification.question": 1,
+     "hook_phase.caller_identification.organization": 9,
+     "caller_utterances.14.requested_info": 4,
+     "caller_utterances.8.requested_info": 2,
+     "caller_utterances.24.requested_info": 2,
+     "caller_utterances.40.requested_info": 3,
+     "caller_utterances.12.requested_info": 1,
+     "caller_utterances.26.requested_info": 3,
+     "caller_utterances.30.requested_info": 3,
+     "hook_phase": 34,
+     "caller_utterances.38.requested_info": 4,
+     "caller_utterances.36.requested_info": 2,
+     "hook_phase.caller_identification.name": 3,
+     "caller_utterances.28.requested_info": 2,
+     "caller_utterances.54.requested_info": 3,
+     "caller_utterances.70.requested_info": 1,
+     "caller_utterances.56.requested_info": 2,
+     "caller_utterances.18.requested_info": 2,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.106.requested_info": 2,
+     "caller_utterances.46.requested_info": 1,
+     "caller_utterances.44.requested_info": 1,
+     "caller_utterances.92.requested_info": 1,
+     "caller_utterances.94.requested_info": 1,
+     "caller_utterances.104.requested_info": 2,
+     "caller_utterances.112.requested_info": 1,
+     "caller_utterances.90.requested_info": 1,
+     "caller_utterances.58.requested_info": 3,
+     "caller_utterances.128.requested_info": 1,
+     "caller_utterances.34.requested_info": 1,
+     "caller_utterances.60.requested_info": 2,
+     "caller_utterances.62.requested_info": 2,
+     "caller_utterances.68.requested_info": 1,
+     "caller_utterances.114.requested_info": 1,
+     "caller_utterances.116.requested_info": 1,
+     "caller_utterances.66.requested_info": 1,
+     "caller_utterances.76.requested_info": 1,
+     "caller_utterances.98.requested_info": 1,
+     "caller_utterances.64.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 569,
+      "coverage": 0.9759862778730704,
+      "accepted_reference_disagreements": 78,
+      "accepted_reference_disagreement_rate": 0.13708260105448156
+     },
+     "subcategory": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 535,
+      "coverage": 0.9176672384219554,
+      "accepted_reference_disagreements": 76,
+      "accepted_reference_disagreement_rate": 0.14205607476635515
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 19,
+      "coverage": 0.032590051457975985,
+      "accepted_reference_disagreements": 9,
+      "accepted_reference_disagreement_rate": 0.47368421052631576
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 545,
+      "coverage": 0.9396551724137931,
+      "accepted_reference_disagreements": 30,
+      "accepted_reference_disagreement_rate": 0.05504587155963303
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 576,
+      "accepted_calls": 536,
+      "coverage": 0.9305555555555556,
+      "accepted_reference_disagreements": 167,
+      "accepted_reference_disagreement_rate": 0.31156716417910446
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 530,
+      "accepted_calls": 486,
+      "coverage": 0.9169811320754717,
+      "accepted_reference_disagreements": 33,
+      "accepted_reference_disagreement_rate": 0.06790123456790123
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 259,
+      "accepted_calls": 66,
+      "coverage": 0.2548262548262548,
+      "accepted_reference_disagreements": 12,
+      "accepted_reference_disagreement_rate": 0.18181818181818182
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 548,
+      "coverage": 0.9399656946826758,
+      "accepted_reference_disagreements": 93,
+      "accepted_reference_disagreement_rate": 0.16970802919708028
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 582,
+      "accepted_calls": 547,
+      "coverage": 0.9398625429553265,
+      "accepted_reference_disagreements": 45,
+      "accepted_reference_disagreement_rate": 0.08226691042047532
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 541,
+      "coverage": 0.9327586206896552,
+      "accepted_reference_disagreements": 143,
+      "accepted_reference_disagreement_rate": 0.2643253234750462
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 55,
+      "accepted_calls": 19,
+      "coverage": 0.34545454545454546,
+      "accepted_reference_disagreements": 19,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "compact_single": {
+    "calls": 583,
+    "complete_call_review_required": 577,
+    "actionable_review_calls": 252,
+    "evidence_gap_calls": 542,
+    "evidence_gap_only_calls": 325,
+    "fully_unflagged_calls": 6,
+    "uncertainty_call_counts": {
+     "hook_phase.execution": 560,
+     "novelty": 162,
+     "hook_phase.transfer.failure_reason": 94,
+     "hook_phase.transfer.success": 47,
+     "subcategory": 25,
+     "category": 10,
+     "novelty_candidates": 3,
+     "qualification_outcome": 31,
+     "hook_phase.qualification.question": 2,
+     "caller_utterances.6.requested_info": 3,
+     "hook_phase.only_greeting_turns": 11,
+     "caller_utterances.4.requested_info": 4,
+     "caller_utterances.2.requested_info": 2,
+     "caller_utterances.16.requested_info": 2,
+     "caller_utterances.22.requested_info": 4,
+     "pipeline": 1,
+     "caller_utterances.10.requested_info": 2,
+     "hook_phase.caller_identification.organization": 9,
+     "caller_utterances.14.requested_info": 4,
+     "caller_utterances.8.requested_info": 2,
+     "caller_utterances.24.requested_info": 2,
+     "caller_utterances.40.requested_info": 3,
+     "caller_utterances.12.requested_info": 1,
+     "caller_utterances.26.requested_info": 3,
+     "caller_utterances.30.requested_info": 3,
+     "hook_phase": 34,
+     "caller_utterances.38.requested_info": 4,
+     "caller_utterances.36.requested_info": 2,
+     "hook_phase.transfer.intent": 1,
+     "hook_phase.caller_identification.name": 3,
+     "caller_utterances.28.requested_info": 2,
+     "caller_utterances.54.requested_info": 3,
+     "caller_utterances.70.requested_info": 1,
+     "caller_utterances.56.requested_info": 2,
+     "caller_utterances.18.requested_info": 2,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.106.requested_info": 2,
+     "caller_utterances.46.requested_info": 1,
+     "caller_utterances.44.requested_info": 1,
+     "caller_utterances.92.requested_info": 1,
+     "caller_utterances.94.requested_info": 1,
+     "caller_utterances.104.requested_info": 2,
+     "caller_utterances.112.requested_info": 1,
+     "caller_utterances.90.requested_info": 1,
+     "caller_utterances.58.requested_info": 3,
+     "caller_utterances.128.requested_info": 1,
+     "caller_utterances.34.requested_info": 1,
+     "caller_utterances.60.requested_info": 2,
+     "caller_utterances.62.requested_info": 2,
+     "caller_utterances.68.requested_info": 1,
+     "caller_utterances.114.requested_info": 1,
+     "caller_utterances.116.requested_info": 1,
+     "caller_utterances.66.requested_info": 1,
+     "caller_utterances.76.requested_info": 1,
+     "caller_utterances.98.requested_info": 1,
+     "caller_utterances.64.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 572,
+      "coverage": 0.9811320754716981,
+      "accepted_reference_disagreements": 66,
+      "accepted_reference_disagreement_rate": 0.11538461538461539
+     },
+     "subcategory": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 557,
+      "coverage": 0.9554030874785592,
+      "accepted_reference_disagreements": 86,
+      "accepted_reference_disagreement_rate": 0.15439856373429084
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 19,
+      "coverage": 0.032590051457975985,
+      "accepted_reference_disagreements": 9,
+      "accepted_reference_disagreement_rate": 0.47368421052631576
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 545,
+      "coverage": 0.9396551724137931,
+      "accepted_reference_disagreements": 42,
+      "accepted_reference_disagreement_rate": 0.07706422018348624
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 576,
+      "accepted_calls": 536,
+      "coverage": 0.9305555555555556,
+      "accepted_reference_disagreements": 167,
+      "accepted_reference_disagreement_rate": 0.31156716417910446
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 530,
+      "accepted_calls": 495,
+      "coverage": 0.9339622641509434,
+      "accepted_reference_disagreements": 28,
+      "accepted_reference_disagreement_rate": 0.05656565656565657
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 259,
+      "accepted_calls": 192,
+      "coverage": 0.7413127413127413,
+      "accepted_reference_disagreements": 52,
+      "accepted_reference_disagreement_rate": 0.2708333333333333
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 548,
+      "coverage": 0.9399656946826758,
+      "accepted_reference_disagreements": 93,
+      "accepted_reference_disagreement_rate": 0.16970802919708028
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 582,
+      "accepted_calls": 547,
+      "coverage": 0.9398625429553265,
+      "accepted_reference_disagreements": 33,
+      "accepted_reference_disagreement_rate": 0.0603290676416819
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 541,
+      "coverage": 0.9327586206896552,
+      "accepted_reference_disagreements": 143,
+      "accepted_reference_disagreement_rate": 0.2643253234750462
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 55,
+      "accepted_calls": 19,
+      "coverage": 0.34545454545454546,
+      "accepted_reference_disagreements": 19,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "specialist_judge": {
+    "calls": 583,
+    "complete_call_review_required": 577,
+    "actionable_review_calls": 255,
+    "evidence_gap_calls": 541,
+    "evidence_gap_only_calls": 322,
+    "fully_unflagged_calls": 6,
+    "uncertainty_call_counts": {
+     "hook_phase.execution": 560,
+     "novelty": 162,
+     "qualification_outcome": 26,
+     "hook_phase.transfer.failure_reason": 121,
+     "hook_phase.transfer.success": 35,
+     "subcategory": 22,
+     "novelty_candidates": 3,
+     "category": 6,
+     "caller_utterances.6.requested_info": 3,
+     "hook_phase.only_greeting_turns": 11,
+     "caller_utterances.4.requested_info": 4,
+     "caller_utterances.2.requested_info": 2,
+     "caller_utterances.16.requested_info": 2,
+     "caller_utterances.22.requested_info": 4,
+     "pipeline": 1,
+     "caller_utterances.10.requested_info": 2,
+     "hook_phase.qualification.question": 1,
+     "hook_phase.caller_identification.organization": 9,
+     "caller_utterances.14.requested_info": 4,
+     "caller_utterances.8.requested_info": 2,
+     "caller_utterances.24.requested_info": 2,
+     "caller_utterances.40.requested_info": 3,
+     "caller_utterances.12.requested_info": 1,
+     "caller_utterances.26.requested_info": 3,
+     "caller_utterances.30.requested_info": 3,
+     "hook_phase": 34,
+     "caller_utterances.38.requested_info": 4,
+     "caller_utterances.36.requested_info": 2,
+     "hook_phase.transfer.intent": 1,
+     "hook_phase.caller_identification.name": 3,
+     "caller_utterances.28.requested_info": 2,
+     "caller_utterances.54.requested_info": 3,
+     "caller_utterances.70.requested_info": 1,
+     "caller_utterances.56.requested_info": 2,
+     "caller_utterances.18.requested_info": 2,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.106.requested_info": 2,
+     "caller_utterances.46.requested_info": 1,
+     "caller_utterances.44.requested_info": 1,
+     "caller_utterances.92.requested_info": 1,
+     "caller_utterances.94.requested_info": 1,
+     "caller_utterances.104.requested_info": 2,
+     "caller_utterances.112.requested_info": 1,
+     "caller_utterances.90.requested_info": 1,
+     "caller_utterances.58.requested_info": 3,
+     "caller_utterances.128.requested_info": 1,
+     "caller_utterances.34.requested_info": 1,
+     "caller_utterances.60.requested_info": 2,
+     "caller_utterances.62.requested_info": 2,
+     "caller_utterances.68.requested_info": 1,
+     "caller_utterances.114.requested_info": 1,
+     "caller_utterances.116.requested_info": 1,
+     "caller_utterances.66.requested_info": 1,
+     "caller_utterances.76.requested_info": 1,
+     "caller_utterances.98.requested_info": 1,
+     "caller_utterances.64.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 576,
+      "coverage": 0.9879931389365352,
+      "accepted_reference_disagreements": 68,
+      "accepted_reference_disagreement_rate": 0.11805555555555555
+     },
+     "subcategory": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 560,
+      "coverage": 0.9605488850771869,
+      "accepted_reference_disagreements": 89,
+      "accepted_reference_disagreement_rate": 0.15892857142857142
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 19,
+      "coverage": 0.032590051457975985,
+      "accepted_reference_disagreements": 9,
+      "accepted_reference_disagreement_rate": 0.47368421052631576
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 545,
+      "coverage": 0.9396551724137931,
+      "accepted_reference_disagreements": 41,
+      "accepted_reference_disagreement_rate": 0.07522935779816514
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 576,
+      "accepted_calls": 536,
+      "coverage": 0.9305555555555556,
+      "accepted_reference_disagreements": 167,
+      "accepted_reference_disagreement_rate": 0.31156716417910446
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 530,
+      "accepted_calls": 495,
+      "coverage": 0.9339622641509434,
+      "accepted_reference_disagreements": 27,
+      "accepted_reference_disagreement_rate": 0.05454545454545454
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 259,
+      "accepted_calls": 198,
+      "coverage": 0.7644787644787645,
+      "accepted_reference_disagreements": 68,
+      "accepted_reference_disagreement_rate": 0.3434343434343434
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 548,
+      "coverage": 0.9399656946826758,
+      "accepted_reference_disagreements": 93,
+      "accepted_reference_disagreement_rate": 0.16970802919708028
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 582,
+      "accepted_calls": 547,
+      "coverage": 0.9398625429553265,
+      "accepted_reference_disagreements": 33,
+      "accepted_reference_disagreement_rate": 0.0603290676416819
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 541,
+      "coverage": 0.9327586206896552,
+      "accepted_reference_disagreements": 143,
+      "accepted_reference_disagreement_rate": 0.2643253234750462
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 55,
+      "accepted_calls": 19,
+      "coverage": 0.34545454545454546,
+      "accepted_reference_disagreements": 19,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   },
+   "vote3": {
+    "calls": 583,
+    "complete_call_review_required": 578,
+    "actionable_review_calls": 258,
+    "evidence_gap_calls": 542,
+    "evidence_gap_only_calls": 320,
+    "fully_unflagged_calls": 5,
+    "uncertainty_call_counts": {
+     "hook_phase.execution": 560,
+     "novelty": 162,
+     "hook_phase.transfer.failure_reason": 107,
+     "hook_phase.transfer.success": 48,
+     "subcategory": 28,
+     "category": 6,
+     "novelty_candidates": 3,
+     "qualification_outcome": 38,
+     "hook_phase.qualification.question": 3,
+     "caller_utterances.6.requested_info": 3,
+     "hook_phase.only_greeting_turns": 11,
+     "caller_utterances.4.requested_info": 4,
+     "caller_utterances.2.requested_info": 2,
+     "caller_utterances.16.requested_info": 2,
+     "caller_utterances.22.requested_info": 4,
+     "pipeline": 1,
+     "caller_utterances.10.requested_info": 2,
+     "hook_phase.caller_identification.organization": 9,
+     "caller_utterances.14.requested_info": 4,
+     "caller_utterances.8.requested_info": 2,
+     "caller_utterances.24.requested_info": 2,
+     "caller_utterances.40.requested_info": 3,
+     "caller_utterances.12.requested_info": 1,
+     "caller_utterances.26.requested_info": 3,
+     "caller_utterances.30.requested_info": 3,
+     "hook_phase": 34,
+     "caller_utterances.38.requested_info": 4,
+     "caller_utterances.36.requested_info": 2,
+     "hook_phase.transfer.intent": 1,
+     "hook_phase.caller_identification.name": 3,
+     "caller_utterances.28.requested_info": 2,
+     "caller_utterances.54.requested_info": 3,
+     "caller_utterances.70.requested_info": 1,
+     "caller_utterances.56.requested_info": 2,
+     "caller_utterances.18.requested_info": 2,
+     "caller_utterances.32.requested_info": 1,
+     "caller_utterances.106.requested_info": 2,
+     "caller_utterances.46.requested_info": 1,
+     "caller_utterances.44.requested_info": 1,
+     "caller_utterances.92.requested_info": 1,
+     "caller_utterances.94.requested_info": 1,
+     "caller_utterances.104.requested_info": 2,
+     "caller_utterances.112.requested_info": 1,
+     "caller_utterances.90.requested_info": 1,
+     "caller_utterances.58.requested_info": 3,
+     "caller_utterances.128.requested_info": 1,
+     "caller_utterances.34.requested_info": 1,
+     "caller_utterances.60.requested_info": 2,
+     "caller_utterances.62.requested_info": 2,
+     "caller_utterances.68.requested_info": 1,
+     "caller_utterances.114.requested_info": 1,
+     "caller_utterances.116.requested_info": 1,
+     "caller_utterances.66.requested_info": 1,
+     "caller_utterances.76.requested_info": 1,
+     "caller_utterances.98.requested_info": 1,
+     "caller_utterances.64.requested_info": 1
+    },
+    "field_acceptance_audit": {
+     "category": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 576,
+      "coverage": 0.9879931389365352,
+      "accepted_reference_disagreements": 67,
+      "accepted_reference_disagreement_rate": 0.11631944444444445
+     },
+     "subcategory": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 554,
+      "coverage": 0.9502572898799314,
+      "accepted_reference_disagreements": 88,
+      "accepted_reference_disagreement_rate": 0.1588447653429603
+     },
+     "hook_phase.execution": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 19,
+      "coverage": 0.032590051457975985,
+      "accepted_reference_disagreements": 9,
+      "accepted_reference_disagreement_rate": 0.47368421052631576
+     },
+     "hook_phase.consent": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 545,
+      "coverage": 0.9396551724137931,
+      "accepted_reference_disagreements": 43,
+      "accepted_reference_disagreement_rate": 0.07889908256880734
+     },
+     "hook_phase.only_greeting_turns": {
+      "reference_annotated_calls": 576,
+      "accepted_calls": 536,
+      "coverage": 0.9305555555555556,
+      "accepted_reference_disagreements": 167,
+      "accepted_reference_disagreement_rate": 0.31156716417910446
+     },
+     "hook_phase.transfer.intent": {
+      "reference_annotated_calls": 530,
+      "accepted_calls": 495,
+      "coverage": 0.9339622641509434,
+      "accepted_reference_disagreements": 28,
+      "accepted_reference_disagreement_rate": 0.05656565656565657
+     },
+     "hook_phase.transfer.success": {
+      "reference_annotated_calls": 259,
+      "accepted_calls": 192,
+      "coverage": 0.7413127413127413,
+      "accepted_reference_disagreements": 57,
+      "accepted_reference_disagreement_rate": 0.296875
+     },
+     "hook_phase.exists": {
+      "reference_annotated_calls": 583,
+      "accepted_calls": 548,
+      "coverage": 0.9399656946826758,
+      "accepted_reference_disagreements": 93,
+      "accepted_reference_disagreement_rate": 0.16970802919708028
+     },
+     "hook_phase.caller_identification.name": {
+      "reference_annotated_calls": 582,
+      "accepted_calls": 547,
+      "coverage": 0.9398625429553265,
+      "accepted_reference_disagreements": 31,
+      "accepted_reference_disagreement_rate": 0.056672760511883
+     },
+     "hook_phase.caller_identification.organization": {
+      "reference_annotated_calls": 580,
+      "accepted_calls": 541,
+      "coverage": 0.9327586206896552,
+      "accepted_reference_disagreements": 143,
+      "accepted_reference_disagreement_rate": 0.2643253234750462
+     },
+     "hook_phase.transfer.failure_reason": {
+      "reference_annotated_calls": 55,
+      "accepted_calls": 19,
+      "coverage": 0.34545454545454546,
+      "accepted_reference_disagreements": 19,
+      "accepted_reference_disagreement_rate": 1.0
+     }
+    },
+    "note": "Acceptance means no emitted uncertainty on that field, not correctness. Reference disagreement is not independently adjudicated error. Evidence-gap-only calls still require review for complete-call coding."
+   }
+  },
+  "novelty": {
+   "adopted_baseline": {
+    "groups": {
+     "known": {
+      "n": 545,
+      "flagged": 127,
+      "rate": 0.23302752293577983,
+      "ci95": [
+       0.2,
+       0.268
+      ]
+     },
+     "withheld": {
+      "n": 30,
+      "flagged": 11,
+      "rate": 0.36666666666666664,
+      "ci95": [
+       0.2,
+       0.533
+      ]
+     },
+     "naturally_unseen": {
+      "n": 8,
+      "flagged": 5,
+      "rate": 0.625,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "topic_flagged": 143,
+    "organization_flagged": 31,
+    "all_flagged": 162,
+    "candidate_alias_matches": 112
+   },
+   "compact_single": {
+    "groups": {
+     "known": {
+      "n": 545,
+      "flagged": 127,
+      "rate": 0.23302752293577983,
+      "ci95": [
+       0.2,
+       0.268
+      ]
+     },
+     "withheld": {
+      "n": 30,
+      "flagged": 10,
+      "rate": 0.3333333333333333,
+      "ci95": [
+       0.167,
+       0.5
+      ]
+     },
+     "naturally_unseen": {
+      "n": 8,
+      "flagged": 6,
+      "rate": 0.75,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "topic_flagged": 143,
+    "organization_flagged": 31,
+    "all_flagged": 162,
+    "candidate_alias_matches": 112
+   },
+   "specialist_judge": {
+    "groups": {
+     "known": {
+      "n": 545,
+      "flagged": 127,
+      "rate": 0.23302752293577983,
+      "ci95": [
+       0.2,
+       0.268
+      ]
+     },
+     "withheld": {
+      "n": 30,
+      "flagged": 10,
+      "rate": 0.3333333333333333,
+      "ci95": [
+       0.167,
+       0.5
+      ]
+     },
+     "naturally_unseen": {
+      "n": 8,
+      "flagged": 6,
+      "rate": 0.75,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "topic_flagged": 143,
+    "organization_flagged": 31,
+    "all_flagged": 162,
+    "candidate_alias_matches": 112
+   },
+   "vote3": {
+    "groups": {
+     "known": {
+      "n": 545,
+      "flagged": 127,
+      "rate": 0.23302752293577983,
+      "ci95": [
+       0.2,
+       0.268
+      ]
+     },
+     "withheld": {
+      "n": 30,
+      "flagged": 10,
+      "rate": 0.3333333333333333,
+      "ci95": [
+       0.167,
+       0.5
+      ]
+     },
+     "naturally_unseen": {
+      "n": 8,
+      "flagged": 5,
+      "rate": 0.625,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "topic_flagged": 142,
+    "organization_flagged": 31,
+    "all_flagged": 162,
+    "candidate_alias_matches": 112
+   }
+  },
+  "selection_kappa_means": {
+   "adopted_baseline": 0.506965204353426,
+   "compact_single": 0.5685537086987361,
+   "specialist_judge": 0.5713576953419857,
+   "vote3": 0.5623843409632477
+  },
+  "scope": "Only bounded call-level fields can change. Four turn-label F1 metrics are locked by design.",
+  "qualification": {
+   "adopted_baseline": {
+    "calls": 50,
+    "model_abstentions": 5,
+    "kappa": 0.6601529311809685,
+    "ci95": [
+     0.467,
+     0.842
+    ],
+    "accuracy": 0.84,
+    "disagreements": [
+     "artifact_call_00218",
+     "artifact_call_00586",
+     "artifact_call_00707",
+     "artifact_call_00767",
+     "artifact_call_00864",
+     "artifact_call_00985",
+     "artifact_call_01347",
+     "artifact_call_01432"
+    ],
+    "coverage": 0.9,
+    "answered_accuracy": 0.9333333333333333,
+    "all_errors_are_abstentions": false,
+    "confusion_rows_human_columns_model": {
+     "matches_profile": {
+      "matches_profile": 32,
+      "mismatch_call_continues": 0,
+      "call_terminates": 1,
+      "abstain": 2
+     },
+     "mismatch_call_continues": {
+      "matches_profile": 0,
+      "mismatch_call_continues": 0,
+      "call_terminates": 1,
+      "abstain": 0
+     },
+     "call_terminates": {
+      "matches_profile": 1,
+      "mismatch_call_continues": 0,
+      "call_terminates": 10,
+      "abstain": 3
+     }
+    },
+    "always_matches_profile_accuracy": 0.7,
+    "note": "Abstentions remain errors in full-denominator accuracy and kappa. Answered accuracy is conditional; not evidence of superhuman reliability."
+   },
+   "compact_single": {
+    "calls": 50,
+    "model_abstentions": 3,
+    "kappa": 0.6317512274959083,
+    "ci95": [
+     0.444,
+     0.812
+    ],
+    "accuracy": 0.82,
+    "disagreements": [
+     "artifact_call_00218",
+     "artifact_call_00542",
+     "artifact_call_00707",
+     "artifact_call_00767",
+     "artifact_call_00864",
+     "artifact_call_01004",
+     "artifact_call_01347",
+     "artifact_call_01432",
+     "artifact_call_01850"
+    ],
+    "coverage": 0.94,
+    "answered_accuracy": 0.8723404255319149,
+    "all_errors_are_abstentions": false,
+    "confusion_rows_human_columns_model": {
+     "matches_profile": {
+      "matches_profile": 31,
+      "mismatch_call_continues": 2,
+      "call_terminates": 0,
+      "abstain": 2
+     },
+     "mismatch_call_continues": {
+      "matches_profile": 0,
+      "mismatch_call_continues": 0,
+      "call_terminates": 1,
+      "abstain": 0
+     },
+     "call_terminates": {
+      "matches_profile": 1,
+      "mismatch_call_continues": 2,
+      "call_terminates": 10,
+      "abstain": 1
+     }
+    },
+    "always_matches_profile_accuracy": 0.7,
+    "note": "Abstentions remain errors in full-denominator accuracy and kappa. Answered accuracy is conditional; not evidence of superhuman reliability."
+   },
+   "specialist_judge": {
+    "calls": 50,
+    "model_abstentions": 5,
+    "kappa": 0.6323529411764706,
+    "ci95": [
+     0.457,
+     0.808
+    ],
+    "accuracy": 0.82,
+    "disagreements": [
+     "artifact_call_00218",
+     "artifact_call_00542",
+     "artifact_call_00586",
+     "artifact_call_00707",
+     "artifact_call_00767",
+     "artifact_call_00864",
+     "artifact_call_01347",
+     "artifact_call_01432",
+     "artifact_call_01850"
+    ],
+    "coverage": 0.9,
+    "answered_accuracy": 0.9111111111111111,
+    "all_errors_are_abstentions": false,
+    "confusion_rows_human_columns_model": {
+     "matches_profile": {
+      "matches_profile": 31,
+      "mismatch_call_continues": 2,
+      "call_terminates": 0,
+      "abstain": 2
+     },
+     "mismatch_call_continues": {
+      "matches_profile": 0,
+      "mismatch_call_continues": 0,
+      "call_terminates": 1,
+      "abstain": 0
+     },
+     "call_terminates": {
+      "matches_profile": 1,
+      "mismatch_call_continues": 0,
+      "call_terminates": 10,
+      "abstain": 3
+     }
+    },
+    "always_matches_profile_accuracy": 0.7,
+    "note": "Abstentions remain errors in full-denominator accuracy and kappa. Answered accuracy is conditional; not evidence of superhuman reliability."
+   },
+   "vote3": {
+    "calls": 50,
+    "model_abstentions": 3,
+    "kappa": 0.6317512274959083,
+    "ci95": [
+     0.444,
+     0.812
+    ],
+    "accuracy": 0.82,
+    "disagreements": [
+     "artifact_call_00218",
+     "artifact_call_00542",
+     "artifact_call_00707",
+     "artifact_call_00767",
+     "artifact_call_00864",
+     "artifact_call_01004",
+     "artifact_call_01347",
+     "artifact_call_01432",
+     "artifact_call_01850"
+    ],
+    "coverage": 0.94,
+    "answered_accuracy": 0.8723404255319149,
+    "all_errors_are_abstentions": false,
+    "confusion_rows_human_columns_model": {
+     "matches_profile": {
+      "matches_profile": 31,
+      "mismatch_call_continues": 2,
+      "call_terminates": 0,
+      "abstain": 2
+     },
+     "mismatch_call_continues": {
+      "matches_profile": 0,
+      "mismatch_call_continues": 0,
+      "call_terminates": 1,
+      "abstain": 0
+     },
+     "call_terminates": {
+      "matches_profile": 1,
+      "mismatch_call_continues": 2,
+      "call_terminates": 10,
+      "abstain": 1
+     }
+    },
+    "always_matches_profile_accuracy": 0.7,
+    "note": "Abstentions remain errors in full-denominator accuracy and kappa. Answered accuracy is conditional; not evidence of superhuman reliability."
+   }
+  },
+  "usage_accounting": "Provider query IDs identify transport checkpoint replays; each recorded paid response is counted once. Logical arm costs still share requests and must not be summed."
+ },
+ "additional": {
+  "dev": {
+   "additional_contrasts": {
+    "specialist_judge_minus_vote3": {
+     "category": {
+      "difference": -0.019259204035735222,
+      "ci95": [
+       -0.183,
+       0.111
+      ]
+     },
+     "subcategory": {
+      "difference": 0.01629887892058912,
+      "ci95": [
+       0.0,
+       0.051
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": 0.2339181286549708,
+      "ci95": [
+       0.0,
+       0.681
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": 0.04058139857424209,
+      "ci95": [
+       -0.151,
+       0.25
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.08576600464013473,
+      "ci95": [
+       -0.093,
+       0.331
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.011159003831417547,
+      "ci95": [
+       -0.03,
+       0.058
+      ]
+     }
+    },
+    "specialist_judge_minus_compact_single": {
+     "category": {
+      "difference": 0.03869939186669913,
+      "ci95": [
+       0.0,
+       0.137
+      ]
+     },
+     "subcategory": {
+      "difference": 0.01629887892058912,
+      "ci95": [
+       0.0,
+       0.051
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": 0.07128639540804604,
+      "ci95": [
+       0.0,
+       0.238
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": 0.13041271242551306,
+      "ci95": [
+       -0.112,
+       0.406
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.12441679626749613,
+      "ci95": [
+       -0.064,
+       0.375
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.01805555555555549,
+      "ci95": [
+       -0.025,
+       0.069
+      ]
+     }
+    },
+    "vote3_minus_compact_single": {
+     "category": {
+      "difference": 0.05795859590243435,
+      "ci95": [
+       0.0,
+       0.203
+      ]
+     },
+     "subcategory": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": -0.16263173324692476,
+      "ci95": [
+       -0.586,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": 0.08983131385127097,
+      "ci95": [
+       -0.076,
+       0.301
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.0386507916273614,
+      "ci95": [
+       -0.081,
+       0.183
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.006896551724137945,
+      "ci95": [
+       -0.021,
+       0.037
+      ]
+     }
+    }
+   },
+   "merge_fallback_calls": {
+    "compact_single": 10,
+    "vote3": 0,
+    "specialist_judge": 6,
+    "debate": 0,
+    "self_refine3": 6
+   },
+   "failed_logical_stages": {
+    "compact_single": 10,
+    "vote3": 32,
+    "specialist_judge": 24,
+    "debate": 47,
+    "self_refine3": 23
+   },
+   "source_sha256": "e9e13267b58b7abd357423020ea64cb4c01a52c3990630132548f992b5358be8"
+  },
+  "test": {
+   "additional_contrasts": {
+    "specialist_judge_minus_vote3": {
+     "category": {
+      "difference": -0.006748744910956672,
+      "ci95": [
+       -0.036,
+       0.02
+      ]
+     },
+     "subcategory": {
+      "difference": 0.010054265421497233,
+      "ci95": [
+       0.002,
+       0.02
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": 0.05318905039203925,
+      "ci95": [
+       0.0,
+       0.125
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0037582401593112547,
+      "ci95": [
+       0.0,
+       0.011
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": -0.020186601479998123,
+      "ci95": [
+       -0.073,
+       0.03
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.013773916690534627,
+      "ci95": [
+       -0.049,
+       0.083
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.007926437278296228,
+      "ci95": [
+       -0.005,
+       0.025
+      ]
+     },
+     "qualification_accuracy": {
+      "difference": 0.0,
+      "ci95": [
+       -0.06,
+       0.06
+      ]
+     }
+    },
+    "specialist_judge_minus_compact_single": {
+     "category": {
+      "difference": 0.007030278356655151,
+      "ci95": [
+       0.0,
+       0.024
+      ]
+     },
+     "subcategory": {
+      "difference": 4.554439197690385e-05,
+      "ci95": [
+       -0.006,
+       0.006
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": 0.0,
+      "ci95": [
+       -0.024,
+       0.023
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0037582401593112547,
+      "ci95": [
+       0.0,
+       0.011
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": -0.011815097443914901,
+      "ci95": [
+       -0.072,
+       0.056
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.017804954395468586,
+      "ci95": [
+       -0.032,
+       0.062
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.015318105229070955,
+      "ci95": [
+       0.002,
+       0.031
+      ]
+     }
+    },
+    "vote3_minus_compact_single": {
+     "category": {
+      "difference": 0.013779023267611823,
+      "ci95": [
+       -0.01,
+       0.04
+      ]
+     },
+     "subcategory": {
+      "difference": -0.010008721029520329,
+      "ci95": [
+       -0.02,
+       -0.002
+      ]
+     },
+     "hook_phase.consent": {
+      "difference": -0.05318905039203925,
+      "ci95": [
+       -0.127,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.intent": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "hook_phase.transfer.success": {
+      "difference": 0.008371504036083222,
+      "ci95": [
+       -0.037,
+       0.063
+      ]
+     },
+     "hook_phase.caller_identification.name": {
+      "difference": 0.00403103770493396,
+      "ci95": [
+       -0.047,
+       0.043
+      ]
+     },
+     "hook_phase.qualification.question": {
+      "difference": 0.007391667950774727,
+      "ci95": [
+       -0.003,
+       0.019
+      ]
+     }
+    },
+    "specialist_judge_minus_adopted_baseline": {
+     "qualification_accuracy": {
+      "difference": -0.02,
+      "ci95": [
+       -0.08,
+       0.04
+      ]
+     }
+    }
+   },
+   "merge_fallback_calls": {
+    "compact_single": 77,
+    "specialist_judge": 54,
+    "vote3": 0
+   },
+   "failed_logical_stages": {
+    "compact_single": 77,
+    "specialist_judge": 225,
+    "vote3": 272
+   },
+   "source_sha256": "0f14990ae40ca86c7cc686626cc5d6f06a9a4633a1572d9558d5d6a8f4861e6f"
+  },
+  "engineering_probe_v1_usage": {
+   "recorded_usd": 0.334362,
+   "recorded_responses": 29,
+   "tokens": 146670,
+   "failed_stages": 10,
+   "sum_stage_seconds": 73.06229237501975
+  },
+  "actual_total_recorded_usd": 47.98782799999999,
+  "recovery_quota_bootstrap": {
+   "usage": {
+    "input_token_count": 25,
+    "output_token_count": 2,
+    "total_token_count": 27,
+    "input_token_details": {
+     "user_query": 6,
+     "incontext_text": 0,
+     "system_prompt": 8,
+     "knowledge_base": 0,
+     "conversation_history": 0,
+     "images": 0,
+     "cached_tokens": 0,
+     "cached_write_tokens": 0
+    },
+    "output_token_details": {
+     "output_response": 1,
+     "thinking_tokens": 0
+    },
+    "input_token_cost": 5e-05,
+    "output_token_cost": 1.6e-05,
+    "total_token_cost": 6.6e-05,
+    "input_token_cost_details": {
+     "user_query": 1.2e-05,
+     "incontext_text": 0.0,
+     "system_prompt": 1.6e-05,
+     "knowledge_base": 0.0,
+     "conversation_history": 0.0,
+     "images": 0.0,
+     "cached_tokens": 0.0,
+     "cached_write_tokens": 0.0
+    },
+    "output_token_cost_details": {
+     "output_response": 8e-06,
+     "thinking_tokens": 0.0
+    },
+    "tpm": 750000,
+    "tpm_used": 0,
+    "tpm_percent_used": 0.0,
+    "cost_per_month": 100.0,
+    "cost_per_month_used": 0.0,
+    "cost_per_month_percent_used": 0.0
+   },
+   "status": "success",
+   "scope": "One bounded health/quota request; not included in logical arm costs."
+  },
+  "guarded_recovery": {
+   "status": "complete",
+   "counts": {
+    "sent": 99,
+    "reused_transport_checkpoints": 3
+   },
+   "preserved_checkpoint_changes": [],
+   "note": "New project routing only; frozen inference settings and selection retained."
+  },
+  "source_hashes": {
+   "design": "260f878817c08971d9b7f6fd482809282a9507a5d281569572ab482fd5c0a3de",
+   "selection": "d62f11a9231c15781b208ed3fa8893ac6be94f4664300693e779d137813a377f",
+   "analysis_script": "835002a6a438f9c54f3e220dc0a825b4833b44a5ac3bbd9b2f281f179eb1a9c4"
+  },
+  "guard": "No new annotations or post-test architecture selection. Logical arm costs share some requests and must not be summed as actual expenditure."
+ }
+}

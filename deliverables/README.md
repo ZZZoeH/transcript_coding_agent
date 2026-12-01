@@ -1,11 +1,16 @@
-# Editable submission drafts
+# English result deliverables
 
-- Project_Report_Draft.docx: 14 rendered pages, consisting of a cover, 12 body/reference pages, and the unsigned academic integrity attachment. Body text uses 12-point Arial and single spacing. Live results and human studies are explicitly pending.
-- Project_Presentation_Draft.pptx: 18 slides with speaker notes totaling a planned 25 minutes. The draft accurately labels measured offline results, weak lexical novelty, and pending experiments.
-- report_draft.md and presentation_notes.md: editable text sources.
+Updated December 1, 2026. Source transcripts, human inputs and frozen splits remain unchanged.
 
-The report was rendered and every page visually checked. An independent visual review checked all slides, identified spacing issues, and verified the fixes. Actual final pagination and speaking time must be checked after results are added. Members must confirm contributions and personally fill/sign the integrity attachment.
+## Version 1: GPT-4.1 architecture comparison
 
-Build the report using tools/build_report.py with the bundled Python runtime containing python-docx. Build the slides using tools/build_slides.js with bundled Node.js and its pptxgenjs package. These artifact-generation packages are separate from the dependency-free research pipeline. No source report, proposal, transcript, frozen split or human coding sheet was overwritten.
+- [English findings and interpretation](MAS_RESULTS_2026-12-01.md).
+- [Exact comparison JSON](MAS_COMPARISON_2026-12-01.json), [field results](MAS_FIELD_RESULTS_2026-12-01.csv), [subgroups](MAS_SUBGROUP_RESULTS_2026-12-01.csv), [logical arm usage](MAS_USAGE_2026-12-01.csv).
+- [Development chart](MAS_DEVELOPMENT_COMPARISON_2026-11-30.png) and [exploratory test chart](MAS_TEST_COMPARISON_2026-12-01.png).
+- [Frozen design, selection, compressed predictions and audits](mas_gpt41_v1/).
 
-See ../docs/RUNBOOK.md for the exact next steps after API access is granted.
+All 80 reused development calls and 583 selected test calls are complete. Test remains exploratory. Shared logical arm costs cannot be summed as actual spend. Technical failures are retained.
+
+## Submission drafts
+
+Older report and slide drafts are historical and have not been silently replaced with the new experiment findings. Report drafts, presentation revisions, private handoff notes and API credentials are outside this result publication. Reconcile findings into the final submission and have members confirm contributions and personally complete integrity details/signatures.

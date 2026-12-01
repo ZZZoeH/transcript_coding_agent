@@ -1,42 +1,15 @@
-# Project status on November 22 2026
+# Project status: December 1, 2026
 
-## Confirmed requirements
+## Completed
 
-Source: supplied Group Project Requirements.pdf. The report is due December 7, 2026, with at least 12 pages excluding the cover and academic integrity attachment, 12-point font and single spacing. Required content: motivation/challenges, approach, justified results/evaluation, contributions/limitations, specific contributions by member, references, and the mandatory integrity attachment signed by all members. The presentation is approximately 25 minutes and must be submitted before its actual presentation date. The proposal's December 7–9 preparation window does not establish a presentation date.
+The adopted reviewed single-agent pipeline, qualification gap filling, independent A/B coding, C adjudication and all 32 policy decisions are complete. The finalized qualification sample has 50 human labels; adopted accuracy is 42/50 (84%). A/B pre-adjudication kappa remains 0.490; it is not a post-adjudication statistic.
 
-## Completed in this working session
+Version 1 adds bounded GPT-4.1 architecture comparisons: five new development architectures plus the saved adopted baseline on 80 reused calls, frozen selection, and fresh single/vote/judge-MAS test outputs for all 583 requested calls. Existing test was inspected previously and remains exploratory. MAS does not replace the adopted pipeline: human outcome accuracy is 41/50 for all three new arms, and most field gains over adopted also occur in the fresh single control.
 
-- Inspected proposal, requirements, codebook, appendix, existing code and data.
-- Preserved source transcripts, frozen split and the 50-call independent coding sheets.
-- Added the ASU structured coding runner, full model schema, evidence validation, input and artifact hashes, raw response retention, atomic checkpoints, resume, and explicit failure handling.
-- Added the frozen development reference, disjoint development calibration, novelty flags, proposed alias handling and review queue export.
-- Added conservative derived requested-information tiers from appendix Table 2; unmapped labels remain explicit.
-- Added read-only data audit, extended baseline field scoring, paired call-bootstrap comparison, qualification scoring, and measured-time scenarios.
-- Reproduced the baseline and ran offline tests and a no-network request dry run.
-- Preserved unfavorable novelty findings; report and presentation drafts distinguish completed results from pending experiments.
+The public findings, charts, compressed predictions and exact paired contrasts are indexed in [the README](../README.md). Raw requests, provider envelopes and checkpoint histories remain local. The historical interruption note is superseded by completed-run summaries and audits. Recovery retained prior checkpoints and deduplicated replayed response costs.
 
-## Findings that change the proposal's assumptions
+## Remaining work
 
-The local release has 2,429 distinct calls, of which 1,941 have category labels and 488 do not. There are no duplicate call IDs in these files. The existing split has 1,358 development and 583 test calls; frozen hashes match. The development categories include telemarketing and two vishing categories, with no nuisance/others; broad five-category generalization is therefore unverified. Original organization names are redacted. There is no identifiable 337-call two-coder reliability set. Both qualification sheets are blank.
+Reconcile the new findings into the final report, poster and presentation as needed. Members must verify contribution statements and personally complete their integrity information/signatures. Claims about human effort require a defined review process and measured human work; model wall time alone does not establish net saved labor.
 
-The written codebook excludes qualification questions from requested information, but released labels include them. The agent's primary scoring contract follows the released labels and explicitly reports that choice. Its derived information tiers do not convert unmapped qualification labels into invented sensitivity classes.
-
-The source paper's 115 hours measures audio duration rather than coder effort. Time savings need measurements from this project.
-
-## Current evidence
-
-Reproduced baseline on 583 calls: category kappa 0.538; subcategory kappa 0.677; persuasion micro-F1 0.549; functional states micro-F1 0.567; requested information micro-F1 0.564. Full original and extended tables remain under runs/baseline/.
-
-Initial reference-only novelty: 28/30 withheld accident_claim calls flagged, but 409/545 known-topic calls incorrectly flagged. The calibrated lexical detector reduces known false positives to 21/545 but detects only 2/30 withheld calls. Neither operating point establishes reliable novelty detection. Eight naturally unseen topics/calls are treated separately from known-topic negatives. The revised experiment is exploratory because initial test results were already inspected. The complete model-assisted novelty system has not been evaluated.
-
-## Still required
-
-1. API access: confirm exact approved model/provider IDs and structured output support; run development smoke test, freeze configuration, then run the 583-call agent evaluation. No real LLM results exist yet.
-2. Human study: Mansi and Ju-Won independently label the 50 calls; a third coder adjudicates disagreements blind to model output. Confirm actual team assignments. These activities cannot be replaced by model-generated human labels.
-3. Measure manual/review time and assess accuracy of unflagged calls. Do not claim automation can replace manual work without these results.
-4. Finalize the Word report and PowerPoint, ensuring the report's final body reaches 12 pages with substantive results and analysis. Draft pagination is not submission approval.
-5. Confirm actual completed contributions with all members. Each member supplies their own student ID details and signature on the mandatory attachment.
-
-## Suggested completion sequence
-
-November 22–24: review implementation and complete development smoke test when access arrives; start independent human coding now. November 25–27: freeze prompt/configuration and complete held-out and qualification evaluation. November 28–30: audit errors and review workload; measure times. December 1–4: integrate results and revise report/slides. December 5–6: final checks and rehearsal. December 7: submit report by the course deadline. These are planning targets, not scheduled tasks or promises about API availability.
+Future model comparisons need separate output paths, paired development inputs and explicit architecture/settings records. Do not overwrite source gold, frozen splits, original human labels or historical predictions. Previously inspected test comparisons cannot become confirmatory merely by renaming a run.

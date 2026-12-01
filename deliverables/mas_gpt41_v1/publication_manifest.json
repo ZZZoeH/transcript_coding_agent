@@ -1,0 +1,46 @@
+{
+  "version": "gpt41_mas_v1",
+  "scope": "Saved predictions and audit summaries only; no raw HTTP envelopes, transcripts or credentials.",
+  "files": {
+    "dev/compact_single_predictions.json.gz": {
+      "sha256": "9e9a3387aed23f1fbacf0b681a1f5fa41fc6b570aa580f09258c99e95781e208",
+      "uncompressed_sha256": "66b5e535691b6936ef283dc63c216f263ab141e5577a8718a1a378fa7da27445",
+      "calls": 80
+    },
+    "dev/debate_predictions.json.gz": {
+      "sha256": "4da1d1a322bb0a0f9635a1a9fb49dc0d6b1f7b88a6ac0aafcced64b781a0c8d7",
+      "uncompressed_sha256": "b048d4ab8f4428b304013c68f9f4af91ad754577889486c2ad7a18b681c1c37c",
+      "calls": 80
+    },
+    "dev/self_refine3_predictions.json.gz": {
+      "sha256": "bfe1687ade8afd02154317d79b74cb1a9ff26815f9dae1d614547580f1581188",
+      "uncompressed_sha256": "774a4fd87abb573ff1bdb45d3a1c7db3799b80654cdda5af90588b7e6359b6d9",
+      "calls": 80
+    },
+    "dev/specialist_judge_predictions.json.gz": {
+      "sha256": "8186b8cbaa61667162fb0c45fdc108d939b7f05413120e20420964589af7846b",
+      "uncompressed_sha256": "795165a60f64c785a376c4d221c3da9862d4287a3d9e73ac66217618b06f96c9",
+      "calls": 80
+    },
+    "dev/vote3_predictions.json.gz": {
+      "sha256": "1fd49b17f47ce49709044c614e229a1fbd034ae2371fbf82541430dfe0b74e6f",
+      "uncompressed_sha256": "da3afcdcf3e49775d954562c93bb35213dd7ed2fb41e7d66d3ab0e83c68d9445",
+      "calls": 80
+    },
+    "test/compact_single_predictions.json.gz": {
+      "sha256": "d9be08d778b80b3b08559abec753cf9eccae0cc52196a5c846e5bba2fc3fc8d1",
+      "uncompressed_sha256": "69be3955b06a554766cef4e4aeae36bfb399d5824e38d9d9ec86aabac820d227",
+      "calls": 583
+    },
+    "test/specialist_judge_predictions.json.gz": {
+      "sha256": "bde2192221991ac90d3645822e934357dc84d2cab95c9ad4d7dd69049aa359f8",
+      "uncompressed_sha256": "f811e0df0b4991d25f0e7a63fd7a67e1bfa096f147d3f5567918e7eca591f228",
+      "calls": 583
+    },
+    "test/vote3_predictions.json.gz": {
+      "sha256": "3c7dcc6197ca8a30c2bc76d3ecb4949bac1d5b1cca9aa10e803a3d9b9e77fb6f",
+      "uncompressed_sha256": "0518e699881a6149ffa3f9fcf95c3abd9ce1076c8ea31480a16c288e6fed0e89",
+      "calls": 583
+    }
+  }
+}

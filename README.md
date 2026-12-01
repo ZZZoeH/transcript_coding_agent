@@ -1,55 +1,70 @@
 # Codebook-guided scam-call transcript coding
 
-CSE 598/494 Forensics Computing project, Tech Girls. The project compares an evidence-grounded LLM coder with a deterministic baseline using the released [CallTrap artifact](https://github.com/sefcom/calltrap-artifact).
+CSE 598/494 Forensics Computing project, Tech Girls. Updated December 1, 2026.
 
-The baseline and offline checks run without an API key. The ASU agent is implemented and tested with mocked transport, but **live model results are pending API access**. The qualification study still needs two independent human coders. See [current status](docs/PROJECT_STATUS.md) and [the complete runbook](docs/RUNBOOK.md).
+This project converts CallTrap transcripts into codebook-defined, evidence-linked annotations for researchers and human reviewers. The adopted single-agent pipeline uses reviewed conventions and qualification gap filling. The multi-agent extension tests whether source-grounded specialists and a judge improve the same bounded task.
 
-## Data and experiments
+## Data and completed human study
 
-- 2,429 distinct calls; 1,941 coded and 488 uncoded.
-- Existing frozen split: 1,358 development / 583 test calls. Do not regenerate it.
-- Source transcripts and existing human sheets remain unchanged.
-- Baseline category kappa: 0.538; subcategory kappa: 0.677.
-- Lexical novelty has an unfavorable recall/false-positive tradeoff. Both experiments are preserved; see [methods](docs/METHODS.md). The calibrated test is exploratory.
+- Frozen release: 2,429 distinct calls, including 1,941 coded calls; existing development/test split 1,358/583. Splits and source labels are preserved.
+- Independent A/B qualification study: 37/50 agreements (74%), Cohen's kappa 0.490, 95% interval [0.254, 0.698]. C adjudicated all 13 disagreements; 50 final labels are complete.
+- The 32 development policy cases are resolved. Keypad continuation is `interaction_bot` under the selected reviewer convention.
+- The adopted qualification gap-filling version scores 42/50 (84%) against the finalized human outcomes. The earlier reviewed-only version scored 74%; these are different pipeline versions.
+- The existing test set was inspected in earlier iterations. All later comparisons on it are exploratory, not a fresh confirmatory holdout.
 
-## Offline verification
+## Version 1: GPT-4.1 single agent, MAS and voting
 
-Python 3.10+; the research pipeline has no external Python dependencies.
+**Completed:** architecture selection on 80 reused development calls, followed by the frozen comparison on all 583 existing test calls. All roles use `gpt4_1`, temperature 0.3; no reasoning-effort setting is sent. The three-agent MAS uses a context specialist, dialogue-sequence specialist and evidence judge. A fresh single pass and three-proposal vote control separate architecture effects from simply making more model calls.
+
+| Measure | Adopted gap filling | Fresh single | Vote 3 | MAS judge |
+|---|---:|---:|---:|---:|
+| Category kappa | 0.527 | 0.577 | 0.591 | 0.584 |
+| Topic kappa | 0.750 | 0.772 | 0.762 | 0.772 |
+| Consent kappa | 0.396 | 0.388 | 0.335 | 0.388 |
+| Transfer-intent kappa | 0.837 | 0.880 | 0.880 | 0.883 |
+| Transfer-success kappa | 0.061 | 0.267 | 0.275 | 0.255 |
+| Name-disclosure kappa | 0.472 | 0.528 | 0.532 | 0.546 |
+| Qualification-question set F1 | 0.633 | 0.613 | 0.620 | 0.628 |
+| Human qualification accuracy (50 calls) | 84% | 82% | 82% | 82% |
+
+MAS improves selected fields over the historical adopted output, but most gains are already present in the fresh single control. The new arms score 82% on human qualification versus adopted 84%, with uncertainty compatible with no difference. No wholesale pipeline replacement is adopted. Turn labels and several call-level fields are locked by design; this is a targeted MAS adaptation.
+
+![GPT-4.1 architecture comparison on 80 reused development calls](deliverables/MAS_DEVELOPMENT_COMPARISON_2026-11-30.png)
+
+![GPT-4.1 comparison on the existing exploratory test split](deliverables/MAS_TEST_COMPARISON_2026-12-01.png)
+
+Actual unique study costs: development **USD 11.148802**, test **USD 36.504598**, total extension including probes **USD 47.987828**. Shared-stage logical arm costs must not be summed. Technical stage failures and merge fallbacks remain visible and in the requested denominators.
+
+Read the [complete English findings](deliverables/MAS_RESULTS_2026-12-01.md), [exact results/paired intervals](deliverables/MAS_COMPARISON_2026-12-01.json), [field CSV](deliverables/MAS_FIELD_RESULTS_2026-12-01.csv), [subgroups](deliverables/MAS_SUBGROUP_RESULTS_2026-12-01.csv), [cost CSV](deliverables/MAS_USAGE_2026-12-01.csv), and [frozen design/prediction bundle](deliverables/mas_gpt41_v1/).
+
+## Motivation and scope of generalization
+
+Primary stakeholders are qualitative/security researchers, human coders and adjudicators who need consistent annotations with source-turn evidence. Verified aggregates may assist campaign analysts and telephone-abuse teams. This is a transcript research workflow, not a validated real-time fraud detector or call-blocking service.
+
+The workflow can be adapted to another codebook, but accuracy in a new domain requires separate labeled evaluation. The current honeypot data and call-disjoint split do not establish transfer to human victims, new campaigns, future periods, other languages or audio-only properties. See [methods](docs/METHODS.md) for observability, reference-label and sampling limits.
+
+## Offline verification and figures
+
+The coding/scoring pipeline uses Python standard-library modules. Run from the repository root:
 
 ```bash
-python3 tests/test_pipeline.py
-python3 -m unittest discover -s tests -p 'test_agent.py' -v
-python3 -m coding.audit
-python3 -m coding.baseline splits/test_ids.txt runs/baseline/test_predictions.json
-python3 -m coding.validate runs/baseline/test_predictions.json splits/test_ids.txt
-python3 -m coding.evaluate runs/baseline/test_predictions.json splits/test_ids.txt --extended
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 tools/verify_published_experiments.py --version gpt41
 ```
 
-## Prepare the agent
+Figure generation additionally requires `matplotlib` and `numpy`; it reads committed summaries and makes no API requests:
 
 ```bash
-python3 -m coding.agent splits/dev_ids.txt runs/novelty/reference_calibrated.json runs/dry_run/new --dry-run --limit 3
+python3 tools/plot_mas_development.py
+python3 tools/plot_mas_results.py
 ```
 
-Dry runs save requests and make no API calls. When access is granted, use `.env.example` to configure `ASU_API_KEY`, `ASU_MODEL_PROVIDER`, and `ASU_MODEL_NAME` locally, then follow the development smoke test and final-run commands in [RUNBOOK.md](docs/RUNBOOK.md). Actual provider/model identifiers must come from the ASU project. Never commit the key.
+The [runbook](docs/RUNBOOK.md) explains local checkpoint reconstruction and separates offline scoring from paid inference. The original telephony implementation is not this coding runner.
 
-## Components
+## Credentials and publication
 
-| Module | Purpose |
-|---|---|
-| `agent.py`, `prompts.py`, `schema.py` | ASU structured coding, evidence contract, checkpoints and failure handling |
-| `novelty.py`, `novelty_eval.py` | Frozen dev reference, calibration, novelty evaluation |
-| `review.py`, `sensitivity.py` | Human review queue and conservative derived information tiers |
-| `baseline.py`, `validate.py` | Deterministic comparator and schema/preservation checks |
-| `evaluate.py`, `agreement.py`, `compare.py` | Agreement, call bootstrap and paired comparison |
-| `audit.py`, `io_utils.py` | Read-only data audit, source hashes and run manifests |
-| `qual_kit.py`, `qualification_eval.py` | Independent qualification coding and model scoring |
-| `time_savings.py` | Labor scenarios from measured coding/review minutes |
+`create-ai_api-key.text` and `create-ai_api-key_mas.text` are local, ignored credential files. The designated reader opens the required file immediately before every authenticated transmission, including any allowed retry. Never embed a key in code, export it to an environment variable, print it, copy it into an artifact or commit it. Guarded MAS recovery uses the MAS credential file, shared token/cost admission and circuit stops. Raw HTTP request/response archives remain local.
 
-Modules above live in `coding/`. `paper_system_implementation.py` is the original telephony implementation and is not used by this coding pipeline.
+## Deliverables and remaining human inputs
 
-## Deliverables and remaining work
-
-`deliverables/` contains editable report and presentation drafts and their sources. These are not final submissions. Integrate live agent results, independent human coding, measured time/costs and verified member contributions; verify the final report has at least 12 body pages in 12-point single spacing. The report is due December 7, 2026. The approximately 25-minute presentation is due before the actual presentation date. Each member must personally complete the integrity attachment.
-
-Important interpretation details: released requested-information labels include qualification questions; organization names are redacted; the 337-call pairwise reliability set is not identifiable locally; and the paper's 115 hours is audio duration, not annotation labor. These limits are documented in the report and methods.
+See the [English deliverable index](deliverables/README.md), [current status](docs/PROJECT_STATUS.md), and [methods](docs/METHODS.md). Earlier report and slide drafts in the repository predate these results and must be reconciled before submission. Member contribution statements and each member's own integrity information/signature still require human confirmation. No measured human-labor savings claim is made from model processing time alone.

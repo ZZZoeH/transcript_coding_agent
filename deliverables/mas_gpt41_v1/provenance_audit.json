@@ -1,0 +1,120 @@
+{
+ "version": "bounded-call-mas-v1-20261130",
+ "inputs_unchanged": true,
+ "partitions": {
+  "dev": {
+   "request_payloads_checked": 800,
+   "source_isolation_errors": [],
+   "field_ownership_errors": [],
+   "parent_validity": {
+    "calls_with_model_requests": 80,
+    "accepted_judges": 74,
+    "accepted_judge_with_2_valid_parents": 66,
+    "calls_with_3_valid_independent_proposals": 63,
+    "calls_with_0_valid_independent_proposals": 5,
+    "accepted_judge_with_1_valid_parents": 8,
+    "calls_with_1_valid_independent_proposals": 5,
+    "calls_with_2_valid_independent_proposals": 7
+   },
+   "failed_stage_reasons": {
+    "invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 17,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 3,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent": 2,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure": 2,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: qualification_outcome": 5,
+    "invalid or excessive evidence indices: qualification_questions": 14,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: name_disclosure": 1,
+    "invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: transfer_intent": 5,
+    "invalid or excessive evidence indices: consent": 4,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_outcome": 2,
+    "invalid or excessive evidence indices: name_disclosure": 5,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: qualification_questions": 1,
+    "invalid or excessive evidence indices: transfer_success; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 1
+   },
+   "whole_call_merge_fallbacks": {
+    "compact_single": 10,
+    "specialist_judge": 6,
+    "self_refine3": 6
+   },
+   "manifest_sha256": "b27999a7973a08b2f4f4f4720a2526ec60295738cfe9fa8a96e6feb1f6ba5729"
+  },
+  "test": {
+   "request_payloads_checked": 2891,
+   "source_isolation_errors": [],
+   "field_ownership_errors": [],
+   "parent_validity": {
+    "calls_with_model_requests": 582,
+    "accepted_judges": 528,
+    "accepted_judge_with_2_valid_parents": 467,
+    "calls_with_3_valid_independent_proposals": 450,
+    "calls_with_2_valid_independent_proposals": 42,
+    "calls_with_0_valid_independent_proposals": 50,
+    "accepted_judge_with_1_valid_parents": 54,
+    "calls_with_1_valid_independent_proposals": 40,
+    "accepted_judge_with_0_valid_parents": 7
+   },
+   "failed_stage_reasons": {
+    "invalid or excessive evidence indices: consent": 27,
+    "invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 63,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 4,
+    "invalid or excessive evidence indices: qualification_questions": 61,
+    "invalid or excessive evidence indices: transfer_intent": 28,
+    "invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure": 5,
+    "invalid or excessive evidence indices: name_disclosure": 10,
+    "invalid or excessive evidence indices: qualification_outcome": 33,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure": 1,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_outcome": 10,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_questions": 3,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent": 22,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_questions": 2,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 3,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 10,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory": 3,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_questions": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 3,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; nonempty finding needs inspected-source evidence: transfer_success=no; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_questions": 2,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: qualification_questions": 2,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: name_disclosure": 2,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: name_disclosure": 4,
+    "invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_outcome": 2,
+    "invalid or excessive evidence indices: category": 4,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_questions": 1,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_outcome": 3,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: consent; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: consent": 1,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: consent": 1,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_questions": 1,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 2,
+    "nonempty finding needs inspected-source evidence: transfer_success=no; invalid or excessive evidence indices: qualification_questions": 1,
+    "invalid or excessive evidence indices: transfer_success; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 2,
+    "invalid or excessive evidence indices: category; invalid or excessive evidence indices: subcategory; invalid or excessive evidence indices: transfer_intent; invalid or excessive evidence indices: qualification_questions; invalid or excessive evidence indices: qualification_outcome": 1,
+    "invalid or excessive evidence indices: consent; invalid or excessive evidence indices: transfer_success; invalid or excessive evidence indices: qualification_outcome": 2,
+    "invalid or excessive evidence indices: name_disclosure; invalid or excessive evidence indices: qualification_outcome": 1
+   },
+   "whole_call_merge_fallbacks": {
+    "compact_single": 77,
+    "specialist_judge": 54
+   },
+   "manifest_sha256": "1f4f123d385d38e15194254f052ebe434caebc1e711865def90562e6350151bc"
+  }
+ },
+ "guarded_transport": {
+  "executed_sources_verified": true,
+  "requests_checked": 429,
+  "errors": [],
+  "preserved_artifacts": 2837,
+  "changed_preserved_artifacts": [],
+  "project_routing_changed_only": true,
+  "recovery_status": "complete"
+ },
+ "all_checks_passed": true,
+ "credential_note": "Initial requests used coding.asu_api; guarded recovery uses coding.asu_guarded.send_once and reads create-ai_api-key_mas.text afresh per transmission. The audit opens no credential files."
+}
