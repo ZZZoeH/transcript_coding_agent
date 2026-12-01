@@ -11,6 +11,14 @@ Updated December 1, 2026. Source transcripts, human inputs and frozen splits rem
 
 All 80 reused development calls and 583 selected test calls are complete. Test remains exploratory. Shared logical arm costs cannot be summed as actual spend. Technical failures are retained.
 
+## Version 2: GPT-6 Luna medium/high development pilot
+
+- [English findings](LUNA_DEV30_FINDINGS_2026-12-01.txt), [exact results/usage/audit](LUNA_DEV30_MEDIUM_HIGH_2026-12-01.json).
+- [Field scores and paired intervals](LUNA_DEV30_FIELD_RESULTS_2026-12-01.csv), [logical-arm cost and latency](LUNA_DEV30_COST_LATENCY_2026-12-01.csv).
+- [Development comparison chart](LUNA_DEV30_MEDIUM_HIGH_2026-12-01.png) and [frozen 30-call sample/design/compressed predictions](luna_dev30_v2/).
+
+The same 30 development calls were used for both efforts and all three arms. High has mixed effects; paired intervals include zero. Actual total new recorded charge including probes is USD 0.5916976; interleaved study time is 9 minutes 22 seconds. No Luna test inference or human-outcome test scoring was performed. Do not compare these point estimates directly with Version 1's 583-call test scores as a model benchmark. Older Luna budget forecasts remain local historical estimates and are superseded by the observed pilot for this scope.
+
 ## Submission drafts
 
 Older report and slide drafts are historical and have not been silently replaced with the new experiment findings. Report drafts, presentation revisions, private handoff notes and API credentials are outside this result publication. Reconcile findings into the final submission and have members confirm contributions and personally complete integrity details/signatures.

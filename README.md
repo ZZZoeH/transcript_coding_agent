@@ -37,6 +37,41 @@ Actual unique study costs: development **USD 11.148802**, test **USD 36.504598**
 
 Read the [complete English findings](deliverables/MAS_RESULTS_2026-12-01.md), [exact results/paired intervals](deliverables/MAS_COMPARISON_2026-12-01.json), [field CSV](deliverables/MAS_FIELD_RESULTS_2026-12-01.csv), [subgroups](deliverables/MAS_SUBGROUP_RESULTS_2026-12-01.csv), [cost CSV](deliverables/MAS_USAGE_2026-12-01.csv), and [frozen design/prediction bundle](deliverables/mas_gpt41_v1/).
 
+## Version 2: GPT-6 Luna medium versus high
+
+**Completed:** the same frozen 30 development calls under `openai/gpt6_luna` medium and high reasoning, each with single, MAS and three-vote arms. The model, role prompts, schema, merge/repair contract and maximum output bound are matched; only `reasoning.effort` changes. ASU returned the requested effort in both conditions. Temperature is omitted because it is unsupported for this ASU model. MAS still has three agents, all using the same effort within a condition.
+
+| Measure | Reference calls | Single medium/high | MAS medium/high | Vote 3 medium/high |
+|---|---:|---:|---:|---:|
+| Category kappa | 30 | 0.634 / 0.634 | 0.634 / 0.634 | 0.634 / 0.634 |
+| Topic kappa | 30 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Consent kappa | 30 | 0.129 / 0.112 | 0.129 / 0.112 | 0.112 / 0.112 |
+| Transfer-intent kappa | 30 | 0.933 / 0.933 | 0.933 / 0.933 | 0.933 / 0.933 |
+| Transfer-success kappa | 13 | 0.435 / 0.683 | 0.683 / 0.552 | 0.435 / 0.683 |
+| Name-disclosure kappa | 30 | 0.714 / 0.714 | 0.714 / 0.839 | 0.714 / 0.714 |
+| Qualification-question set F1 | 30 | 0.701 / 0.707 | 0.672 / 0.701 | 0.738 / 0.719 |
+
+**High is not consistently better.** Single and vote transfer-success agreement rises, while MAS transfer-success agreement falls and MAS name disclosure improves. All reported high-minus-medium 95% paired whole-call intervals include zero; this small pilot does not establish general superiority. Only 13 calls have annotated transfer-success references. Duration coverage modestly oversamples longer calls. No Luna test run or human qualification-outcome accuracy is reported.
+
+![GPT-6 Luna medium/high comparison on 30 development calls](deliverables/LUNA_DEV30_MEDIUM_HIGH_2026-12-01.png)
+
+| Actual shared study usage | Medium | High |
+|---|---:|---:|
+| Unique model responses | 121 | 120 |
+| Input tokens | 676,363 | 669,105 |
+| Output tokens, including thinking | 126,214 | 196,309 |
+| Native reported thinking tokens | 101,728 | 171,789 |
+| Recorded USD | 0.2614866 | 0.3301300 |
+| Mean provider seconds per response | 7.81 | 11.71 |
+
+The two interleaved conditions together took **9 minutes 22 seconds**, including admission/queue time and excluding implementation, configuration probes and offline analysis. Study requests cost **USD 0.5916166**; two small effort-verification probes add USD 0.000081, for **USD 0.5916976 total new recorded cost**. High costs 26.25% more and has about 50% longer mean provider response time. Separate end-to-end medium/high wall times were not measured because conditions and shared stages are interleaved.
+
+Concurrency adapted from 2 to a cap of 8 (observed peak 7 in flight). Recorded provider TPM peaked at **307,380 / 750,000 (40.98%)**, with no HTTP/rate-limit errors. Conservative admission reservations stayed below the 85% target; the margin accounts for estimation/windows, not other tasks. One medium contract repair and no high repairs were needed; all 240 logical stages completed. Shared logical arm costs must not be summed as the actual study charge.
+
+The efficient reference remains medium; these results do not justify replacing all roles with high. This is a matched reasoning-effort comparison within Luna, not an apples-to-apples GPT-4.1 versus Luna benchmark: Version 1 uses a different sample size and model-specific transport/settings.
+
+Read the [English findings](deliverables/LUNA_DEV30_FINDINGS_2026-12-01.txt), [complete result JSON](deliverables/LUNA_DEV30_MEDIUM_HIGH_2026-12-01.json), [all field results and intervals](deliverables/LUNA_DEV30_FIELD_RESULTS_2026-12-01.csv), [logical arm cost/latency CSV](deliverables/LUNA_DEV30_COST_LATENCY_2026-12-01.csv), and [frozen sample/design/prediction bundle](deliverables/luna_dev30_v2/).
+
 ## Motivation and scope of generalization
 
 Primary stakeholders are qualitative/security researchers, human coders and adjudicators who need consistent annotations with source-turn evidence. Verified aggregates may assist campaign analysts and telephone-abuse teams. This is a transcript research workflow, not a validated real-time fraud detector or call-blocking service.
@@ -49,7 +84,7 @@ The coding/scoring pipeline uses Python standard-library modules. Run from the r
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-python3 tools/verify_published_experiments.py --version gpt41
+python3 tools/verify_published_experiments.py --version all
 ```
 
 Figure generation additionally requires `matplotlib` and `numpy`; it reads committed summaries and makes no API requests:
@@ -57,13 +92,14 @@ Figure generation additionally requires `matplotlib` and `numpy`; it reads commi
 ```bash
 python3 tools/plot_mas_development.py
 python3 tools/plot_mas_results.py
+python3 tools/plot_luna_effort_dev30.py
 ```
 
 The [runbook](docs/RUNBOOK.md) explains local checkpoint reconstruction and separates offline scoring from paid inference. The original telephony implementation is not this coding runner.
 
 ## Credentials and publication
 
-`create-ai_api-key.text` and `create-ai_api-key_mas.text` are local, ignored credential files. The designated reader opens the required file immediately before every authenticated transmission, including any allowed retry. Never embed a key in code, export it to an environment variable, print it, copy it into an artifact or commit it. Guarded MAS recovery uses the MAS credential file, shared token/cost admission and circuit stops. Raw HTTP request/response archives remain local.
+`create-ai_api-key.text` and `create-ai_api-key_mas.text` are local, ignored credential files. The designated reader opens the required file immediately before every authenticated transmission, including any allowed retry. Never embed a key in code, export it to an environment variable, print it, copy it into an artifact or commit it. Guarded MAS recovery and Luna inference use the MAS credential file, shared token/cost admission and circuit stops. Raw HTTP request/response archives remain local.
 
 ## Deliverables and remaining human inputs
 

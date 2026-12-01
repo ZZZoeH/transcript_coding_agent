@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from coding.io_utils import ROOT, load_records
+from coding.io_utils import ROOT, load_records, read_ids, record_hash
 from coding.labels import normalize_codes
 from coding.qual_kit import read_sheet
 from tools.evaluate_reviewed_results import prepared_statistics
@@ -84,11 +84,53 @@ def verify_gpt41():
           'dev_calls': len(design['dev_ids']), 'existing_test_calls': len(design['test_ids']), 'new_API_requests': 0}))
 
 
+def verify_luna():
+    bundle = DEST / 'luna_dev30_v2'
+    summary = read(DEST / 'LUNA_DEV30_MEDIUM_HIGH_2026-12-01.json')
+    sample = read(bundle / 'sample.json')
+    design = read(bundle / 'design.json')
+    completion = read(bundle / 'manifest.json')
+    ids = sample['calls']
+    if len(ids) != 30 or ids != design['call_ids'] or summary['calls_per_condition'] != 30:
+        raise ValueError('Paired 30-call sample differs')
+    if (set(ids) - set(read_ids(ROOT / sample['parent_pool'])) or
+            set(ids) & set(read_ids(ROOT / 'splits/test_ids.txt'))):
+        raise ValueError('Luna sample is not development-only')
+    if (not design['test_forbidden'] or design['partition'] != 'development_only' or
+            completion['status'] != 'complete'):
+        raise ValueError('Pilot is incomplete or its scope changed')
+    if sample['original_sample_sha256'] != design['sample_sha256']:
+        raise ValueError('Published sample provenance differs')
+    if hashlib.sha256((bundle / 'design.json').read_bytes()).hexdigest() != completion['design_sha256']:
+        raise ValueError('Frozen design checksum differs')
+    count = check_bundle(bundle)
+    records = load_records()
+    for cid in ids:
+        if record_hash(records[cid]) != sample['input_hashes'][cid]:
+            raise ValueError('Source transcript hash differs: ' + cid)
+    checked = 0
+    for effort in ['medium', 'high']:
+        for arm in ['single', 'MAS', 'vote3']:
+            rows = read(bundle / effort / (arm + '_predictions.json.gz'))['predictions']
+            checked += check_scores(rows, ids, records, summary['scores'][effort][arm], effort + '/' + arm)
+    close(sum(summary['usage'][e]['study']['recorded_usd'] for e in ['medium', 'high']),
+          summary['actual_unique_study_usd'], 'unique study cost')
+    close(summary['actual_unique_study_usd'] + summary['preflight_usd'],
+          summary['total_new_recorded_usd'], 'total cost including probes')
+    if not summary['audit']['only_sample_call_ids_sent'] or not summary['audit']['old_test_manifest_unchanged']:
+        raise ValueError('Saved scope audit did not pass')
+    print('LUNA_PUBLICATION_VERIFIED', json.dumps({'prediction_archives': count, 'point_scores': checked,
+          'paired_development_calls': len(ids), 'new_API_requests': 0, 'Luna_test_calls': 0}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', choices=['gpt41'], required=True)
-    parser.parse_args()
-    verify_gpt41()
+    parser.add_argument('--version', choices=['gpt41', 'luna', 'all'], required=True)
+    args = parser.parse_args()
+    if args.version in ['gpt41', 'all']:
+        verify_gpt41()
+    if args.version in ['luna', 'all']:
+        verify_luna()
 
 
 if __name__ == '__main__':

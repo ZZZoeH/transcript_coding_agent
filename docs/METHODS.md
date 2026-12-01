@@ -16,6 +16,16 @@ The frozen GPT-4.1 comparison uses the same eight bounded call-level fields, ful
 
 Six prespecified categorical kappas on 80 reused development calls select the specialist/judge MAS and vote control before new test inference. Their mean is an architecture-selection statistic, not accuracy. The selected comparison includes all 583 existing test calls. Turn labels, execution, greeting, hook existence and organization disclosure remain locked to adopted outputs. Failure reason changes only through the declared consistency clearing rule. This is a bounded MAS adaptation, not a full recoding architecture comparison.
 
+## Version 2 matched reasoning-effort pilot
+
+Thirty calls were fixed before inference from the existing 80-call development pool (seed 5981201), covering six duration strata: at most one minute 11, one to three minutes 11, three to five minutes 3, five to ten minutes 3, ten to twenty minutes 1, over twenty minutes 1. The sample modestly oversamples longer strata and is not a population performance estimate. It is disjoint from test.
+
+Each call receives medium/high `openai/gpt6_luna` with identical model, source, role prompts, schema, merge, maximum 32768 output tokens and at most one contract repair. Temperature is omitted. Returned effort was verified and the runner stops on a mismatch. Two arithmetic probes confirmed parameter/usage behavior before study requests. No output-guided change of the frozen comparison was made. Conditions are interleaved with alternating first-condition order.
+
+Four unique stages per effort/call support the same single, three-agent MAS and three-vote controls; A/B stages are reused. The bounded field contract remains identical across efforts. All other fields remain anchored; their identical scores are not independent MAS improvements. Bootstrap comparisons are paired within these same calls. Human qualification-outcome accuracy is unavailable on this development sample; final human test labels were not borrowed. No Luna test inference or scoring occurred.
+
+The ASU Responses API supplies native thinking-token/cost metadata; its OpenAI-compatibility reasoning-token field reports zero and is not used for reasoning accounting. Output counts already include thinking and must not have thinking added again. Recorded shared request cost is the actual study total; standalone logical arm costs overlap. Provider mean response time and observed shared wall time have different meanings. Implementation/probes/offline analysis are outside the reported study wall time.
+
 ## Scores, missingness and uncertainty
 
 Call-level categorical measures use unweighted Cohen's kappa. Turn-label sets use pooled micro-F1; qualification-question summaries use pooled set F1. Missing reference values are excluded only according to the original scorer. Human qualification accuracy uses all 50 finalized reference calls and counts abstentions as errors; coverage and answered-only accuracy are separately reported. Different metric/reference types are not interchangeable.

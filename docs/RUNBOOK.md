@@ -6,7 +6,7 @@ Run from the repository root with Python 3.10+. Preserve source transcripts, fro
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-python3 tools/verify_published_experiments.py --version gpt41
+python3 tools/verify_published_experiments.py --version all
 ```
 
 The versioned publication bundle includes compressed saved predictions, design/selection, checksums and audits. The verifier reads these bundles and the existing source data, checks ID coverage and hashes, and recalculates published point scores. It never invokes a live transport or reads an API key. Raw provider responses and complete checkpoint histories remain local, so reproducing billing/provenance from raw HTTP evidence requires that private archive. Their saved audits are published for review.
@@ -20,6 +20,7 @@ Install Matplotlib and NumPy in an isolated environment if needed. These plottin
 ```bash
 python3 tools/plot_mas_development.py
 python3 tools/plot_mas_results.py
+python3 tools/plot_luna_effort_dev30.py
 ```
 
 ## Original local experiment archive
@@ -36,6 +37,14 @@ python3 tools/audit_mas_provenance.py
 ```
 
 The usage audit removes replayed provider envelopes after a fresh aggregation, without changing scores. These commands are not needed to verify the committed point results. Do not use `run` when the intent is offline reproduction.
+
+## Luna development evidence
+
+`deliverables/luna_dev30_v2/` publishes the frozen 30-call sample, design, completion manifest and six compressed prediction files. Use `--version luna` with the public verifier to check these outputs, reference denominators and point scores, without API access. The public sample only changes the original absolute parent-pool path to a repository-relative path; IDs/input hashes are unchanged and the original sample hash is retained.
+
+The original Luna checkpoint archive is `runs/agent/luna_effort_dev30_20261201/`. `tools/run_luna_effort_dev30.py` is the frozen study runner and `tools/summarize_luna_effort_dev30.py` reads that original archive to reconstruct raw usage, paired comparisons and audits. It expects the original local preflight/bootstrapping layout; do not initialize on top of completed outputs or edit hashes to force a rerun. For a new paid protocol, create a distinct experiment version first.
+
+The Responses guard rereads `create-ai_api-key_mas.text` on each transmission, reserves conservative input plus full output limits, reconciles native ASU telemetry and adapts concurrency from observed usage. A missing/changed quota, native failure, budget constraint or returned reasoning mismatch opens a stop. It uses current available project funds, without arbitrary reserves for unrelated work. The original pilot code remains frozen; publication-only plotting/test/verifier changes do not rewrite its checkpoints.
 
 ## Credentials and paid requests
 
