@@ -1,0 +1,36 @@
+{
+  "version": "sol_medium_high_dev30_v3",
+  "scope": "Matched development-only comparison with Luna; excludes raw HTTP envelopes and credentials.",
+  "files": {
+    "medium/single_predictions.json.gz": {
+      "sha256": "4c8f83ff4df2d136f0aeebf774cd2bacf3cf54bd0c0bece26d77f1f359d8d935",
+      "uncompressed_sha256": "ef99138e2314e9987c00f39176934ec90e895ddd3f1c1299bf5eaa0da9ca0793",
+      "calls": 30
+    },
+    "medium/MAS_predictions.json.gz": {
+      "sha256": "fc0a9c775c0bdaa970a29960e77b657c474d074747ecf77e4468a475d9c387dc",
+      "uncompressed_sha256": "029672470d38b7c3424aaa8b85c21658447e326ac3b25d18aed6ead01f377339",
+      "calls": 30
+    },
+    "medium/vote3_predictions.json.gz": {
+      "sha256": "087d6c813245d25d0cde44356c5158bdf8adff0bf0fda89f9417f7b40d998ea4",
+      "uncompressed_sha256": "91f1703ad7cf9626c59410fc0068e419b73912a872986677e68fdc5471d41175",
+      "calls": 30
+    },
+    "high/single_predictions.json.gz": {
+      "sha256": "626d9629fd6c80a4693ba244df835f16079bb8cead62de49e61ee837b06ed0bc",
+      "uncompressed_sha256": "fbf6bc851d152f0b58e84a9082b22b04b06caafb1035262abbd286ced6f152a6",
+      "calls": 30
+    },
+    "high/MAS_predictions.json.gz": {
+      "sha256": "1f60e0259acdb599197bb5178b1dab8b74e48577503edf8e83bc816922b22d05",
+      "uncompressed_sha256": "417655e9731c9512850e2740c97c4e0c6c7f4f1f5f6575fcc89f5f75062d0c49",
+      "calls": 30
+    },
+    "high/vote3_predictions.json.gz": {
+      "sha256": "62fa2f545b080567c627ecebe4c88526f7f82538a53a10d2da46f292da6160f7",
+      "uncompressed_sha256": "1e2e6e4576e62380aad94efd224f6a7922c9d37258510ef260414319e5544cbf",
+      "calls": 30
+    }
+  }
+}

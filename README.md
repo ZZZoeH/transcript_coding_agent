@@ -72,6 +72,30 @@ The efficient reference remains medium; these results do not justify replacing a
 
 Read the [English findings](deliverables/LUNA_DEV30_FINDINGS_2026-12-01.txt), [complete result JSON](deliverables/LUNA_DEV30_MEDIUM_HIGH_2026-12-01.json), [all field results and intervals](deliverables/LUNA_DEV30_FIELD_RESULTS_2026-12-01.csv), [logical arm cost/latency CSV](deliverables/LUNA_DEV30_COST_LATENCY_2026-12-01.csv), and [frozen sample/design/prediction bundle](deliverables/luna_dev30_v2/).
 
+## Version 3: GPT-6 Sol on the matched development sample
+
+Completed `openai/gpt6_sol` at medium/high reasoning on the **same frozen 30 development calls** as Luna, with identical single, MAS and three-vote controls. The model identifier is the only intended model-setting difference at a fixed effort; judge inputs and repair feedback can differ because they derive from proposals produced by each model. No Sol test run has occurred.
+
+| Measure | Reference calls | Single medium/high | MAS medium/high | Vote3 medium/high |
+|---|---:|---:|---:|---:|
+| Category kappa | 30 | 0.634 / 0.366 | 0.634 / 0.366 | 1.000 / 0.839 |
+| Topic kappa | 30 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Consent kappa | 30 | 0.149 / 0.098 | 0.112 / 0.098 | 0.149 / 0.098 |
+| Transfer intent kappa | 30 | 0.933 / 0.933 | 0.933 / 0.933 | 0.933 / 0.933 |
+| Transfer success kappa | 13 | 0.683 / 0.683 | 0.683 / 0.683 | 0.683 / 0.683 |
+| Name disclosure kappa | 30 | 0.714 / 0.839 | 0.714 / 0.839 | 0.714 / 0.714 |
+| Qualification-question set F1 | 30 | 0.703 / 0.672 | 0.696 / 0.667 | 0.712 / 0.661 |
+
+**Interpretation:** Sol does not establish an overall improvement over Luna. All 42 Sol-minus-Luna paired intervals include zero. Sol medium voting correctly labels category on 30/30 calls, but the sample has only 26 telemarketing and four vishing_gov calls; its question F1 is 0.712 versus Luna medium voting 0.738. Sol high reduces question F1 and category agreement relative to Sol medium in every arm. Total Sol cost is about **7.22 times** the Luna pilot. Keep Luna medium as the efficient reference; Sol medium voting remains a field-specific candidate, not a validated replacement.
+
+![GPT-6 Sol versus Luna on the same development calls](deliverables/SOL_VS_LUNA_DEV30_2026-12-01.png)
+
+Actual new Sol cost including configuration probes: **USD 4.273146**; shared medium/high inference/admission wall time **373.6 seconds**. Peak recorded provider TPM: **340,234 / 750,000**; HTTP errors: **0**. Shared arm costs must not be summed. Models ran in separate service windows; latency is descriptive.
+
+Read the [English findings](deliverables/SOL_DEV30_FINDINGS_2026-12-01.txt), [Sol field scores/intervals](deliverables/SOL_DEV30_FIELD_RESULTS_2026-12-01.csv), [Sol cost/latency](deliverables/SOL_DEV30_COST_LATENCY_2026-12-01.csv), [matched Sol-minus-Luna contrasts](deliverables/SOL_VS_LUNA_DEV30_2026-12-01.csv), [full Sol JSON](deliverables/SOL_DEV30_MEDIUM_HIGH_2026-12-01.json), [Sol-only chart](deliverables/SOL_DEV30_MEDIUM_HIGH_2026-12-01.png), and [sample/design/predictions](deliverables/sol_dev30_v3/). Results remain exploratory: 30 reused development calls, only 13 annotated transfer-success references, and unadjusted paired whole-call intervals. No qualification-outcome human accuracy is available on this sample.
+
+Verify Sol predictions and matched point results offline with `python3 tools/verify_sol_dev30.py`. Regenerate the English figures with `python3 tools/plot_sol_effort_dev30.py` and `python3 tools/plot_sol_luna_dev30.py` (Matplotlib/NumPy required).
+
 ## Motivation and scope of generalization
 
 Primary stakeholders are qualitative/security researchers, human coders and adjudicators who need consistent annotations with source-turn evidence. Verified aggregates may assist campaign analysts and telephone-abuse teams. This is a transcript research workflow, not a validated real-time fraud detector or call-blocking service.
@@ -85,6 +109,7 @@ The coding/scoring pipeline uses Python standard-library modules. Run from the r
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 tools/verify_published_experiments.py --version all
+python3 tools/verify_sol_dev30.py
 ```
 
 Figure generation additionally requires `matplotlib` and `numpy`; it reads committed summaries and makes no API requests:
@@ -93,13 +118,15 @@ Figure generation additionally requires `matplotlib` and `numpy`; it reads commi
 python3 tools/plot_mas_development.py
 python3 tools/plot_mas_results.py
 python3 tools/plot_luna_effort_dev30.py
+python3 tools/plot_sol_effort_dev30.py
+python3 tools/plot_sol_luna_dev30.py
 ```
 
 The [runbook](docs/RUNBOOK.md) explains local checkpoint reconstruction and separates offline scoring from paid inference. The original telephony implementation is not this coding runner.
 
 ## Credentials and publication
 
-`create-ai_api-key.text` and `create-ai_api-key_mas.text` are local, ignored credential files. The designated reader opens the required file immediately before every authenticated transmission, including any allowed retry. Never embed a key in code, export it to an environment variable, print it, copy it into an artifact or commit it. Guarded MAS recovery and Luna inference use the MAS credential file, shared token/cost admission and circuit stops. Raw HTTP request/response archives remain local.
+`create-ai_api-key.text` and `create-ai_api-key_mas.text` are local, ignored credential files. The designated reader opens the required file immediately before every authenticated transmission, including any allowed retry. Never embed a key in code, export it to an environment variable, print it, copy it into an artifact or commit it. Guarded MAS recovery, Luna and Sol inference use the MAS credential file, shared token/cost admission and circuit stops. Raw HTTP request/response archives remain local.
 
 ## Deliverables and remaining human inputs
 

@@ -1,0 +1,13 @@
+{
+ "status": "complete",
+ "partition": "development_only",
+ "calls": 30,
+ "conditions": [
+  "medium",
+  "high"
+ ],
+ "design_sha256": "2d0545136d72e8c1d5e9c33ad008f57daacfd39bf89ef2d2fa6809a046720ad2",
+ "started_utc": "2026-12-01T23:58:33.078103+00:00",
+ "ended_utc": "2026-12-02T00:04:46.727464+00:00",
+ "wall_seconds": 373.6493358750595
+}
