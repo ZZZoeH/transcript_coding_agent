@@ -86,3 +86,16 @@ python3 tools/plot_luna_fewshot_test.py
 ```
 
 Local raw checkpoints are in `runs/agent/luna_fewshot_dev80_20261201/` and `runs/agent/luna_fewshot_test_20261201/`. Their distinct frozen runners exit on completed manifests, preserving source hashes and checkpoints. Do not edit source/design hashes to force a rerun. The development study has a fresh matched empty-example control; the test extension reuses historical Version 4 no-example controls and reports that design limitation. Reconstruct English result bundles offline with the corresponding `summarize_luna_fewshot_*` and `export_luna_fewshot_*` tools. The original local archive is required for raw transport/usage audits, but not public point verification. `tools/update_luna_fewshot_docs.py` updates English experiment documentation from completed audited summaries only; it does not touch report drafts or handoff files.
+
+## Version 7: verify development240 only
+
+Run from a clean checkout without credentials or private checkpoints:
+
+```bash
+python3 tools/verify_luna_dev240.py
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+This verifier uses only committed development outputs, frozen inputs and the source snapshot. It checks six prediction archives, 960 point values and540 paired rows, without test scoring or API calls. The completed analysis script hash is retained. Regenerate only its English figure from saved summary JSON with `python3 tools/plot_luna_dev240.py` (Matplotlib/NumPy required).
+
+`tools/run_luna_dev240.py` is the paid inference runner and must not be invoked merely to reproduce the published metrics. `tools/export_luna_dev240.py` is a publication-only helper requiring the original local completed manifest/checkpoints; it adds frozen source provenance without rewriting predictions or metrics. Raw HTTP envelopes, credentials, report drafts and private handoffs are excluded from publication.

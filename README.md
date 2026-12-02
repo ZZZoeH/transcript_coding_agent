@@ -1,6 +1,6 @@
 # Codebook-guided scam-call transcript coding
 
-CSE 598/494 Forensics Computing project, Tech Girls. Updated December 1, 2026.
+CSE 598/494 Forensics Computing project, Tech Girls. Updated December 2, 2026.
 
 This project converts CallTrap transcripts into codebook-defined, evidence-linked annotations for researchers and human reviewers. The adopted single-agent pipeline uses reviewed conventions and qualification gap filling. The multi-agent extension tests whether source-grounded specialists and a judge improve the same bounded task.
 
@@ -187,6 +187,29 @@ New total including the quota probe: **USD 6.217608**; shared inference/admissio
 Read the [English findings](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_FINDINGS.txt), [complete JSON](deliverables/LUNA_FEWSHOT_TEST_2026-12-01.json), [primary metrics](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_PRIMARY.csv), [all field scores](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_FIELD_RESULTS.csv), [all paired contrasts](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_PAIRED.csv), [per-class metrics](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_CLASS_METRICS.csv), [confusion counts](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_CONFUSION.csv), [human outcomes](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_QUALIFICATION.csv), [human confusion](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_CONFUSION.csv), [logical costs](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_COST.csv), and [fixed design/examples/source snapshot/predictions](deliverables/luna_fewshot_test_v6/).
 
 Offline verification: `python3 tools/verify_luna_fewshot_dev80.py` and `python3 tools/verify_luna_fewshot_test.py`. Regenerate the English figures with `python3 tools/plot_luna_fewshot_dev80.py` and `python3 tools/plot_luna_fewshot_test.py` (Matplotlib/NumPy required).
+
+## Version 7: 240-call development prompt ablation
+
+Completed **Luna medium single** on all 240 existing calibration calls, with no new human labels and **no new test inference or scoring**. A frozen heuristic-script-group split uses 120 calls for selection and 120 for internal validation. These development calls have historical exposure; validation is an internal check, not a pristine external holdout.
+
+| Condition | Category correct / 240 | Category kappa | Category balanced accuracy | Consent FP | Consent FN | Failed stages |
+|---|---:|---:|---:|---:|---:|---:|
+| No added demonstrations | 206 (85.8%) | 0.538 | 0.603 | 63 | 0 | 0 |
+| Original fixed eight calls | 212 (88.3%) | 0.691 | 0.759 | 51 | 0 | 0 |
+| Contrastive examples + identity guidance | 202 (84.2%) | 0.432 | 0.616 | 57 | 0 | 0 |
+| Evidence-first package | 186 (77.5%) | 0.273 | 0.489 | 68 | 0 | 9 |
+| Contrastive, reversed example order | 195 (81.2%) | 0.372 | 0.531 | 57 | 0 | 0 |
+| Contrastive, alternative fitting bank | 195 (81.2%) | 0.309 | 0.538 | 57 | 0 | 0 |
+
+**Decision: neither new core package passed the selection-only improvement guard.** The contrastive parent was frozen only for diagnostic stability checks; it is not an adopted improvement. Validation category counts are 103/120 without examples, 105/120 with the original eight, 102/120 contrastive and 93/120 evidence-first. Full-240 results are descriptive after selection. The original-eight overall category-accuracy gain versus no examples is +2.5 percentage points, with an unadjusted paired interval [-1.67, +7.50]; validation balanced accuracy rises by 0.126 [0.055, 0.205].
+
+The new contrastive package reduces government-vishing recall to 10/40 versus 35/40 for the original bank; saved rationales suggest overrestrictive affiliation guidance. Examples and instructions changed together, so this does not isolate an example-selection effect. Evidence-first has eight non-verbatim-quote failures and one missing ambiguity flag, retained as errors/abstentions. Its category result remains worse even if all nine failures were corrected. All conditions detect all **11 consent positives**; there is no demonstrated false-negative improvement, and original-eight positive precision remains only 17.7%. Secondary fields also have tradeoffs; no wholesale pipeline replacement is adopted. One stochastic draw per condition limits causal interpretation of order/bank sensitivity.
+
+![Luna medium single development prompt comparison](deliverables/luna_dev240_2026-12-02/comparison.png)
+
+The six conditions require **1,440 logical stages**, **1,489 responses**, 49 repairs and nine final contract failures. Total recorded cost including the quota probe is **USD 3.9526834**; shared inference/admission/selection time is **47.66 minutes**, excluding implementation, probe and final offline analysis. Peak provider TPM is **367,647 / 750,000**, with zero HTTP errors. These interleaved runs do not provide independent condition wall times or measured human savings.
+
+Read the [English findings](deliverables/luna_dev240_2026-12-02/findings.txt), [complete results](deliverables/luna_dev240_2026-12-02/results.json), [primary and secondary field scores](deliverables/luna_dev240_2026-12-02/field_metrics.csv), [class metrics](deliverables/luna_dev240_2026-12-02/class_metrics.csv), [confusion counts](deliverables/luna_dev240_2026-12-02/confusion.csv), [540 paired metric contrasts](deliverables/luna_dev240_2026-12-02/paired_comparisons.csv), [uncertainty](deliverables/luna_dev240_2026-12-02/uncertainty.csv), [costs](deliverables/luna_dev240_2026-12-02/cost.csv), and [frozen design, split, examples, selection, predictions and inference source snapshot](deliverables/luna_dev240_2026-12-02/evidence/). Verify only this development bundle offline with `python3 tools/verify_luna_dev240.py`; regenerate its figure with `python3 tools/plot_luna_dev240.py` (Matplotlib/NumPy required). Prior test assets remain unchanged.
 
 ## Few-shot prompting scope
 

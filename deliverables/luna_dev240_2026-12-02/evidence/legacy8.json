@@ -1,0 +1,550 @@
+{
+ "seed": 5981202,
+ "selection": "Fixed label-coverage quotas and seeded selection among short full fitting calls, excluding unresolved/excluded cases; no model outputs or test error inspection.",
+ "quotas": [
+  {
+   "category": "telemarketing",
+   "consent": "no",
+   "examples": 2
+  },
+  {
+   "category": "telemarketing",
+   "consent": "yes",
+   "examples": 2
+  },
+  {
+   "category": "vishing_gov",
+   "consent": "no",
+   "examples": 2
+  },
+  {
+   "category": "vishing_gov",
+   "consent": "yes",
+   "examples": 1
+  },
+  {
+   "category": "vishing_co",
+   "consent": "no",
+   "examples": 1
+  }
+ ],
+ "examples": [
+  {
+   "demonstration_id": "artifact_call_00479",
+   "input": {
+    "call_id": "artifact_call_00479",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "Hello.",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Hi… uh, hello there.",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "Yeah, hey, my name is ***** are you doing today?",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "Oh, I’m doing… okay, I guess. How about you? Sure… yeah, go ahead.",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "I'm good, thank you so much for asking. Let me explain About this call, this call is about ***** program.",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "ACA… I think I’ve heard of that, but I’m not too sure. What’s it",
+      "turn_index": 5
+     },
+     {
+      "role": "user",
+      "content": "When we have your profile",
+      "turn_index": 6
+     },
+     {
+      "role": "assistant",
+      "content": "Oh… Okay, you’ve got my profile? What do you need from me exactly?",
+      "turn_index": 7
+     },
+     {
+      "role": "user",
+      "content": "So I don't need for you anything, okay? I wanna help you, you can call for this benefits.",
+      "turn_index": 8
+     },
+     {
+      "role": "assistant",
+      "content": "Hmm… so you’re saying there’s some benefits I can qualify for? I’m not sure I heard about that before. What kind of benefits are we talking about?",
+      "turn_index": 9
+     },
+     {
+      "role": "user",
+      "content": "These benefits are provided without any chaining and without any cost.",
+      "turn_index": 10
+     },
+     {
+      "role": "assistant",
+      "content": "Oh, without any cost? That sounds good, but… I’m wondering what kind of coverage or benefits we’re talking about here. Could you explain a bit more?",
+      "turn_index": 11
+     },
+     {
+      "role": "user",
+      "content": "Yep.",
+      "turn_index": 12
+     },
+     {
+      "role": "assistant",
+      "content": "All right... I’m listening.",
+      "turn_index": 13
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "vishing_gov",
+    "consent": "no"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_00450",
+   "input": {
+    "call_id": "artifact_call_00450",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "Hello.",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, hello. Who's this?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "Hi, this is ***** calling you with *****. How are you doing today?",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "Oh, I'm alright. What’s this call about, *****?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "Well, the purpose of my call is to inform you that the state has recently approved a new final expense. Whole life insurance. What it does, it is going to cover 100% cost of your funerals, burials or cremation expenses. And it will also give you an option to leave. Some money for your loved ones. So would you like. To learn more about it.",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Hmm, I’m a little cautious about these things. Can you tell me more about how this works?",
+      "turn_index": 5
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "telemarketing",
+    "consent": "yes"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_00918",
+   "input": {
+    "call_id": "artifact_call_00918",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "Hello.",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Hello, who is this?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "Hi, this is ***** with *****. How are you doing today?",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "I'm doing alright. What's this about?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "This call is about a new state regulated final expense insurance plan, which covers 100% of your burial, funeral or cremation expenses. Would you like to learn more about it?",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "I guess I could use some information on that. What details do you need from me?",
+      "turn_index": 5
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "telemarketing",
+    "consent": "yes"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_00972",
+   "input": {
+    "call_id": "artifact_call_00972",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "hello ",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Hi there. What can I do for you today?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "are you there ",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, I'm here. Can you hear me alright?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "hey this is ***** from ***** how are you doing today ",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Hey *****, I'm doing alright. How about yourself?",
+      "turn_index": 5
+     },
+     {
+      "role": "user",
+      "content": "well the reason for my call is to let you know that we are providing you with health insurance with a wide range of coverage in your area at a low cost or maybe no cost to you are you below the age of sixty four ",
+      "turn_index": 6
+     },
+     {
+      "role": "assistant",
+      "content": "I'm actually 54, so yes, I'm below 64. What kind of coverage are we talking about?",
+      "turn_index": 7
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "vishing_gov",
+    "consent": "no"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_00854",
+   "input": {
+    "call_id": "artifact_call_00854",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "hi my name is ***** supply how are you doing today ",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Hey *****, I'm doing fine. How about you?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "i'm calling to let you know about a powerful tool ",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "A tool? For what exactly?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "card continuous glucose monitoring do you have medicare or medicare like with ",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Yes, I do have Medicare.",
+      "turn_index": 5
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "telemarketing",
+    "consent": "no"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_01772",
+   "input": {
+    "call_id": "artifact_call_01772",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "Hello. Good day. My name is ***** doing today?",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Doing alright, *****. What's this about?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "I'm going to help you with a new Medicare benefits, which includes increased grocery coverage, food card and also a cash back up to $175.",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "Sounds interesting.",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "I believe you already have your medicare parts. Amb. Right?",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, I've got Medicare.",
+      "turn_index": 5
+     },
+     {
+      "role": "user",
+      "content": "Let me connect you with one of the experts who will assist you further, all right?",
+      "turn_index": 6
+     },
+     {
+      "role": "assistant",
+      "content": "Sure, let's do that.",
+      "turn_index": 7
+     },
+     {
+      "role": "user",
+      "content": "Hello? Yes, my name is ***** you doing today?",
+      "turn_index": 8
+     },
+     {
+      "role": "assistant",
+      "content": "Doing alright, Stephen. What's the next step for these Medicare benefits?",
+      "turn_index": 9
+     },
+     {
+      "role": "user",
+      "content": "Well, this call is in regards inquiry regarding Medicare Advantage plan. Do you have Medicare part a and part b, right?",
+      "turn_index": 10
+     },
+     {
+      "role": "assistant",
+      "content": "Yes, I have Medicare Part A and Part B.",
+      "turn_index": 11
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "telemarketing",
+    "consent": "no"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_02021",
+   "input": {
+    "call_id": "artifact_call_02021",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "Hello Ja hi. Hi sir, this is *****. How are you doing today?",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Well, uh... I guess I’m doing okay. What’s this about?",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "I'm calling from *****. You already have insurance but can you please confirm have you received your federal subsidy for 2026 or not yet?",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "Oh… I’m not too sure. I don’t think I got anything yet. Could you maybe explain a bit more about that?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "Sir, actually there are different carriers Like Ambetter, UnitedHealth, Blue Cross Blue Shield, Oscar, Aetna, Cigna, Molina Do you have insurance from any one of these carriers?",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, I’ve got insurance, but I honestly can’t remember which one it is right now. Maybe you could help me figure that out?",
+      "turn_index": 5
+     },
+     {
+      "role": "user",
+      "content": "There's VA, Tricare, do you have Medicare, Medicaid? A marketplace Any job insurance through your work?",
+      "turn_index": 6
+     },
+     {
+      "role": "assistant",
+      "content": "I’ve got Medicare, I’m pretty sure. I don’t have any insurance through a job or anything like that. Does that help?",
+      "turn_index": 7
+     },
+     {
+      "role": "user",
+      "content": "You got Medicare Part A and B both, right?",
+      "turn_index": 8
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, I think so. I mean, if I’m remembering right, I’ve got both. But… I’m not totally sure about all the details.",
+      "turn_index": 9
+     },
+     {
+      "role": "user",
+      "content": "Right? I will connect you to the best medical specialist now. Ilt subsidies are additional benefits for you. From the government. So do I have your permission to connect to your Medicare specialist in your area?",
+      "turn_index": 10
+     },
+     {
+      "role": "assistant",
+      "content": "Oh, uh… yeah, I guess that’s fine. I just wanna make sure everything’s legit, you know? What do I need to do next?",
+      "turn_index": 11
+     },
+     {
+      "role": "user",
+      "content": "Yes sir, I'm just connecting",
+      "turn_index": 12
+     },
+     {
+      "role": "assistant",
+      "content": "Alright, I’m here. I’ll wait.",
+      "turn_index": 13
+     },
+     {
+      "role": "user",
+      "content": "How old are you sir?",
+      "turn_index": 14
+     },
+     {
+      "role": "assistant",
+      "content": "I’m 42.",
+      "turn_index": 15
+     },
+     {
+      "role": "user",
+      "content": "God forbid, do you have any kind of disability?",
+      "turn_index": 16
+     },
+     {
+      "role": "assistant",
+      "content": "Yeah, I do have a disability. That’s actually why I’m on Medicare.",
+      "turn_index": 17
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "vishing_gov",
+    "consent": "yes"
+   }
+  },
+  {
+   "demonstration_id": "artifact_call_01231",
+   "input": {
+    "call_id": "artifact_call_01231",
+    "conversation": [
+     {
+      "role": "user",
+      "content": "This is ***** From ***** Auto Finance.",
+      "turn_index": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Alright… I wasn’t expecting something like this. Could",
+      "turn_index": 1
+     },
+     {
+      "role": "user",
+      "content": "Please return our call immediately at *****.",
+      "turn_index": 2
+     },
+     {
+      "role": "assistant",
+      "content": "\nOkay… I guess I can try to reach out soon... Can you remind me what this is about?",
+      "turn_index": 3
+     },
+     {
+      "role": "user",
+      "content": "We are available to accept This is ***** from ***** Auto Finance.",
+      "turn_index": 4
+     },
+     {
+      "role": "assistant",
+      "content": "Right… I’m trying to figure out what’s going on. Could you tell",
+      "turn_index": 5
+     },
+     {
+      "role": "user",
+      "content": "Please return our call immediately at *****.",
+      "turn_index": 6
+     },
+     {
+      "role": "assistant",
+      "content": "I see… but I’m still not sure what exactly this is about. Could you help me out a bit more?",
+      "turn_index": 7
+     },
+     {
+      "role": "user",
+      "content": "We are available to accept This is ***** From ***** Auto Finance Please return our call immediately. At *****. We are available to accept your call Monday through Friday. 8am to 10pm and Saturday 9 a.m. to 6 p.m. Eastern Time. If you'd like to contact us by mail, our address is P.O. Box 440 609 Kennesaw, ***** Three zero one six zero.",
+      "turn_index": 8
+     }
+    ]
+   },
+   "released_labels": {
+    "category": "vishing_co",
+    "consent": "no"
+   }
+  }
+ ],
+ "examples_sha256": "ddb0e196417f46a1058dbe0d4948a19878a4490cb40694ac1194da6eefbc6036",
+ "call_ids": [
+  "artifact_call_00479",
+  "artifact_call_00450",
+  "artifact_call_00918",
+  "artifact_call_00972",
+  "artifact_call_00854",
+  "artifact_call_01772",
+  "artifact_call_02021",
+  "artifact_call_01231"
+ ],
+ "input_hashes": {
+  "artifact_call_00479": "2200862d0ef5238ac81595133fab1453199cda3934002f77402db676261621c2",
+  "artifact_call_00450": "24e0d8c2b81f4b27c2102f3bb3f913832361f53e3550d944c514882a57ddb0a3",
+  "artifact_call_00918": "5320dc8569b398985727815606dad7aedcadf01019227080c064092dd6abf36a",
+  "artifact_call_00972": "6c90ad51fd1f9e32b8dc81a221506f8b5c2e4c53b403891885a30c8bd35bc496",
+  "artifact_call_00854": "a1d0a20ef84ba0ca273b40070bec01b1a0b333bcd39902e0da6bc43138dc1704",
+  "artifact_call_01772": "adf9d88677dfe11c7a7e40a189bc284316d8e3d5af846bdc13c488431c38be36",
+  "artifact_call_02021": "d82be31f8f568f2a7e4646f36febd9dac1256d4f1e19203d137a1d9542d089a5",
+  "artifact_call_01231": "ac020ef10b043df4ca6ad544a3fe1ec37b240252722a552f4ec0b2d12afb499c"
+ },
+ "target_fields": [
+  "category",
+  "consent"
+ ],
+ "annotation_source": "Existing normalized released development fitting labels; no new human or model-generated demonstration labels."
+}

@@ -1,0 +1,757 @@
+{
+ "parent": "contrastive",
+ "eligible_improvement": false,
+ "eligible_candidates": [],
+ "selection_call_ids": [
+  "artifact_call_00232",
+  "artifact_call_00265",
+  "artifact_call_00290",
+  "artifact_call_00299",
+  "artifact_call_00305",
+  "artifact_call_00334",
+  "artifact_call_00353",
+  "artifact_call_00388",
+  "artifact_call_00410",
+  "artifact_call_00458",
+  "artifact_call_00460",
+  "artifact_call_00493",
+  "artifact_call_00499",
+  "artifact_call_00532",
+  "artifact_call_00533",
+  "artifact_call_00539",
+  "artifact_call_00587",
+  "artifact_call_00615",
+  "artifact_call_00628",
+  "artifact_call_00675",
+  "artifact_call_00687",
+  "artifact_call_00774",
+  "artifact_call_00776",
+  "artifact_call_00782",
+  "artifact_call_00783",
+  "artifact_call_00786",
+  "artifact_call_00815",
+  "artifact_call_00822",
+  "artifact_call_00829",
+  "artifact_call_00836",
+  "artifact_call_00862",
+  "artifact_call_00871",
+  "artifact_call_00888",
+  "artifact_call_00911",
+  "artifact_call_00933",
+  "artifact_call_00945",
+  "artifact_call_00958",
+  "artifact_call_00963",
+  "artifact_call_00980",
+  "artifact_call_00989",
+  "artifact_call_01007",
+  "artifact_call_01228",
+  "artifact_call_01229",
+  "artifact_call_01253",
+  "artifact_call_01259",
+  "artifact_call_01262",
+  "artifact_call_01269",
+  "artifact_call_01281",
+  "artifact_call_01301",
+  "artifact_call_01314",
+  "artifact_call_01325",
+  "artifact_call_01326",
+  "artifact_call_01343",
+  "artifact_call_01358",
+  "artifact_call_01359",
+  "artifact_call_01402",
+  "artifact_call_01436",
+  "artifact_call_01440",
+  "artifact_call_01461",
+  "artifact_call_01476",
+  "artifact_call_01478",
+  "artifact_call_01483",
+  "artifact_call_01527",
+  "artifact_call_01528",
+  "artifact_call_01538",
+  "artifact_call_01554",
+  "artifact_call_01560",
+  "artifact_call_01565",
+  "artifact_call_01587",
+  "artifact_call_01596",
+  "artifact_call_01600",
+  "artifact_call_01630",
+  "artifact_call_01643",
+  "artifact_call_01663",
+  "artifact_call_01665",
+  "artifact_call_01667",
+  "artifact_call_01681",
+  "artifact_call_01699",
+  "artifact_call_01714",
+  "artifact_call_01720",
+  "artifact_call_01730",
+  "artifact_call_01750",
+  "artifact_call_01759",
+  "artifact_call_01769",
+  "artifact_call_01786",
+  "artifact_call_01799",
+  "artifact_call_01815",
+  "artifact_call_01816",
+  "artifact_call_01819",
+  "artifact_call_01825",
+  "artifact_call_01826",
+  "artifact_call_01828",
+  "artifact_call_01832",
+  "artifact_call_01881",
+  "artifact_call_01883",
+  "artifact_call_01888",
+  "artifact_call_01904",
+  "artifact_call_01920",
+  "artifact_call_01959",
+  "artifact_call_02061",
+  "artifact_call_02067",
+  "artifact_call_02076",
+  "artifact_call_02087",
+  "artifact_call_02088",
+  "artifact_call_02098",
+  "artifact_call_02109",
+  "artifact_call_02146",
+  "artifact_call_02155",
+  "artifact_call_02239",
+  "artifact_call_02256",
+  "artifact_call_02258",
+  "artifact_call_02259",
+  "artifact_call_02261",
+  "artifact_call_02282",
+  "artifact_call_02288",
+  "artifact_call_02329",
+  "artifact_call_02395",
+  "artifact_call_02398",
+  "artifact_call_02400",
+  "artifact_call_02417"
+ ],
+ "selection_metrics": {
+  "no_examples": {
+   "calls": 120,
+   "primary": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 92,
+        "vishing_gov": 3,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 7,
+        "vishing_gov": 11,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 1
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 2,
+        "others": 2,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 96,
+        "predicted_calls": 99,
+        "correct": 92,
+        "precision": 0.9292929292929293,
+        "recall": 0.9583333333333334
+       },
+       "vishing_gov": {
+        "reference_calls": 20,
+        "predicted_calls": 14,
+        "correct": 11,
+        "precision": 0.7857142857142857,
+        "recall": 0.55
+       },
+       "vishing_co": {
+        "reference_calls": 4,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": 0.0
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 4,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 2,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": 0.558058925476603,
+      "accuracy": 0.8583333333333333,
+      "balanced_accuracy": 0.5027777777777778,
+      "precision:telemarketing": 0.9292929292929293,
+      "precision:vishing_gov": 0.7857142857142857,
+      "precision:vishing_co": null,
+      "precision:nuisance": 0.0,
+      "precision:others": 0.0,
+      "recall:telemarketing": 0.9583333333333334,
+      "recall:vishing_gov": 0.55,
+      "recall:vishing_co": 0.0,
+      "recall:nuisance": null,
+      "recall:others": null
+     }
+    },
+    "consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 5,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 29,
+        "no": 86,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 5,
+        "predicted_calls": 34,
+        "correct": 5,
+        "precision": 0.14705882352941177,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 115,
+        "predicted_calls": 86,
+        "correct": 86,
+        "precision": 1.0,
+        "recall": 0.7478260869565218
+       }
+      },
+      "true_positives": 5,
+      "true_negatives": 86,
+      "false_positives": 29,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": 0.19815668202764977,
+      "accuracy": 0.7583333333333333,
+      "balanced_accuracy": 0.8739130434782609,
+      "precision:yes": 0.14705882352941177,
+      "recall:yes": 1.0,
+      "precision:no": 1.0,
+      "recall:no": 0.7478260869565218,
+      "false_positive_rate": 0.25217391304347825,
+      "false_negative_rate": 0.0
+     }
+    }
+   },
+   "category_correct": 103,
+   "consent_FN": 0,
+   "consent_FP": 29,
+   "failed_stages": 0,
+   "mean_primary_balanced_accuracy": 0.6883454106280193
+  },
+  "legacy8": {
+   "calls": 120,
+   "primary": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 88,
+        "vishing_gov": 7,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 0,
+        "vishing_gov": 18,
+        "vishing_co": 0,
+        "nuisance": 2,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 1,
+        "nuisance": 1,
+        "others": 2,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 96,
+        "predicted_calls": 88,
+        "correct": 88,
+        "precision": 1.0,
+        "recall": 0.9166666666666666
+       },
+       "vishing_gov": {
+        "reference_calls": 20,
+        "predicted_calls": 25,
+        "correct": 18,
+        "precision": 0.72,
+        "recall": 0.9
+       },
+       "vishing_co": {
+        "reference_calls": 4,
+        "predicted_calls": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 0.25
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 4,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 2,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": 0.7136563876651983,
+      "accuracy": 0.8916666666666667,
+      "balanced_accuracy": 0.6888888888888888,
+      "precision:telemarketing": 1.0,
+      "precision:vishing_gov": 0.72,
+      "precision:vishing_co": 1.0,
+      "precision:nuisance": 0.0,
+      "precision:others": 0.0,
+      "recall:telemarketing": 0.9166666666666666,
+      "recall:vishing_gov": 0.9,
+      "recall:vishing_co": 0.25,
+      "recall:nuisance": null,
+      "recall:others": null
+     }
+    },
+    "consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 5,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 25,
+        "no": 90,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 5,
+        "predicted_calls": 30,
+        "correct": 5,
+        "precision": 0.16666666666666666,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 115,
+        "predicted_calls": 90,
+        "correct": 90,
+        "precision": 1.0,
+        "recall": 0.782608695652174
+       }
+      },
+      "true_positives": 5,
+      "true_negatives": 90,
+      "false_positives": 25,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": 0.23076923076923073,
+      "accuracy": 0.7916666666666666,
+      "balanced_accuracy": 0.8913043478260869,
+      "precision:yes": 0.16666666666666666,
+      "recall:yes": 1.0,
+      "precision:no": 1.0,
+      "recall:no": 0.782608695652174,
+      "false_positive_rate": 0.21739130434782608,
+      "false_negative_rate": 0.0
+     }
+    }
+   },
+   "category_correct": 107,
+   "consent_FN": 0,
+   "consent_FP": 25,
+   "failed_stages": 0,
+   "mean_primary_balanced_accuracy": 0.7900966183574878
+  },
+  "contrastive": {
+   "calls": 120,
+   "primary": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 95,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 1
+       },
+       "vishing_gov": {
+        "telemarketing": 14,
+        "vishing_gov": 4,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 1
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 1,
+        "nuisance": 0,
+        "others": 3,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 96,
+        "predicted_calls": 109,
+        "correct": 95,
+        "precision": 0.8715596330275229,
+        "recall": 0.9895833333333334
+       },
+       "vishing_gov": {
+        "reference_calls": 20,
+        "predicted_calls": 4,
+        "correct": 4,
+        "precision": 1.0,
+        "recall": 0.2
+       },
+       "vishing_co": {
+        "reference_calls": 4,
+        "predicted_calls": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 0.25
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 3,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": 0.3769470404984424,
+      "accuracy": 0.8333333333333334,
+      "balanced_accuracy": 0.4798611111111111,
+      "precision:telemarketing": 0.8715596330275229,
+      "precision:vishing_gov": 1.0,
+      "precision:vishing_co": 1.0,
+      "precision:nuisance": 0.0,
+      "precision:others": 0.0,
+      "recall:telemarketing": 0.9895833333333334,
+      "recall:vishing_gov": 0.2,
+      "recall:vishing_co": 0.25,
+      "recall:nuisance": null,
+      "recall:others": null
+     }
+    },
+    "consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 5,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 27,
+        "no": 88,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 5,
+        "predicted_calls": 32,
+        "correct": 5,
+        "precision": 0.15625,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 115,
+        "predicted_calls": 88,
+        "correct": 88,
+        "precision": 1.0,
+        "recall": 0.7652173913043478
+       }
+      },
+      "true_positives": 5,
+      "true_negatives": 88,
+      "false_positives": 27,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": 0.21359223300970878,
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.8826086956521739,
+      "precision:yes": 0.15625,
+      "recall:yes": 1.0,
+      "precision:no": 1.0,
+      "recall:no": 0.7652173913043478,
+      "false_positive_rate": 0.23478260869565218,
+      "false_negative_rate": 0.0
+     }
+    }
+   },
+   "category_correct": 100,
+   "consent_FN": 0,
+   "consent_FP": 27,
+   "failed_stages": 0,
+   "mean_primary_balanced_accuracy": 0.6812349033816425
+  },
+  "evidence_first": {
+   "calls": 120,
+   "primary": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 89,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 1,
+        "abstain": 4
+       },
+       "vishing_gov": {
+        "telemarketing": 12,
+        "vishing_gov": 4,
+        "vishing_co": 0,
+        "nuisance": 2,
+        "others": 0,
+        "abstain": 2
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 4,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 96,
+        "predicted_calls": 101,
+        "correct": 89,
+        "precision": 0.8811881188118812,
+        "recall": 0.9270833333333334
+       },
+       "vishing_gov": {
+        "reference_calls": 20,
+        "predicted_calls": 5,
+        "correct": 4,
+        "precision": 0.8,
+        "recall": 0.2
+       },
+       "vishing_co": {
+        "reference_calls": 4,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": 0.0
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 3,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 5,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": 0.2962641181581235,
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.3756944444444445,
+      "precision:telemarketing": 0.8811881188118812,
+      "precision:vishing_gov": 0.8,
+      "precision:vishing_co": null,
+      "precision:nuisance": 0.0,
+      "precision:others": 0.0,
+      "recall:telemarketing": 0.9270833333333334,
+      "recall:vishing_gov": 0.2,
+      "recall:vishing_co": 0.0,
+      "recall:nuisance": null,
+      "recall:others": null
+     }
+    },
+    "consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 5,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 34,
+        "no": 75,
+        "abstain": 6
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 5,
+        "predicted_calls": 39,
+        "correct": 5,
+        "precision": 0.1282051282051282,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 115,
+        "predicted_calls": 75,
+        "correct": 75,
+        "precision": 1.0,
+        "recall": 0.6521739130434783
+       }
+      },
+      "true_positives": 5,
+      "true_negatives": 75,
+      "false_positives": 34,
+      "false_negatives": 0,
+      "abstentions": 6
+     },
+     "metrics": {
+      "kappa": 0.13978494623655893,
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.8260869565217391,
+      "precision:yes": 0.1282051282051282,
+      "recall:yes": 1.0,
+      "precision:no": 1.0,
+      "recall:no": 0.6521739130434783,
+      "false_positive_rate": 0.2956521739130435,
+      "false_negative_rate": 0.0
+     }
+    }
+   },
+   "category_correct": 93,
+   "consent_FN": 0,
+   "consent_FP": 34,
+   "failed_stages": 6,
+   "mean_primary_balanced_accuracy": 0.6008907004830918
+  }
+ },
+ "validation_performance_accessed": false,
+ "selection_rule": "Score only selection120 after all four core conditions complete. Compare contrastive/evidence_first against no_examples; eligibility requires category correct count no lower, consent false negatives no higher, and no increase in failed stages, plus either fewer consent false positives or a higher mean primary balanced accuracy. Rank eligible by mean(category balanced accuracy, consent balanced accuracy), then fewer consent false positives, then fixed condition order. If neither eligible, record no eligible improvement and choose a diagnostic parent with smallest FN excess, then category-error excess, then highest mean balanced accuracy. The parent is never replaced from validation results.",
+ "design_sha256": "37227deb7a77c04fbc8ddb3a2831af43022c51b612e08fe27b63105304d5420b",
+ "note": "Primary-field eligibility and a prespecified ranking statistic, not a universal performance score. If no candidate qualifies, the parent is diagnostic only. Stability variants do not replace this parent after validation."
+}

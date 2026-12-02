@@ -1,0 +1,36 @@
+{
+ "files": {
+  "no_examples_outputs.json.gz": {
+   "sha256": "e94cd97500afce1d7c96facf8d0c8a546a4ca93c010e41cdcbdde8431f75d018",
+   "uncompressed_sha256": "0f7d4a89ca5f604acb1352c17763cff106348c172d3bb579521a401a8abb53fb",
+   "calls": 240
+  },
+  "legacy8_outputs.json.gz": {
+   "sha256": "d1dcf482449336e2d258b012552d9bb4979d92743f5dad7d4b2901cb0a765e6d",
+   "uncompressed_sha256": "e7a891f8a50786fc07b4bc586a4fd9aec5747291ccfb4e51a6824522b53a76de",
+   "calls": 240
+  },
+  "contrastive_outputs.json.gz": {
+   "sha256": "b340255accd76a230ba17ac3cd33a1b255c269169d3c34a9e034228a45c67fb9",
+   "uncompressed_sha256": "e15b3c1487616fdd1d2dd0597ec6d1041e0cb149fcbf983c87b0fad2cd2f3f17",
+   "calls": 240
+  },
+  "evidence_first_outputs.json.gz": {
+   "sha256": "1c0c61722ba7267dbe72955b7eff11da8c9cfded1f7004414b47bf837e2c90f0",
+   "uncompressed_sha256": "870630c4e3ffab3884167c0d6a3a43ad309afe7f459b97c4874d48757368ed8e",
+   "calls": 240
+  },
+  "selected_reordered_outputs.json.gz": {
+   "sha256": "966e8899aa1070b9a0879f6cf05650c8cf4f3de292efe7ff3192b4353bf41ec9",
+   "uncompressed_sha256": "971b9fb184491efef62c9134307caf0cd5b35175bc4337702cda182fcf13f1ed",
+   "calls": 240
+  },
+  "selected_bank2_outputs.json.gz": {
+   "sha256": "f25ed999c2564cf21846d97ce48c9aa1be8a60bdb4da86086ffbac6b362bef7f",
+   "uncompressed_sha256": "88b161469f601e2a1b494aa615d4506d5e5e51b50ba81da6483a67ef80c65d0a",
+   "calls": 240
+  }
+ },
+ "scope": "Authorized English development-only publication to a personal branch and new PR. No raw HTTP envelopes, credentials, report drafts or private handoffs. Historical test artifacts remain unchanged.",
+ "original_analysis_export_scope": "The analysis bundle was first produced locally before publication was requested; prediction bytes and metrics are unchanged."
+}
