@@ -1,0 +1,86 @@
+LUNA MEDIUM SINGLE: EXISTING 240-CALL DEVELOPMENT ABLATIONS
+December 2, 2026 (America/Phoenix)
+
+DESIGN
+All 240 existing nonfitting/non-accident calibration calls are compared under six single-agent conditions. Test is neither dispatched nor scored; no new human labels. The 120-call selection and 120-call internal validation partitions keep heuristic similar-caller-script groups together. Each half has 96 telemarketing,20 government-vishing and four company-vishing calls; consent-positive references number five/six. Historical development/test inspection remains a limitation; this is not an independent confirmatory holdout.
+Core conditions: no_examples and legacy8 reuse the matched earlier bounded single prompts with empty/eight-example lists. contrastive uses six category and six consent full-call fitting examples, field labels separated, same-topic opposing labels, and identity/topic distinction guidance. evidence_first adds source-quoted identity and caller speech-act observations before labels, plus explicit ambiguity/role checks, in the same model call.
+New bank1/bank2 use 924/1005 source words, versus 1059 in legacy8, with a <=1200-word cap. Their example count/format/guidance are package changes. Target/fit IDs are disjoint; new fitting sources with normalized caller-script Jaccard >=0.8 to any evaluation call are excluded. Released labels are copied, never corrected. Automatic candidate-screening tags are not new speech-act annotations. Some identity/category ambiguities remain in the source.
+Luna medium, max_output_tokens=32768, no temperature, context role only, same eight bounded fields; at most one contract repair. This evaluates direct bounded proposals, not a fresh complete-codebook pipeline. Failed stages produce abstentions rather than oracle/base-label fallbacks. All failures and uncertainty stay in denominators.
+Frozen selection-only parent: contrastive; passed predefined primary-improvement eligibility: False. Eligibility requires no category-correct-count loss, no consent-FN increase, no increase in failed stages versus no_examples, and either fewer FP or higher mean primary balanced accuracy. Ranking uses a prespecified mean of category/consent balanced accuracy, not a universal accuracy score. No validation performance selected or replaced the parent.
+After parent freezing, selected_reordered reverses its two example lists; selected_bank2 uses the alternative prespecified fitting bank. These are sensitivity checks, not opportunities to select another winner. One stochastic model sample per condition means sampling and prompt effects are not fully isolated.
+
+RESULTS
+Subset | Condition | Category correct | Category kappa | Category balanced accuracy | Consent correct | Consent kappa | Consent FP | Consent FN | Consent yes precision | Consent yes recall | Failed stages
+selection120 | no_examples | 103/120 | 0.5581 | 0.5028 | 91/120 | 0.1982 | 29 | 0 | 0.1471 | 1.0000 | 0
+selection120 | legacy8 | 107/120 | 0.7137 | 0.6889 | 95/120 | 0.2308 | 25 | 0 | 0.1667 | 1.0000 | 0
+selection120 | contrastive | 100/120 | 0.3769 | 0.4799 | 93/120 | 0.2136 | 27 | 0 | 0.1562 | 1.0000 | 0
+selection120 | evidence_first | 93/120 | 0.2963 | 0.3757 | 80/120 | 0.1398 | 34 | 0 | 0.1282 | 1.0000 | 6
+selection120 | selected_reordered | 96/120 | 0.3382 | 0.3993 | 94/120 | 0.2219 | 26 | 0 | 0.1613 | 1.0000 | 0
+selection120 | selected_bank2 | 98/120 | 0.3439 | 0.4729 | 91/120 | 0.1982 | 29 | 0 | 0.1471 | 1.0000 | 0
+validation120 | no_examples | 103/120 | 0.5170 | 0.7028 | 86/120 | 0.1905 | 34 | 0 | 0.1500 | 1.0000 | 0
+validation120 | legacy8 | 105/120 | 0.6691 | 0.8285 | 94/120 | 0.2529 | 26 | 0 | 0.1875 | 1.0000 | 0
+validation120 | contrastive | 102/120 | 0.4833 | 0.7528 | 90/120 | 0.2187 | 30 | 0 | 0.1667 | 1.0000 | 0
+validation120 | evidence_first | 93/120 | 0.2472 | 0.6021 | 83/120 | 0.1750 | 34 | 0 | 0.1500 | 1.0000 | 3
+validation120 | selected_reordered | 99/120 | 0.4062 | 0.6625 | 89/120 | 0.2112 | 31 | 0 | 0.1622 | 1.0000 | 0
+validation120 | selected_bank2 | 97/120 | 0.2714 | 0.6028 | 92/120 | 0.2350 | 28 | 0 | 0.1765 | 1.0000 | 0
+full240 | no_examples | 206/240 | 0.5385 | 0.6028 | 177/240 | 0.1945 | 63 | 0 | 0.1486 | 1.0000 | 0
+full240 | legacy8 | 212/240 | 0.6914 | 0.7587 | 189/240 | 0.2424 | 51 | 0 | 0.1774 | 1.0000 | 0
+full240 | contrastive | 202/240 | 0.4323 | 0.6163 | 183/240 | 0.2167 | 57 | 0 | 0.1618 | 1.0000 | 0
+full240 | evidence_first | 186/240 | 0.2726 | 0.4889 | 163/240 | 0.1570 | 68 | 0 | 0.1392 | 1.0000 | 9
+full240 | selected_reordered | 195/240 | 0.3718 | 0.5309 | 183/240 | 0.2167 | 57 | 0 | 0.1618 | 1.0000 | 0
+full240 | selected_bank2 | 195/240 | 0.3088 | 0.5378 | 183/240 | 0.2167 | 57 | 0 | 0.1618 | 1.0000 | 0
+original80 | no_examples | 72/80 | 0.5308 | 0.7010 | 60/80 | 0.1761 | 20 | 0 | 0.1304 | 1.0000 | 0
+original80 | legacy8 | 76/80 | 0.8234 | 0.9363 | 66/80 | 0.2523 | 14 | 0 | 0.1765 | 1.0000 | 0
+original80 | contrastive | 70/80 | 0.3671 | 0.6176 | 62/80 | 0.1973 | 18 | 0 | 0.1429 | 1.0000 | 0
+original80 | evidence_first | 63/80 | 0.1457 | 0.5319 | 58/80 | 0.1615 | 19 | 0 | 0.1364 | 1.0000 | 3
+original80 | selected_reordered | 69/80 | 0.4344 | 0.6789 | 62/80 | 0.1973 | 18 | 0 | 0.1429 | 1.0000 | 0
+original80 | selected_bank2 | 68/80 | 0.3084 | 0.6029 | 66/80 | 0.2523 | 14 | 0 | 0.1765 | 1.0000 | 0
+additional160 | no_examples | 134/160 | 0.5367 | 0.6062 | 117/160 | 0.2022 | 43 | 0 | 0.1569 | 1.0000 | 0
+additional160 | legacy8 | 136/160 | 0.6443 | 0.7427 | 123/160 | 0.2371 | 37 | 0 | 0.1778 | 1.0000 | 0
+additional160 | contrastive | 132/160 | 0.4483 | 0.6142 | 121/160 | 0.2247 | 39 | 0 | 0.1702 | 1.0000 | 0
+additional160 | evidence_first | 123/160 | 0.3170 | 0.4937 | 105/160 | 0.1538 | 49 | 0 | 0.1404 | 1.0000 | 6
+additional160 | selected_reordered | 126/160 | 0.3474 | 0.5109 | 121/160 | 0.2247 | 39 | 0 | 0.1702 | 1.0000 | 0
+additional160 | selected_bank2 | 127/160 | 0.3078 | 0.5250 | 117/160 | 0.2022 | 43 | 0 | 0.1569 | 1.0000 | 0
+
+MEASURED INTERPRETATION
+Neither new core package passed the predefined selection-only primary-improvement guard. contrastive was frozen as the less harmful diagnostic parent, not adopted as an improvement. Internal validation confirmed no advantage over legacy8: category correct counts were no_examples 103/120, legacy8 105/120, contrastive 102/120, evidence_first 93/120. Reordered and alternative-bank diagnostic variants reached only 99/120 and 97/120. Validation was not used to replace the parent.
+On full240, the original eight-example control has the strongest primary point results: category 212/240 (88.3%), kappa0.691, balanced accuracy0.759; consent FP51 and FN0. The empty-list control has 206/240 (85.8%), kappa0.538, balanced accuracy0.603, FP63/FN0. Category accuracy gain is +2.5 percentage points with an exploratory whole-call interval [-1.67,+7.50], so the overall-accuracy difference is uncertain. The validation category balanced-accuracy gain is +0.1257 [0.0547,0.2047] and consent accuracy gain +0.0667 [0.0250,0.1167]; intervals are unadjusted.
+The new contrastive/identity-guidance package overcorrects toward telemarketing: government-vishing recall is 10/40 (25.0%) versus 19/40 (47.5%) with no examples and 35/40 (87.5%) with legacy8. Of government calls correctly labeled by legacy8, 25 switch to telemarketing under contrastive (20 subsidy, five health insurance). Saved concise rationales invoke a lack of explicit government affiliation. This is consistent with overly restrictive identity guidance relative to released conventions, but the ablation changes examples and guidance together and does not isolate which component caused the regression. It is not evidence that contrastive examples are universally ineffective.
+Evidence-first has nine final contract failures (eight non-verbatim quotes and one missing ambiguity flag), retained as abstentions/errors. Even granting all nine failed calls correct category would yield at most 195/240, below the no-example206/240 and legacy8212/240; technical failures alone do not explain the loss. Its full240 government-vishing recall is only7/40 (17.5%), and all five secondary scores regress versus no_examples. Do not relax source checks or remove failed calls to claim an improvement.
+All six conditions detect all 11 released consent-positive development calls, including all six validation positives. Thus the study does not demonstrate a consent false-negative improvement; it has no positive misses to repair, and the positive references remain few. Legacy8 positive precision is still only11/62 (17.7%). Full240 contrastive reduces FP63 to57 versus no_examples but increases them relative to legacy851; evidence-first reaches FP68 plus nine negative-reference abstentions. These data do not establish that the previously observed test false-negative pattern is solved.
+The diagnostic variants do not stabilize the new package: full240 category correct falls from202 to195 both after reversal and after bank replacement. Category balanced accuracy falls from0.616 to0.531/0.538. One fresh stochastic draw per condition prevents attributing all variation to order/bank alone; report sensitivity rather than a pure causal order effect.
+Legacy8 also has tradeoffs: full240 qualification-question F1 is0.6709 versus no_examples0.6829, transfer-intent kappa0.8919 versus0.9009 and transfer-success kappa0.3936 versus0.4028. It remains an efficient experimental reference, not a validated wholesale pipeline replacement. No test generalization claim follows from this reused development study.
+Recommendation: keep the original eight-example single as the development comparison reference and do not adopt either new package. A future development-only ablation can separate bank selection from affiliation rules and use programmatically recovered source text from cited indices instead of asking the model to regenerate quotations. That future method has not been run; no new API requests are made for this interpretation.
+
+ALL SECONDARY BOUNDED SCORES
+Topic, transfer intent, transfer success and name disclosure use Cohen kappa; qualification questions use pooled set F1. No test human-outcome labels are read.
+Subset | Condition | Topic | Transfer intent | Transfer success | Name disclosure | Question-set F1
+validation120 | no_examples | 0.8677 | 0.8335 | 0.4938 | 0.7414 | 0.6564
+validation120 | legacy8 | 0.8778 | 0.8147 | 0.4436 | 0.7768 | 0.6495
+validation120 | contrastive | 0.8783 | 0.8335 | 0.4386 | 0.8148 | 0.6463
+validation120 | evidence_first | 0.8484 | 0.7838 | 0.3074 | 0.6629 | 0.6073
+validation120 | selected_reordered | 0.8778 | 0.8147 | 0.4178 | 0.7414 | 0.6805
+validation120 | selected_bank2 | 0.8681 | 0.8335 | 0.4656 | 0.7768 | 0.6514
+full240 | no_examples | 0.8459 | 0.9009 | 0.4028 | 0.7067 | 0.6829
+full240 | legacy8 | 0.8558 | 0.8919 | 0.3936 | 0.7273 | 0.6709
+full240 | contrastive | 0.8412 | 0.9099 | 0.4004 | 0.7488 | 0.6758
+full240 | evidence_first | 0.7915 | 0.8355 | 0.3181 | 0.5707 | 0.6535
+full240 | selected_reordered | 0.8404 | 0.8919 | 0.4170 | 0.6870 | 0.6897
+full240 | selected_bank2 | 0.8256 | 0.8919 | 0.3882 | 0.7273 | 0.6835
+
+UNCERTAINTY AND COST
+All primary own intervals and predefined paired contrasts use 1000 whole-call bootstrap draws, seed598; undefined draws are skipped and counted. Internal validation additionally has paired heuristic-script-group intervals. Unadjusted, small rare-class counts, correlated scripts and reused development constrain interpretation. Full240 is descriptive after selection; internal validation is the prespecified check. Uncertainty/abstentions are reported separately and never removed to improve accuracy.
+Condition | Unique responses | Recorded USD | Input tokens | Output tokens incl.thinking | Native thinking | Repairs | Failed stages | Mean provider seconds/response
+no_examples | 242 | 0.4725198 | 1283389 | 215842 | 168630 | 2 | 0 | 5.44
+legacy8 | 245 | 0.6468946 | 2071503 | 232594 | 184913 | 5 | 0 | 5.79
+contrastive | 246 | 0.6445054 | 2076297 | 229246 | 180963 | 6 | 0 | 5.75
+evidence_first | 265 | 0.8661750 | 2360900 | 393995 | 294573 | 25 | 9 | 8.29
+selected_reordered | 247 | 0.6595710 | 2082665 | 243038 | 194991 | 7 | 0 | 6.14
+selected_bank2 | 244 | 0.6628092 | 2152176 | 232374 | 184781 | 4 | 0 | 5.93
+Total study USD 3.9524750; quota-probe USD 0.0002084; total new recorded USD 3.9526834. Shared inference/admission/selection wall time 2859.81 seconds, excluding implementation, probe and final analysis. Conditions are interleaved; standalone per-condition wall times are not measured.
+Peak native provider TPM 367,647/750,000; peak conservative admitted tokens 637,473; peak in flight 6; HTTP errors 0. Cost is native recorded usage, not a provider invoice. All transmissions reread the local designated MAS key; no key value is stored in artifacts or environment variables.
+
+AUDIT
+{'all_checks_passed': True, 'request_payloads_checked': 1489, 'all_target_ids_in_development240': True, 'test_inference_or_scoring': False, 'new_human_labels': 0, 'prior_test_artifacts_unchanged': True, 'selection_frozen_before_stability': True, 'no_validation_reselection': True, 'design_sha256': '37227deb7a77c04fbc8ddb3a2831af43022c51b612e08fe27b63105304d5420b', 'selection_sha256': 'b26b761873fc8775ac0284826e5286dc461d8cf94ece4007a45e52383cffdb49', 'analysis_script_sha256': 'b8299283fc64ed454fdaf623e531bfbfc6df254c516e46bef571f1188cbcbbc7'}
+Reused development data; internal validation split is prospectively hidden in this run, not a pristine external holdout. Only 5/6 consent-positive references and four company-vishing calls per half. One model sample per condition/call; order and bank variants give limited sensitivity checks. Script groups are heuristic. Example count/content/guidance are package changes; evidence-first also changes the output schema and checks. Invalid outputs/abstentions remain errors where applicable; uncertainty does not remove calls. No test or finalized test human-outcome scores are read.
+Files: results.json, field_metrics.csv, class_metrics.csv, confusion.csv, paired_comparisons.csv, uncertainty.csv, cost.csv, comparison.png, and evidence/ with fixed design/split/banks/selection and six compressed output archives. Raw HTTP envelopes remain local. Explicitly authorized publication is limited to selected English programs, evaluation assets and experiment documentation on a personal branch/PR; credentials, report drafts, slides and private handoffs are excluded.

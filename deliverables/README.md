@@ -1,6 +1,6 @@
 # English result deliverables
 
-Updated December 1, 2026. Source transcripts, human inputs and frozen splits remain unchanged.
+Updated December 2, 2026. Source transcripts, human inputs and frozen splits remain unchanged.
 
 ## Version 1: GPT-4.1 architecture comparison
 
@@ -41,6 +41,13 @@ Both Luna and Sol use medium on the same 583 existing test calls, with single/MA
 - Existing test: [English findings](LUNA_FEWSHOT_TEST_2026-12-01_FINDINGS.txt), [complete JSON](LUNA_FEWSHOT_TEST_2026-12-01.json), [primary scores](LUNA_FEWSHOT_TEST_2026-12-01_PRIMARY.csv), [all field scores](LUNA_FEWSHOT_TEST_2026-12-01_FIELD_RESULTS.csv), [paired contrasts](LUNA_FEWSHOT_TEST_2026-12-01_PAIRED.csv), [class metrics](LUNA_FEWSHOT_TEST_2026-12-01_CLASS_METRICS.csv), [confusion](LUNA_FEWSHOT_TEST_2026-12-01_CONFUSION.csv), [human outcomes](LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_QUALIFICATION.csv), [human confusion](LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_CONFUSION.csv), [costs](LUNA_FEWSHOT_TEST_2026-12-01_COST.csv), [primary chart](LUNA_FEWSHOT_TEST_2026-12-01_PRIMARY.png), [all-field chart](LUNA_FEWSHOT_TEST_2026-12-01_FIELDS.png), [frozen design/source/examples/predictions](luna_fewshot_test_v6/).
 
 The exact eight fitting examples are shared by all roles/targets. Development uses fresh matched empty/eight-example conditions on 80 calls. Test uses the same fixed bank on all 583 existing calls and saved Version 4 historical controls; it is an exploratory version contrast with a service-window/common-wording difference. No new human labels or post-test prompt tuning. Offline verification: `python3 tools/verify_luna_fewshot_dev80.py` and `python3 tools/verify_luna_fewshot_test.py`.
+
+## Version 7: development-only prompt ablation on 240 calls
+
+- [English findings](luna_dev240_2026-12-02/findings.txt), [exact results](luna_dev240_2026-12-02/results.json), [field scores](luna_dev240_2026-12-02/field_metrics.csv), [class metrics](luna_dev240_2026-12-02/class_metrics.csv), [confusion](luna_dev240_2026-12-02/confusion.csv), [paired contrasts](luna_dev240_2026-12-02/paired_comparisons.csv), [uncertainty](luna_dev240_2026-12-02/uncertainty.csv) and [cost](luna_dev240_2026-12-02/cost.csv).
+- [English comparison figure](luna_dev240_2026-12-02/comparison.png) and [frozen design, split, fitting examples, selection, compressed predictions and inference source](luna_dev240_2026-12-02/evidence/).
+
+Luna medium single, six conditions, selection120/validation120; prior development exposure remains explicit. Neither new package passed the selection guard; original eight examples retain the strongest primary point estimates. All 11 consent positives are detected, so no false-negative improvement is demonstrated. Nine evidence-first failures remain errors. No test inference/scoring or new human labels. Offline verification: `python3 tools/verify_luna_dev240.py`. The original completed analysis source is preserved byte-for-byte.
 
 ## Submission drafts
 

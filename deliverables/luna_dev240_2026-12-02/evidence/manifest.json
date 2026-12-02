@@ -1,0 +1,28 @@
+{
+ "status": "complete",
+ "partition": "development_only",
+ "test_forbidden": true,
+ "conditions": [
+  "no_examples",
+  "legacy8",
+  "contrastive",
+  "evidence_first",
+  "selected_reordered",
+  "selected_bank2"
+ ],
+ "calls_per_condition": 240,
+ "design_sha256": "37227deb7a77c04fbc8ddb3a2831af43022c51b612e08fe27b63105304d5420b",
+ "started_utc": "2026-12-02T07:53:40.297319+00:00",
+ "sessions": [
+  {
+   "ended_utc": "2026-12-02T08:41:20.119631+00:00",
+   "wall_seconds": 2859.813872458064,
+   "status": "complete"
+  }
+ ],
+ "prior_wall_seconds": 0,
+ "selection_sha256": "b26b761873fc8775ac0284826e5286dc461d8cf94ece4007a45e52383cffdb49",
+ "wall_seconds": 2859.813872458064,
+ "ended_utc": "2026-12-02T08:41:20.119646+00:00",
+ "completed_conditions_calls": 1440
+}

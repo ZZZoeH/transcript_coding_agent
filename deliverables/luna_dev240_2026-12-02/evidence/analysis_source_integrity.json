@@ -1,0 +1,5 @@
+{
+ "path": "tools/summarize_luna_dev240.py",
+ "sha256": "b8299283fc64ed454fdaf623e531bfbfc6df254c516e46bef571f1188cbcbbc7",
+ "scope": "The exact analysis source is committed at this path; publication-only scope/snapshot changes do not rewrite completed metrics."
+}
