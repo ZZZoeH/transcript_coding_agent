@@ -27,6 +27,14 @@ The same 30 development calls were used for both efforts and all three arms. Hig
 
 The same 30 development calls support all matched efforts/arms. Existing Luna outputs are reused without rerunning; no Sol test inference or human-outcome test scoring is included. See paired intervals and field reference counts before interpreting differences. Shared logical-arm cost rows must not be summed as actual spend.
 
+## Version 4: full medium-only exploratory test comparison
+
+- [English findings](MEDIUM_TEST_FINDINGS_2026-12-01.txt), [complete result JSON](MEDIUM_TEST_RESULTS_2026-12-01.json).
+- [Field scores and intervals](MEDIUM_TEST_FIELD_RESULTS_2026-12-01.csv), [all paired contrasts](MEDIUM_TEST_PAIRED_COMPARISONS_2026-12-01.csv), [human outcomes](MEDIUM_TEST_HUMAN_QUALIFICATION_2026-12-01.csv), [class confusion counts](MEDIUM_TEST_HUMAN_CONFUSION_2026-12-01.csv), [subgroups](MEDIUM_TEST_SUBGROUP_RESULTS_2026-12-01.csv), [logical costs/latencies](MEDIUM_TEST_COST_LATENCY_2026-12-01.csv).
+- [Comparison chart](MEDIUM_TEST_COMPARISON_2026-12-01.png), [compute chart](MEDIUM_TEST_COST_LATENCY_2026-12-01.png), [frozen design, analysis plan and compressed predictions](medium_test_v4/).
+
+Both Luna and Sol use medium on the same 583 existing test calls, with single/MAS/vote arms. Earlier test inspection makes these results exploratory. The same 50 finalized human outcomes score every arm; they were not examples. Shared logical costs overlap; use actual unique study totals. Earlier development-only findings remain historical versioned records. Run `python3 tools/verify_medium_test.py` without API credentials to verify the published evidence.
+
 ## Submission drafts
 
 Older report and slide drafts are historical and have not been silently replaced with the new experiment findings. Report drafts, presentation revisions, private handoff notes and API credentials are outside this result publication. Reconcile findings into the final submission and have members confirm contributions and personally complete integrity details/signatures.

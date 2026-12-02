@@ -26,6 +26,22 @@ Four unique stages per effort/call support the same single, three-agent MAS and 
 
 The ASU Responses API supplies native thinking-token/cost metadata; its OpenAI-compatibility reasoning-token field reports zero and is not used for reasoning accounting. Output counts already include thinking and must not have thinking added again. Recorded shared request cost is the actual study total; standalone logical arm costs overlap. Provider mean response time and observed shared wall time have different meanings. Implementation/probes/offline analysis are outside the reported study wall time.
 
+## Few-shot scope and inherited predictions
+
+The earlier full-codebook reviewed profile uses few-shot in-context learning: 72 released fitting snippets from 68 calls, with eight retrieved examples per target request. These are fitting annotations, not test cases, target labels or independent human qualification answers. Saved reviewed requests confirm that eight examples were actually sent. Model weights are not fine-tuned.
+
+The bounded architecture comparisons (GPT-4.1, Luna and Sol) do not append those fitting examples to their new eight-field prompts. They use the codebook, reviewed operational conventions and role instructions. Judge peer hypotheses are generated proposals, not labeled human demonstrations. Locked fields inherit the earlier adopted predictions and therefore retain the influence of that earlier few-shot pipeline. This is neither an end-to-end zero-shot system nor an experiment isolating the effect of few-shot prompting.
+
+The medium-only test freezes that same bounded prompt before inference. No new examples are introduced during test. This keeps the test comparison aligned with the development architecture/effort comparisons; a few-shot ablation would require a separately designed development experiment.
+
+## Version 4 medium-only test
+
+After the development effort comparisons, the user fixed medium and authorized full test evaluation. Both Luna and Sol use all 583 existing test IDs, with fixed single/MAS/vote controls and unchanged development codebook, role prompts, schema, evidence policy, 32768 output bound, merge and one-contract-repair limit. Conditions are interleaved through one model-priced project quota guard. High is not rerun. The design was frozen before new inference; the explicit analysis plan was frozen before any new test performance inspection. No test-stage prompt tuning or performance-guided retries are performed.
+
+The analysis reports every prespecified field, paired whole-call contrasts, finalized 50-call human outcome scores, technical failures, fallback/parent counts, descriptive subgroups and actual recorded usage. Preserved fields remain inherited base output. Human abstentions stay errors in full-denominator scores; answered-only results are conditional. The prior test exposure remains: selecting medium on development does not restore an independent holdout. Historical GPT-4.1 comparisons have different endpoint/temperature and contract-failure behavior. Model-specific judge hypotheses and validation-repair content derive from each model and can differ.
+
+One shared guard pools TPM and monthly costs across Luna and Sol while reserving each model's actual catalog price. Checkpoints retain request/response receipts; unresolved transmissions stop rather than silently incur duplicate requests. Per-response provider time and the shared interleaved wall clock are not independent-arm runtimes or measured human labor. Whole-call bootstrap uses 1000 rounds and seed 598; field comparisons are unadjusted for multiplicity. See the current result bundle and CSVs for exact denominators and all contrasts.
+
 ## Scores, missingness and uncertainty
 
 Call-level categorical measures use unweighted Cohen's kappa. Turn-label sets use pooled micro-F1; qualification-question summaries use pooled set F1. Missing reference values are excluded only according to the original scorer. Human qualification accuracy uses all 50 finalized reference calls and counts abstentions as errors; coverage and answered-only accuracy are separately reported. Different metric/reference types are not interchangeable.

@@ -74,7 +74,7 @@ Read the [English findings](deliverables/LUNA_DEV30_FINDINGS_2026-12-01.txt), [c
 
 ## Version 3: GPT-6 Sol on the matched development sample
 
-Completed `openai/gpt6_sol` at medium/high reasoning on the **same frozen 30 development calls** as Luna, with identical single, MAS and three-vote controls. The model identifier is the only intended model-setting difference at a fixed effort; judge inputs and repair feedback can differ because they derive from proposals produced by each model. No Sol test run has occurred.
+Completed `openai/gpt6_sol` at medium/high reasoning on the **same frozen 30 development calls** as Luna, with identical single, MAS and three-vote controls. The model identifier is the only intended model-setting difference at a fixed effort; judge inputs and repair feedback can differ because they derive from proposals produced by each model. This development pilot did not run Sol test; the later medium-only test is reported in Version 4.
 
 | Measure | Reference calls | Single medium/high | MAS medium/high | Vote3 medium/high |
 |---|---:|---:|---:|---:|
@@ -96,6 +96,52 @@ Read the [English findings](deliverables/SOL_DEV30_FINDINGS_2026-12-01.txt), [So
 
 Verify Sol predictions and matched point results offline with `python3 tools/verify_sol_dev30.py`. Regenerate the English figures with `python3 tools/plot_sol_effort_dev30.py` and `python3 tools/plot_sol_luna_dev30.py` (Matplotlib/NumPy required).
 
+## Version 4: medium-only comparison on all 583 existing test calls
+
+**Completed:** Luna and Sol at medium reasoning, each with single, three-agent MAS and three-vote controls. Both models use the same frozen 583 test calls and the same bounded development prompt/schema/merge/repair contract. High is not rerun. The test was inspected in earlier project work; all comparisons are **exploratory**, not a fresh confirmatory holdout.
+
+| System | Category kappa | Topic kappa | Consent kappa | Transfer-intent kappa | Transfer-success kappa | Name-disclosure kappa | Question-set F1 | Human outcome accuracy (50) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Adopted gap filling | 0.527 | 0.750 | 0.396 | 0.837 | 0.061 | 0.472 | 0.633 | 84% |
+| GPT-4.1 single | 0.577 | 0.772 | 0.388 | 0.880 | 0.267 | 0.528 | 0.613 | 82% |
+| GPT-4.1 MAS | 0.584 | 0.772 | 0.388 | 0.883 | 0.255 | 0.546 | 0.628 | 82% |
+| GPT-4.1 vote 3 | 0.591 | 0.762 | 0.335 | 0.880 | 0.275 | 0.532 | 0.620 | 82% |
+| Luna medium single | 0.426 | 0.788 | 0.174 | 0.887 | 0.411 | 0.769 | 0.685 | 98% |
+| Luna medium MAS | 0.467 | 0.798 | 0.158 | 0.891 | 0.432 | 0.763 | 0.684 | 96% |
+| Luna medium vote 3 | 0.530 | 0.796 | 0.177 | 0.894 | 0.401 | 0.781 | 0.678 | 98% |
+| Sol medium single | 0.338 | 0.824 | 0.155 | 0.868 | 0.471 | 0.787 | 0.676 | 92% |
+| Sol medium MAS | 0.390 | 0.819 | 0.158 | 0.868 | 0.402 | 0.769 | 0.673 | 92% |
+| Sol medium vote 3 | 0.557 | 0.822 | 0.161 | 0.872 | 0.471 | 0.787 | 0.676 | 92% |
+
+Kappa, question-set F1 and human outcome accuracy have different meanings/references. Missing release labels follow the original scorer; transfer-success reference counts are in the field CSV. Human accuracy uses the same 50 finalized A/B/C labels and counts abstentions as errors. Locked turn labels and excluded call fields inherit the adopted base and are not new model improvements. Historical GPT-4.1 differs in endpoint/temperature and technical failure rates.
+
+**Key findings:** Luna single and vote reach **49/50 (98%)** human outcome accuracy versus adopted **42/50 (84%)**; Luna MAS reaches 48/50, and every Sol arm reaches 46/50. Luna single minus adopted is +14 percentage points, paired 95% interval [+6, +24]. The sole mismatch-class reference is missed by every system, so 98% does not establish minority-class reliability. Luna single improves question F1, transfer-success and name-disclosure agreement, while category and consent regress. MAS does not provide a consistent gain over its single/vote controls; Sol costs about **7.65 times** Luna for the unique shared study. No wholesale pipeline replacement or post-test per-field combination is adopted.
+
+![Medium test model and architecture comparison](deliverables/MEDIUM_TEST_COMPARISON_2026-12-01.png)
+
+| Actual new shared study usage | Luna medium | Sol medium |
+|---|---:|---:|
+| Unique returned responses | 2356 | 2335 |
+| Input tokens | 12428695 | 12307901 |
+| Output tokens, including thinking | 2219185 | 1139147 |
+| Native thinking tokens | 1751760 | 667072 |
+| Failed logical stages | 0 | 0 |
+| Contract repairs | 24 | 3 |
+| Recorded study USD | 4.704924 | 36.007272 |
+| Mean provider seconds/response | 6.21 | 4.55 |
+
+Total new recorded expense including the quota probe: **USD 40.712401**. Shared interleaved inference/admission wall time: **6094.4 seconds**; this excludes setup/probe/offline analysis and is not independent-arm or human time. Peak recorded provider usage: **348,282 / 750,000 TPM**. HTTP errors: **0**. Logical arm charges overlap and must not be summed.
+
+![Medium test compute costs and processing time](deliverables/MEDIUM_TEST_COST_LATENCY_2026-12-01.png)
+
+Read the [English findings](deliverables/MEDIUM_TEST_FINDINGS_2026-12-01.txt), [complete result JSON](deliverables/MEDIUM_TEST_RESULTS_2026-12-01.json), [all field scores](deliverables/MEDIUM_TEST_FIELD_RESULTS_2026-12-01.csv), [all paired contrasts](deliverables/MEDIUM_TEST_PAIRED_COMPARISONS_2026-12-01.csv), [human qualification results](deliverables/MEDIUM_TEST_HUMAN_QUALIFICATION_2026-12-01.csv), [class confusion counts](deliverables/MEDIUM_TEST_HUMAN_CONFUSION_2026-12-01.csv), [subgroups](deliverables/MEDIUM_TEST_SUBGROUP_RESULTS_2026-12-01.csv), [logical costs/latencies](deliverables/MEDIUM_TEST_COST_LATENCY_2026-12-01.csv), and [frozen design/prediction bundle](deliverables/medium_test_v4/). The analysis reports all prespecified outcomes with paired whole-call bootstrap intervals; unadjusted field comparisons do not establish universal superiority or support post-test prompt tuning.
+
+## Few-shot prompting scope
+
+The earlier full-codebook reviewed coder uses **eight retrieved labeled examples per request**, drawn from **72 fitting snippets in 68 calls**. This is in-context learning, not model fine-tuning. Test cases and finalized human test answers are excluded from the demonstration pool.
+
+The newer bounded single/MAS/vote passes do not attach those demonstrations; they share the codebook and reviewed conventions. Their locked fields inherit the earlier few-shot base predictions. Judge proposals are model outputs, not human-labeled demonstrations. Accordingly, these results do not isolate a few-shot effect or establish an end-to-end zero-shot system. See [methods](docs/METHODS.md).
+
 ## Motivation and scope of generalization
 
 Primary stakeholders are qualitative/security researchers, human coders and adjudicators who need consistent annotations with source-turn evidence. Verified aggregates may assist campaign analysts and telephone-abuse teams. This is a transcript research workflow, not a validated real-time fraud detector or call-blocking service.
@@ -110,6 +156,7 @@ The coding/scoring pipeline uses Python standard-library modules. Run from the r
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 tools/verify_published_experiments.py --version all
 python3 tools/verify_sol_dev30.py
+python3 tools/verify_medium_test.py
 ```
 
 Figure generation additionally requires `matplotlib` and `numpy`; it reads committed summaries and makes no API requests:
@@ -120,6 +167,7 @@ python3 tools/plot_mas_results.py
 python3 tools/plot_luna_effort_dev30.py
 python3 tools/plot_sol_effort_dev30.py
 python3 tools/plot_sol_luna_dev30.py
+python3 tools/plot_medium_test.py
 ```
 
 The [runbook](docs/RUNBOOK.md) explains local checkpoint reconstruction and separates offline scoring from paid inference. The original telephony implementation is not this coding runner.

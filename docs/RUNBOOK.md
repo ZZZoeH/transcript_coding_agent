@@ -55,3 +55,21 @@ A new paid inference run requires a distinct output directory, recorded model/se
 ## Submission materials
 
 Result publication does not publish local report drafts, private handoff notes, signatures or presentation revisions. Update final course materials from the current English findings and keep version/sample/metric distinctions explicit. Each member confirms their own contribution and signs their own integrity attachment.
+
+## Medium-only test publication
+
+The complete medium test is `runs/agent/medium_test_20261201/`; all raw transport checkpoints stay local. Its publication bundle is `deliverables/medium_test_v4/`. Offline publication verification does not require this private archive or a key:
+
+```bash
+python3 tools/verify_medium_test.py
+python3 tools/plot_medium_test.py
+```
+
+With the original completed local archive, the following commands regenerate analysis and publication artifacts without model calls:
+
+```bash
+python3 tools/summarize_medium_test.py
+python3 tools/export_medium_test.py
+```
+
+The frozen runner is `tools/run_medium_test.py`; a completed run exits without additional requests. Do not edit design/source hashes to force a new run. The shared `coding/asu_medium_test_guard.py` uses medium only and reserves model-specific prices against one TPM/monthly ledger. Unknown transmissions require receipt/ledger review before recovery. Report drafts and private handoff notes remain outside the result publication.
