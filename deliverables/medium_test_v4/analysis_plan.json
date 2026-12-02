@@ -1,0 +1,75 @@
+{
+ "fields": [
+  "category",
+  "subcategory",
+  "hook_phase.consent",
+  "hook_phase.transfer.intent",
+  "hook_phase.transfer.success",
+  "hook_phase.caller_identification.name",
+  "hook_phase.qualification.question"
+ ],
+ "pairs": [
+  [
+   "luna_single",
+   "adopted"
+  ],
+  [
+   "luna_MAS",
+   "adopted"
+  ],
+  [
+   "luna_vote3",
+   "adopted"
+  ],
+  [
+   "sol_single",
+   "adopted"
+  ],
+  [
+   "sol_MAS",
+   "adopted"
+  ],
+  [
+   "sol_vote3",
+   "adopted"
+  ],
+  [
+   "luna_MAS",
+   "luna_single"
+  ],
+  [
+   "luna_MAS",
+   "luna_vote3"
+  ],
+  [
+   "sol_MAS",
+   "sol_single"
+  ],
+  [
+   "sol_MAS",
+   "sol_vote3"
+  ],
+  [
+   "sol_single",
+   "luna_single"
+  ],
+  [
+   "sol_MAS",
+   "luna_MAS"
+  ],
+  [
+   "sol_vote3",
+   "luna_vote3"
+  ]
+ ],
+ "bootstrap": {
+  "unit": "paired_whole_call",
+  "rounds": 1000,
+  "seed": 598,
+  "multiplicity_adjustment": false
+ },
+ "human_reference": "Final 50-call A/B/C qualification outcome sheet; not provided to models or used to select medium.",
+ "historical_GPT41": "Show point estimates for the same bounded task and test IDs; GPT-4.1 uses the earlier endpoint/temperature and has different technical failure rates.",
+ "rules": "No performance summary before all 1166 call-model conditions complete. Report all fields/failures; no post-test prompt tuning or per-field arm adoption.",
+ "inference_design_sha256": "f699f8e763495058761b6ec6e716d1515ede54671f11f36f7c979980bcd05705"
+}

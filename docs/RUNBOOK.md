@@ -1,101 +1,88 @@
-# Running and completing the project
+# Offline reproduction and guarded inference
 
-Run commands from the repository root. The research pipeline uses Python 3.10+ standard-library modules; no pip install is needed. `paper_system_implementation.py` is the original telephony system and is unrelated to this transcript coding experiment.
+Run from the repository root with Python 3.10+. Preserve source transcripts, frozen splits, human sheets and historical output directories.
 
-## Reproduce offline checks
-
-```bash
-python3 tests/test_pipeline.py
-python3 -m unittest discover -s tests -p 'test_agent.py' -v
-python3 -m coding.audit --output runs/audit/dataset_audit.json
-python3 -m coding.baseline splits/test_ids.txt runs/baseline/test_predictions.json
-python3 -m coding.validate runs/baseline/test_predictions.json splits/test_ids.txt
-python3 -m coding.evaluate runs/baseline/test_predictions.json splits/test_ids.txt --extended
-```
-
-Do not regenerate `splits/` or overwrite the qualification packet. Data, ID files, and human coding sheets are preserved. Validation exits nonzero on malformed output and scoring refuses incomplete predictions. The loader rejects duplicate call IDs instead of choosing an annotation automatically.
-
-## Frozen novelty experiment
-
-The existing `runs/novelty/reference_calibrated.json` is the current reference. It withholds `accident_claim` calls, uses 1,018 development calls for topic vectors and 240 disjoint development calls for threshold calibration, and excludes 100 development calls from the withheld topic. Its 44 topic centroids and IDF never use test transcripts. The threshold is the fifth percentile of similarities for known-topic calibration calls. It is fixed during inference. No human-confirmed aliases are added during an evaluation run.
-
-The earlier `reference.json` and `test_results.json` retain the initial fixed-threshold experiment. `test_results_calibrated.json` retains the revised experiment. Because the initial test results were inspected before development-only recalibration, the revised test experiment is exploratory. Do not tune again against this test set and call it a fresh confirmatory result.
-
-To score the current detector again, use a new output path:
+## Verify published evidence without API calls
 
 ```bash
-python3 -m coding.novelty_eval runs/novelty/reference_calibrated.json splits/test_ids.txt runs/novelty/reproduction.json
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 tools/verify_published_experiments.py --version all
 ```
 
-Reference-only detection is a weak lexical comparator. It is not the complete LLM novelty mechanism. The agent also flags inferred topics absent from the reference and literal unconfirmed topic/organization candidates. Evaluate both variants separately. Withholding a topic from a reference does not remove that topic from a model's pretraining or the public codebook.
+The versioned publication bundle includes compressed saved predictions, design/selection, checksums and audits. The verifier reads these bundles and the existing source data, checks ID coverage and hashes, and recalculates published point scores. It never invokes a live transport or reads an API key. Raw provider responses and complete checkpoint histories remain local, so reproducing billing/provenance from raw HTTP evidence requires that private archive. Their saved audits are published for review.
 
-## Prepare the ASU connection
+Historical base predictions are already committed as `.json.gz` under `runs/agent/refined_v2_20261126/`. New tests can read those compressed fixtures directly; decompression is unnecessary for the public verifier.
 
-The user's project is `ecc2a166ce994c6280373e494d39aa28`. API access is still pending. We could not inspect the authenticated CreateAI project, so its allowed provider/model IDs are not assumed.
+## Regenerate charts from committed summaries
 
-Copy `.env.example` to a local `.env` and fill in the granted key and the exact provider/model identifiers shown in CreateAI. Then load it in the current shell:
+Install Matplotlib and NumPy in an isolated environment if needed. These plotting commands make no network requests:
 
 ```bash
-source .env
+python3 tools/plot_mas_development.py
+python3 tools/plot_mas_results.py
+python3 tools/plot_luna_effort_dev30.py
 ```
 
-`.env` is ignored by Git. The runner reads `ASU_API_KEY` from the environment, never includes it in saved requests or manifests, and does not follow HTTP redirects. It uses the native ASU `/query` API and nested `model_params.response_format` JSON Schema contract documented at https://docs.aiml.asu.edu/endpoints/query.md. No SDK dependency is needed. Confirm actual model/schema support with a small development smoke test once access is granted.
+## Original local experiment archive
 
-## Dry run with no key or network calls
+GPT-4.1 local checkpoints live at `runs/agent/mas_20261130_v2/`. Its frozen source/input hashes are authoritative; do not edit manifests to force resume. `tools/run_mas_study.py` has separate initialization, run, evaluate and selection commands. It expects the original local checkpoint/base-prediction layout; the compact publication bundle is not a substitute for the full raw archive.
+
+With that existing archive, scoring and accounting can be refreshed offline in this order:
 
 ```bash
-python3 -m coding.agent splits/dev_ids.txt runs/novelty/reference_calibrated.json runs/dry_run/new --dry-run --limit 3
+python3 tools/run_mas_study.py evaluate --partition test
+python3 tools/audit_mas_usage.py
+python3 tools/summarize_mas_study.py
+python3 tools/audit_mas_provenance.py
 ```
 
-Inspect `calls/*/request.json` to confirm the caller/callee roles, codebook and schema. Source `codes` objects, held-out labels, withheld-topic metadata, credentials and reliability sample examples are never sent. Dry-run requests have no model predictions and cannot be scored as LLM results.
+The usage audit removes replayed provider envelopes after a fresh aggregation, without changing scores. These commands are not needed to verify the committed point results. Do not use `run` when the intent is offline reproduction.
 
-## Development smoke test and final test run
+## Luna development evidence
+
+`deliverables/luna_dev30_v2/` publishes the frozen 30-call sample, design, completion manifest and six compressed prediction files. Use `--version luna` with the public verifier to check these outputs, reference denominators and point scores, without API access. The public sample only changes the original absolute parent-pool path to a repository-relative path; IDs/input hashes are unchanged and the original sample hash is retained.
+
+The original Luna checkpoint archive is `runs/agent/luna_effort_dev30_20261201/`. `tools/run_luna_effort_dev30.py` is the frozen study runner and `tools/summarize_luna_effort_dev30.py` reads that original archive to reconstruct raw usage, paired comparisons and audits. It expects the original local preflight/bootstrapping layout; do not initialize on top of completed outputs or edit hashes to force a rerun. For a new paid protocol, create a distinct experiment version first.
+
+The Responses guard rereads `create-ai_api-key_mas.text` on each transmission, reserves conservative input plus full output limits, reconciles native ASU telemetry and adapts concurrency from observed usage. A missing/changed quota, native failure, budget constraint or returned reasoning mismatch opens a stop. It uses current available project funds, without arbitrary reserves for unrelated work. The original pilot code remains frozen; publication-only plotting/test/verifier changes do not rewrite its checkpoints.
+
+## Credentials and paid requests
+
+The original pipeline uses ignored `create-ai_api-key.text`; guarded MAS recovery uses ignored `create-ai_api-key_mas.text`. Each authenticated transmission rereads its designated file. Never hardcode, print, export, copy into artifacts or commit a credential. HTTPS hosts are restricted and redirects blocked. Public bundles intentionally exclude raw requests/responses.
+
+A new paid inference run requires a distinct output directory, recorded model/settings, current project limits and shared token/cost admission. The current user has authorized exploratory test comparisons when needed, but the complete published GPT-4.1 result does not require another inference run. The guarded recovery command exits if the saved run is already complete. Prior recovery limits and project changes remain historical provenance, not new model-quality retries.
+
+## Submission materials
+
+Result publication does not publish local report drafts, private handoff notes, signatures or presentation revisions. Update final course materials from the current English findings and keep version/sample/metric distinctions explicit. Each member confirms their own contribution and signs their own integrity attachment.
+
+## Medium-only test publication
+
+The complete medium test is `runs/agent/medium_test_20261201/`; all raw transport checkpoints stay local. Its publication bundle is `deliverables/medium_test_v4/`. Offline publication verification does not require this private archive or a key:
 
 ```bash
-python3 -m coding.agent runs/audit/dev_smoke_ids.txt runs/novelty/reference_calibrated.json runs/agent/dev_smoke
+python3 tools/verify_medium_test.py
+python3 tools/plot_medium_test.py
 ```
 
-The supplied smoke ID list selects one development call from each of six duration buckets, including long transcripts, to expose context/output limits. Use development calls only for model/schema compatibility checks and any prompt changes. The schema requires every caller turn and evidence for every nonempty coded field. Missing/invalid responses become failures and review requests; the runner never substitutes baseline predictions for failed model calls. No automatic semantic repair is attempted. HTTP 429/selected 5xx responses receive bounded retries; a timeout fails the call for explicit retry, since another request may incur another charge.
-
-Once the prompt and model are frozen:
+With the original completed local archive, the following commands regenerate analysis and publication artifacts without model calls:
 
 ```bash
-python3 -m coding.agent splits/test_ids.txt runs/novelty/reference_calibrated.json runs/agent/test
-python3 -m coding.validate runs/agent/test/predictions.json splits/test_ids.txt --strict
-python3 -m coding.evaluate runs/agent/test/predictions.json splits/test_ids.txt --extended --output runs/agent/test/scores.md
-python3 -m coding.compare runs/baseline/test_predictions.json runs/agent/test/predictions.json splits/test_ids.txt runs/agent/test/comparison.json
-python3 -m coding.novelty_eval runs/novelty/reference_calibrated.json splits/test_ids.txt runs/agent/test/novelty.json --predictions runs/agent/test/predictions.json
-python3 -m coding.review runs/agent/test/predictions.json runs/agent/test/review_queue.csv --failures runs/agent/test/failures.json
+python3 tools/summarize_medium_test.py
+python3 tools/export_medium_test.py
 ```
 
-Use `--resume` with exactly the original run arguments to reuse successful calls and retry failures. Source code, data, IDs, reference and config hashes must match. After any code/prompt/model change, start a new run directory. Checkpoints and raw model responses are retained; invalid model responses are never counted as successful predictions. If the process is interrupted, resolve failures before evaluation: missing calls cannot be silently omitted. Manifests identify the requested model and provider-returned metadata; an immutable backend model revision can only be reported if ASU supplies one. A temperature of zero does not guarantee bit-identical reruns.
+The frozen runner is `tools/run_medium_test.py`; a completed run exits without additional requests. Do not edit design/source hashes to force a new run. The shared `coding/asu_medium_test_guard.py` uses medium only and reserves model-specific prices against one TPM/monthly ledger. Unknown transmissions require receipt/ledger review before recovery. Report drafts and private handoff notes remain outside the result publication.
 
-## Human qualification study
+## Fixed few-shot evidence
 
-Two people independently complete `qual_sample/sheet_A.csv` and `sheet_B.csv`, following the existing `coding_guide.md` and reading `packet.md`. Both sheets currently contain 50 blank outcomes. Preserve independence: do not show model results or the other coder's labels while coding.
+Versions 5-6 use the exact same eight full fitting transcripts. Public bundles are `deliverables/luna_fewshot_dev80_v5/` and `deliverables/luna_fewshot_test_v6/`. Offline verification and chart regeneration do not read keys or call a model:
 
 ```bash
-python3 -m coding.qual_kit compare qual_sample/sheet_A.csv qual_sample/sheet_B.csv
+python3 tools/verify_luna_fewshot_dev80.py
+python3 tools/verify_luna_fewshot_test.py
+python3 tools/plot_luna_fewshot_dev80.py
+python3 tools/plot_luna_fewshot_test.py
 ```
 
-A third coder resolves disagreements blind to model predictions and records final outcomes in a separate `qual_sample/adjudicated.csv` with `call_id,outcome` columns. Do not invent an adjudicated sheet or replace original entries.
-
-```bash
-python3 -m coding.qualification_eval runs/agent/test/predictions.json qual_sample/adjudicated.csv runs/agent/test/qualification_scores.json
-```
-
-The provided 50-call study covers qualification outcomes. It does not reproduce full-codebook reliability or the paper's separate 337-call coder-pair sample. The local release has one annotation object per coded call and no identifiable pairwise reliability set. A full-codebook team double-coding study would require additional independent annotation, recorded separately.
-
-## Workload and cost
-
-Measure manual minutes per call and review minutes per flagged call on a representative blinded sample; record call duration groups, coder, and elapsed time. Record model wall time, token usage and provider costs separately. Report review rate and audit a random sample of unflagged calls to estimate missed errors. Use measured numbers in:
-
-```bash
-python3 -m coding.time_savings --calls 583 --manual-minutes MANUAL --review-minutes REVIEW --review-rate FLAGGED_FRACTION --setup-minutes SETUP --audit-rate AUDIT_FRACTION
-```
-
-The names in capitals are placeholders for actual measurements. The paper's 115 hours is audio duration and must not be treated as measured annotation labor. Negative savings are possible and must be reported.
-
-## Final submission
-
-The editable report and slides are drafts. Replace pending LLM results and human study fields with verified outputs; check member contribution statements with the team; each member fills their own integrity details/signature. Re-render and check the final report: at least 12 body pages excluding cover/integrity, 12-point font, single spacing, due December 7, 2026. Rehearse the presentation for approximately 25 minutes and submit materials before the actual presentation date. Source generation scripts and references accompany the drafts.
+Local raw checkpoints are in `runs/agent/luna_fewshot_dev80_20261201/` and `runs/agent/luna_fewshot_test_20261201/`. Their distinct frozen runners exit on completed manifests, preserving source hashes and checkpoints. Do not edit source/design hashes to force a rerun. The development study has a fresh matched empty-example control; the test extension reuses historical Version 4 no-example controls and reports that design limitation. Reconstruct English result bundles offline with the corresponding `summarize_luna_fewshot_*` and `export_luna_fewshot_*` tools. The original local archive is required for raw transport/usage audits, but not public point verification. `tools/update_luna_fewshot_docs.py` updates English experiment documentation from completed audited summaries only; it does not touch report drafts or handoff files.

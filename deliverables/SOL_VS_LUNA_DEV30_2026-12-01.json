@@ -1,0 +1,945 @@
+{
+  "partition": "development_only",
+  "calls": 30,
+  "models": {
+    "luna": "openai/gpt6_luna",
+    "sol": "openai/gpt6_sol"
+  },
+  "bootstrap": {
+    "unit": "paired_whole_call",
+    "rounds": 1000,
+    "seed": 598,
+    "multiplicity_adjustment": false
+  },
+  "differences": {
+    "medium": {
+      "single": {
+        "category": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": 0.019903912148249853,
+          "ci95": [
+            -0.055,
+            0.121
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.24814422057264057,
+          "ci95": [
+            0.0,
+            0.6
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": 0.0018480018480019345,
+          "ci95": [
+            -0.098,
+            0.087
+          ]
+        }
+      },
+      "MAS": {
+        "category": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": -0.016606222561557568,
+          "ci95": [
+            -0.078,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            -0.4,
+            0.391
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": 0.02401477832512322,
+          "ci95": [
+            -0.088,
+            0.123
+          ]
+        }
+      },
+      "vote3": {
+        "category": {
+          "sol_minus_luna": 0.36585365853658536,
+          "ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": 0.03651013470980742,
+          "ci95": [
+            -0.044,
+            0.176
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.24814422057264057,
+          "ci95": [
+            0.0,
+            0.6
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": -0.026325616131441354,
+          "ci95": [
+            -0.145,
+            0.063
+          ]
+        }
+      }
+    },
+    "high": {
+      "single": {
+        "category": {
+          "sol_minus_luna": -0.26794915836482286,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": -0.014065379765253669,
+          "ci95": [
+            -0.075,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            -0.4,
+            0.391
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.12442396313364057,
+          "ci95": [
+            0.0,
+            0.465
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": -0.034482758620689724,
+          "ci95": [
+            -0.127,
+            0.057
+          ]
+        }
+      },
+      "MAS": {
+        "category": {
+          "sol_minus_luna": -0.26794915836482286,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": -0.014065379765253669,
+          "ci95": [
+            -0.075,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.13120269133725804,
+          "ci95": [
+            0.0,
+            0.424
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": -0.03418803418803407,
+          "ci95": [
+            -0.128,
+            0.058
+          ]
+        }
+      },
+      "vote3": {
+        "category": {
+          "sol_minus_luna": 0.20456333595594023,
+          "ci95": [
+            -1.0,
+            1.0
+          ]
+        },
+        "subcategory": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.consent": {
+          "sol_minus_luna": -0.014065379765253669,
+          "ci95": [
+            -0.075,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.intent": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.transfer.success": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            -0.4,
+            0.391
+          ]
+        },
+        "hook_phase.caller_identification.name": {
+          "sol_minus_luna": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hook_phase.qualification.question": {
+          "sol_minus_luna": -0.05842868039664384,
+          "ci95": [
+            -0.143,
+            0.031
+          ]
+        }
+      }
+    }
+  },
+  "summaries": {
+    "luna": {
+      "scores": {
+        "medium": {
+          "single": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.129032258064516,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.43478260869565216,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7008547008547008
+          },
+          "MAS": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.129032258064516,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.6724137931034482
+          },
+          "vote3": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.11242603550295842,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.43478260869565216,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7378640776699028
+          }
+        },
+        "high": {
+          "single": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.11242603550295842,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7068965517241379
+          },
+          "MAS": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.11242603550295842,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.5517241379310347,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.8387096774193549,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7008547008547008
+          },
+          "vote3": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.11242603550295842,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7192982456140351
+          }
+        }
+      },
+      "metric_reference_denominators": {
+        "category": 30,
+        "subcategory": 30,
+        "hook_phase.consent": 30,
+        "hook_phase.transfer.intent": 30,
+        "hook_phase.transfer.success": 13,
+        "hook_phase.caller_identification.name": 30,
+        "hook_phase.qualification.question": 30
+      },
+      "usage": {
+        "medium": {
+          "study": {
+            "unique_model_responses": 121,
+            "recorded_usd": 0.2614866,
+            "input_tokens": 676363,
+            "output_tokens": 126214,
+            "total_tokens": 802577,
+            "reported_thinking_tokens": 101728,
+            "provider_seconds_per_response": {
+              "mean": 7.808422421487603,
+              "median": 6.869426,
+              "p95": 15.061727
+            },
+            "total_network_seconds": 1036.8906963292975,
+            "logical_stages": 120,
+            "accepted_stages": 120,
+            "first_pass_accepted": 119,
+            "repair_requests": 1,
+            "failed_stages": 0,
+            "failure_reasons": {}
+          },
+          "arms": {
+            "single": {
+              "unique_model_responses": 31,
+              "recorded_usd": 0.065125,
+              "input_tokens": 170590,
+              "output_tokens": 31007,
+              "total_tokens": 201597,
+              "reported_thinking_tokens": 24799,
+              "provider_seconds_per_response": {
+                "mean": 7.993660516129032,
+                "median": 7.4091,
+                "p95": 15.061727
+              },
+              "total_network_seconds": 274.9638123350451,
+              "logical_stages": 30,
+              "accepted_stages": 30,
+              "first_pass_accepted": 29,
+              "repair_requests": 1,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "MAS": {
+              "unique_model_responses": 91,
+              "recorded_usd": 0.19549160000000002,
+              "input_tokens": 513063,
+              "output_tokens": 92879,
+              "total_tokens": 605942,
+              "reported_thinking_tokens": 74555,
+              "provider_seconds_per_response": {
+                "mean": 7.687992351648352,
+                "median": 6.392121,
+                "p95": 15.061727
+              },
+              "total_network_seconds": 769.3589850810822,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 89,
+              "repair_requests": 1,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "vote3": {
+              "unique_model_responses": 91,
+              "recorded_usd": 0.195459,
+              "input_tokens": 497490,
+              "output_tokens": 95961,
+              "total_tokens": 593451,
+              "reported_thinking_tokens": 77584,
+              "provider_seconds_per_response": {
+                "mean": 8.022534164835164,
+                "median": 7.023226,
+                "p95": 15.780512
+              },
+              "total_network_seconds": 799.6462707483443,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 89,
+              "repair_requests": 1,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            }
+          }
+        },
+        "high": {
+          "study": {
+            "unique_model_responses": 120,
+            "recorded_usd": 0.33013000000000003,
+            "input_tokens": 669105,
+            "output_tokens": 196309,
+            "total_tokens": 865414,
+            "reported_thinking_tokens": 171789,
+            "provider_seconds_per_response": {
+              "mean": 11.713898783333333,
+              "median": 10.0142235,
+              "p95": 24.082953
+            },
+            "total_network_seconds": 1496.0427153295605,
+            "logical_stages": 120,
+            "accepted_stages": 120,
+            "first_pass_accepted": 120,
+            "repair_requests": 0,
+            "failed_stages": 0,
+            "failure_reasons": {}
+          },
+          "arms": {
+            "single": {
+              "unique_model_responses": 30,
+              "recorded_usd": 0.08098,
+              "input_tokens": 163420,
+              "output_tokens": 48296,
+              "total_tokens": 211716,
+              "reported_thinking_tokens": 42356,
+              "provider_seconds_per_response": {
+                "mean": 12.149803133333334,
+                "median": 11.393704,
+                "p95": 21.678617
+              },
+              "total_network_seconds": 386.7720714979805,
+              "logical_stages": 30,
+              "accepted_stages": 30,
+              "first_pass_accepted": 30,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "MAS": {
+              "unique_model_responses": 90,
+              "recorded_usd": 0.248067,
+              "input_tokens": 505805,
+              "output_tokens": 146906,
+              "total_tokens": 652711,
+              "reported_thinking_tokens": 128558,
+              "provider_seconds_per_response": {
+                "mean": 11.75819808888889,
+                "median": 10.258598,
+                "p95": 25.430834
+              },
+              "total_network_seconds": 1126.8054943734314,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "vote3": {
+              "unique_model_responses": 90,
+              "recorded_usd": 0.24729500000000001,
+              "input_tokens": 490320,
+              "output_tokens": 149231,
+              "total_tokens": 639551,
+              "reported_thinking_tokens": 131006,
+              "provider_seconds_per_response": {
+                "mean": 11.945945411111111,
+                "median": 10.871712500000001,
+                "p95": 24.082953
+              },
+              "total_network_seconds": 1145.9532959971111,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            }
+          }
+        }
+      },
+      "actual_unique_study_usd": 0.5916166,
+      "preflight_usd": 8.099999999999999e-05,
+      "total_new_recorded_usd": 0.5916976,
+      "actual_interleaved_study_wall_seconds": 561.9549729999853
+    },
+    "sol": {
+      "scores": {
+        "medium": {
+          "single": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.14893617021276584,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7027027027027027
+          },
+          "MAS": {
+            "category": 0.6341463414634146,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.11242603550295842,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.6964285714285714
+          },
+          "vote3": {
+            "category": 1.0,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.14893617021276584,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.7115384615384615
+          }
+        },
+        "high": {
+          "single": {
+            "category": 0.3661971830985918,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.09836065573770475,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.8387096774193549,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.6724137931034482
+          },
+          "MAS": {
+            "category": 0.3661971830985918,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.09836065573770475,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.8387096774193549,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.6666666666666667
+          },
+          "vote3": {
+            "category": 0.8387096774193549,
+            "subcategory": 1.0,
+            "hook_phase.execution": 0.04705882352941178,
+            "hook_phase.consent": 0.09836065573770475,
+            "hook_phase.only_greeting_turns": 0.4966442953020133,
+            "hook_phase.transfer.intent": 0.9327354260089686,
+            "hook_phase.transfer.success": 0.6829268292682927,
+            "hook_phase.exists": 0.0,
+            "hook_phase.caller_identification.name": 0.7142857142857143,
+            "hook_phase.caller_identification.organization": 0.3589743589743589,
+            "hook_phase.transfer.failure_reason": 0.0,
+            "persuasion": 0.5524475524475525,
+            "complementary_persuasion": 0.5581395348837208,
+            "functional_states": 0.5505226480836237,
+            "requested_info": 0.6666666666666666,
+            "hook_phase.qualification.question": 0.6608695652173913
+          }
+        }
+      },
+      "metric_reference_denominators": {
+        "category": 30,
+        "subcategory": 30,
+        "hook_phase.consent": 30,
+        "hook_phase.transfer.intent": 30,
+        "hook_phase.transfer.success": 13,
+        "hook_phase.caller_identification.name": 30,
+        "hook_phase.qualification.question": 30
+      },
+      "usage": {
+        "medium": {
+          "study": {
+            "unique_model_responses": 120,
+            "recorded_usd": 1.915616,
+            "input_tokens": 669483,
+            "output_tokens": 57665,
+            "total_tokens": 727148,
+            "reported_thinking_tokens": 33108,
+            "provider_seconds_per_response": {
+              "mean": 4.950823416666666,
+              "median": 4.370817000000001,
+              "p95": 8.741955
+            },
+            "total_network_seconds": 684.2425383657683,
+            "logical_stages": 120,
+            "accepted_stages": 120,
+            "first_pass_accepted": 120,
+            "repair_requests": 0,
+            "failed_stages": 0,
+            "failure_reasons": {}
+          },
+          "arms": {
+            "single": {
+              "unique_model_responses": 30,
+              "recorded_usd": 0.48123,
+              "input_tokens": 163420,
+              "output_tokens": 15439,
+              "total_tokens": 178859,
+              "reported_thinking_tokens": 9318,
+              "provider_seconds_per_response": {
+                "mean": 5.6764675,
+                "median": 4.4890045,
+                "p95": 11.983104
+              },
+              "total_network_seconds": 192.20483833178878,
+              "logical_stages": 30,
+              "accepted_stages": 30,
+              "first_pass_accepted": 30,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "MAS": {
+              "unique_model_responses": 90,
+              "recorded_usd": 1.429896,
+              "input_tokens": 506183,
+              "output_tokens": 41753,
+              "total_tokens": 547936,
+              "reported_thinking_tokens": 23400,
+              "provider_seconds_per_response": {
+                "mean": 4.8425464,
+                "median": 4.101847,
+                "p95": 9.142465
+              },
+              "total_network_seconds": 502.3746009503957,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "vote3": {
+              "unique_model_responses": 90,
+              "recorded_usd": 1.43894,
+              "input_tokens": 490320,
+              "output_tokens": 45830,
+              "total_tokens": 536150,
+              "reported_thinking_tokens": 27462,
+              "provider_seconds_per_response": {
+                "mean": 5.205234766666667,
+                "median": 4.624843,
+                "p95": 9.142465
+              },
+              "total_network_seconds": 534.6847523710458,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            }
+          }
+        },
+        "high": {
+          "study": {
+            "unique_model_responses": 120,
+            "recorded_usd": 2.353494,
+            "input_tokens": 669537,
+            "output_tokens": 101442,
+            "total_tokens": 770979,
+            "reported_thinking_tokens": 76847,
+            "provider_seconds_per_response": {
+              "mean": 7.4781142916666665,
+              "median": 6.047841999999999,
+              "p95": 14.887367
+            },
+            "total_network_seconds": 1016.8499641667586,
+            "logical_stages": 120,
+            "accepted_stages": 120,
+            "first_pass_accepted": 120,
+            "repair_requests": 0,
+            "failed_stages": 0,
+            "failure_reasons": {}
+          },
+          "arms": {
+            "single": {
+              "unique_model_responses": 30,
+              "recorded_usd": 0.6004700000000001,
+              "input_tokens": 163420,
+              "output_tokens": 27363,
+              "total_tokens": 190783,
+              "reported_thinking_tokens": 21189,
+              "provider_seconds_per_response": {
+                "mean": 7.609492,
+                "median": 6.2058225,
+                "p95": 14.887367
+              },
+              "total_network_seconds": 267.9953010820318,
+              "logical_stages": 30,
+              "accepted_stages": 30,
+              "first_pass_accepted": 30,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "MAS": {
+              "unique_model_responses": 90,
+              "recorded_usd": 1.756754,
+              "input_tokens": 506237,
+              "output_tokens": 74428,
+              "total_tokens": 580665,
+              "reported_thinking_tokens": 56006,
+              "provider_seconds_per_response": {
+                "mean": 7.1169294333333335,
+                "median": 5.5677325,
+                "p95": 14.887367
+              },
+              "total_network_seconds": 733.4535551257432,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            },
+            "vote3": {
+              "unique_model_responses": 90,
+              "recorded_usd": 1.79339,
+              "input_tokens": 490320,
+              "output_tokens": 81275,
+              "total_tokens": 571595,
+              "reported_thinking_tokens": 62873,
+              "provider_seconds_per_response": {
+                "mean": 8.0056937,
+                "median": 6.729948500000001,
+                "p95": 15.348861
+              },
+              "total_network_seconds": 811.1155905422056,
+              "logical_stages": 90,
+              "accepted_stages": 90,
+              "first_pass_accepted": 90,
+              "repair_requests": 0,
+              "failed_stages": 0,
+              "failure_reasons": {}
+            }
+          }
+        }
+      },
+      "actual_unique_study_usd": 4.2691099999999995,
+      "preflight_usd": 0.004036,
+      "total_new_recorded_usd": 4.273146,
+      "actual_interleaved_study_wall_seconds": 373.6493358750595
+    }
+  },
+  "interpretation": "Matched codebook, sample, role prompts, schemas, merge, repair and output bounds. Independent specialist inputs match; judge hypotheses and any repair feedback derive from each model and may differ. Models were run sequentially in separate study windows; latency may reflect provider conditions as well as model differences. No human-outcome accuracy or new test comparison. Small reused sample; unadjusted intervals are descriptive.",
+  "category_reference_counts": {
+    "telemarketing": 26,
+    "vishing_gov": 4
+  },
+  "sol_category_correct_out_of_30": {
+    "medium": {
+      "single": 28,
+      "MAS": 28,
+      "vote3": 30
+    },
+    "high": {
+      "single": 27,
+      "MAS": 27,
+      "vote3": 29
+    }
+  },
+  "all_42_cross_model_ci95_include_zero": true,
+  "decision": "No overall Sol superiority or global high-effort adoption established on this small pilot; retain Luna medium as the efficient reference. Sol medium voting is a field-specific candidate, not a validated replacement."
+}

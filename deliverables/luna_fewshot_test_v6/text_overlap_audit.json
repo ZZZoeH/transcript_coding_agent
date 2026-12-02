@@ -1,0 +1,5 @@
+{
+ "full_two_speaker_normalized_exact_matches": [],
+ "caller_only_normalized_exact_matches": [],
+ "rule": "Casefold and collapse whitespace; an exact-text audit does not establish campaign independence."
+}

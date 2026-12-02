@@ -1,0 +1,24 @@
+{
+ "status": "complete",
+ "partition": "development_only",
+ "calls_per_condition": 80,
+ "conditions": {
+  "no_examples": "openai/gpt6_luna",
+  "shared_8_examples": "openai/gpt6_luna"
+ },
+ "reasoning_effort": "medium",
+ "design_sha256": "61c367d23cf9c1e913df758c9b5b65b60094f9feef2d4fae57496b22da2ce42f",
+ "started_utc": "2026-12-02T04:15:19.170312+00:00",
+ "sessions": [
+  {
+   "started_utc": "2026-12-02T04:15:19.170496+00:00",
+   "ended_utc": "2026-12-02T04:32:54.055008+00:00",
+   "wall_seconds": 1054.882368291961,
+   "status": "complete"
+  }
+ ],
+ "prior_wall_seconds": 0.0,
+ "ended_utc": "2026-12-02T04:32:54.055018+00:00",
+ "wall_seconds": 1054.882368291961,
+ "completed_call_condition_pairs": 160
+}

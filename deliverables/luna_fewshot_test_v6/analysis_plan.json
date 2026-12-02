@@ -1,0 +1,75 @@
+{
+ "partition": "existing_exploratory_test",
+ "inference_design_sha256": "3a2e230db3f53700413aedf1c364b1b5ee60aa06715159ae32b59990d21ef2c4",
+ "primary": {
+  "category": [
+   "kappa",
+   "accuracy",
+   "balanced_accuracy",
+   "recall:telemarketing",
+   "recall:vishing_gov",
+   "recall:vishing_co",
+   "recall:nuisance",
+   "recall:others",
+   "precision:telemarketing",
+   "precision:vishing_gov",
+   "precision:vishing_co",
+   "precision:nuisance",
+   "precision:others"
+  ],
+  "hook_phase.consent": [
+   "kappa",
+   "accuracy",
+   "balanced_accuracy",
+   "recall:yes",
+   "recall:no",
+   "precision:yes",
+   "precision:no",
+   "false_positive_rate",
+   "false_negative_rate"
+  ]
+ },
+ "secondary_fields": [
+  "subcategory",
+  "hook_phase.transfer.intent",
+  "hook_phase.transfer.success",
+  "hook_phase.caller_identification.name",
+  "hook_phase.qualification.question"
+ ],
+ "pairs": [
+  [
+   "fewshot_single",
+   "historical_single"
+  ],
+  [
+   "fewshot_MAS",
+   "historical_MAS"
+  ],
+  [
+   "fewshot_vote3",
+   "historical_vote3"
+  ],
+  [
+   "fewshot_MAS",
+   "fewshot_single"
+  ],
+  [
+   "fewshot_MAS",
+   "fewshot_vote3"
+  ],
+  [
+   "fewshot_vote3",
+   "fewshot_single"
+  ]
+ ],
+ "bootstrap": {
+  "unit": "paired_whole_call",
+  "rounds": 1000,
+  "seed": 598,
+  "multiplicity_adjustment": false,
+  "undefined_draws": "Skip/count undefined; balanced accuracy requires every nonempty reference class from the full sample."
+ },
+ "human_sheet": "runs/agent/qualification_review/adjudicated_after_C_v1/adjudicated_sheet.csv",
+ "human_sheet_sha256": "77569f5b8e7ad11ea068eb8935b84cfbcf9247c91fe3b8eb88f2a4c369d92087",
+ "comparison": "Historical no-example Version 4 controls, not a new contemporaneous randomized contrast. Primary/secondary fields and all 50 human outcomes reported after the complete 583-call inference batch; no outcome-guided changes or selective reruns."
+}

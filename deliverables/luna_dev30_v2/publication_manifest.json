@@ -1,0 +1,36 @@
+{
+  "version": "luna_medium_high_dev30_v2",
+  "scope": "Development only. No new test inference or test evaluation for Luna. Shared four-stage requests support the three arms.",
+  "files": {
+    "medium/single_predictions.json.gz": {
+      "sha256": "7e03e26622466114afe03177520acb566e348a2fc55e0f4bceb2560e81930cc1",
+      "uncompressed_sha256": "b0a548d2bf2c42f5ee5ae643e3b8c055c2f3457c6e37e8a73e629bec11c05c24",
+      "calls": 30
+    },
+    "medium/MAS_predictions.json.gz": {
+      "sha256": "16425ec3e90119d46cb1ad61235be72a7d51d4fd9c361e64fc72ffb4ca907356",
+      "uncompressed_sha256": "6a1ec6b200d7d955754826420ddba92f239d7fac71a56c427b1e93c5ea5cadd9",
+      "calls": 30
+    },
+    "medium/vote3_predictions.json.gz": {
+      "sha256": "c58cdf1dd0e174c6fa78373c97faf5177a1d28706e803b7bd364174832d621b4",
+      "uncompressed_sha256": "9c726a555de65516cb67275a1bd78571f29a2c756030069e6942077a7a05193d",
+      "calls": 30
+    },
+    "high/single_predictions.json.gz": {
+      "sha256": "117ef6f5ea4af1217d39c9fab953289983110c2921a476c4102a078ba192477a",
+      "uncompressed_sha256": "b745c57cedacda060a9e0c49213ff8093222114c970904651b0ab8b093843a26",
+      "calls": 30
+    },
+    "high/MAS_predictions.json.gz": {
+      "sha256": "236e28b679d3245838db7094823da4d3b916f136072a095773325101e86ab5c1",
+      "uncompressed_sha256": "196e40e06595c21026a140134f7cb5a52fa5053c57018810a18637f87ab848f9",
+      "calls": 30
+    },
+    "high/vote3_predictions.json.gz": {
+      "sha256": "47b5f060588d178d847ee847b0e9960da8d08fffd5ed817f6ea21a6c1872a56e",
+      "uncompressed_sha256": "6307c0b23b3a57fa24cd4ba0a7a0cd462582d58845565d8784cc3e919dc268e1",
+      "calls": 30
+    }
+  }
+}

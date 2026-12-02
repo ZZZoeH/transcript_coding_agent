@@ -1,0 +1,7 @@
+reasoning_effort,arm,calls,logical_stages_per_call,unique_model_responses,recorded_usd,input_tokens,output_tokens,reported_thinking_tokens,failed_stages,repair_requests,mean_provider_seconds_per_response,p95_provider_seconds_per_response,whole_record_merge_fallbacks
+medium,single,30,1,30,0.48123,163420,15439,9318,0,0,5.6764675,11.983104,0
+medium,MAS,30,3,90,1.429896,506183,41753,23400,0,0,4.8425464,9.142465,0
+medium,vote3,30,3,90,1.43894,490320,45830,27462,0,0,5.205234766666667,9.142465,0
+high,single,30,1,30,0.6004700000000001,163420,27363,21189,0,0,7.609492,14.887367,0
+high,MAS,30,3,90,1.756754,506237,74428,56006,0,0,7.1169294333333335,14.887367,0
+high,vote3,30,3,90,1.79339,490320,81275,62873,0,0,8.0056937,15.348861,0

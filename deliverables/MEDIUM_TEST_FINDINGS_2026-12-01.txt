@@ -1,0 +1,73 @@
+MEDIUM-ONLY TEST COMPARISON
+Completed December 1, 2026 (America/Phoenix)
+
+DESIGN AND INTERPRETATION
+MAIN FINDINGS AND REGRESSIONS
+Luna medium single and vote3 achieve 49/50 human outcome accuracy (98%), versus adopted 42/50 (84%); Luna MAS is 48/50 (96%), and all Sol arms are 46/50 (92%). Luna single minus adopted is +14 percentage points, paired 95% interval [+6, +24]. These exploratory intervals are unadjusted.
+The 50 references are 35 matches_profile, one mismatch_call_continues, and 14 call_terminates. Every system misses the sole mismatch case, including the 98% Luna arms. Overall accuracy does not establish reliable minority-class detection or superiority to human coders.
+Luna single improves qualification-question F1 from 0.633 to 0.685, transfer-success kappa from 0.061 to 0.411, and name-disclosure kappa from 0.472 to 0.769 versus adopted. Its category kappa falls from 0.527 to 0.426 (difference -0.100, interval [-0.171, -0.032]) and consent from 0.396 to 0.174 (difference -0.221, interval [-0.337, -0.078]). These regressions preclude a blanket pipeline-upgrade claim.
+MAS improves category kappa over its fresh single control for both models, but loses category agreement versus the matched voting controls. Luna MAS also lowers consent versus single; Sol MAS lowers transfer-success kappa versus single by 0.068 (interval [-0.108, -0.035]). Neither MAS improves question F1 or human outcome accuracy over its single control in the point estimates.
+Sol provides stronger topic agreement and selected transfer-success comparisons, but its unique study charge is USD 36.007272 versus Luna USD 4.704924, approximately 7.65 times as much. Its human outcome accuracy is lower in this sample, with the Sol-minus-Luna human interval including zero. Cost/field tradeoffs do not support a universal Sol upgrade.
+Recommendation for subsequent comparisons: retain Luna medium single as the efficient bounded-pass reference. Keep the adopted full pipeline pending review of category/consent regressions; do not deploy a post-test per-field combination or replace the whole pipeline based on these exploratory results.
+
+Both GPT-6 Luna and GPT-6 Sol use medium reasoning on all 583 existing test calls, with matched codebook, operational conventions, role prompts, schemas, 32768 output bound, merge policy and at most one contract repair. No temperature is sent. The same single, three-agent specialist/judge MAS and three-vote controls are frozen before new inference. High is not rerun.
+The test split was inspected in earlier iterations. These results are exploratory and do not create a fresh confirmatory holdout. Development was reused for effort selection. All requested calls and declared technical failures/fallbacks remain visible; no outcome-guided reruns or test-stage prompt changes are made.
+Luna/Sol A/B/C/judge stages are shared within each model to support the three logical arms. Judges verify model-specific proposals against the original source and may reject both. An evidence validator is software, not another LLM agent. The historical GPT-4.1 comparison uses the same bounded task but a different endpoint/temperature and different technical failure rates.
+Only eight declared call-level fields can change. All turn-label sets, execution, greeting, hook existence and organization disclosure inherit adopted outputs; the transfer-failure field changes only through the frozen coupled clearing rule. These preserved fields are not new model improvements.
+
+FEW-SHOT SCOPE
+The earlier full-codebook reviewed profile uses eight retrieved fitting examples per request from 72 snippets in 68 calls. Test cases, target labels and final human qualification answers are not demonstrations. The new bounded single/MAS/vote requests contain zero fitting demonstrations; their locked base fields retain the earlier few-shot influence. Judge hypotheses are model outputs, not labeled human examples. These comparisons do not isolate the few-shot effect and are not end-to-end zero-shot evaluations.
+
+FIELD RESULTS ON THE SAME TEST CALLS
+Categorical measures are unweighted Cohen kappa; qualification-question summaries use pooled set F1. Missing references follow the original contract; 583 requested calls is not the annotated reference denominator for every field. Full denominators, point estimates and intervals are in the field CSV.
+System | Category kappa | Topic kappa | Consent kappa | Transfer-intent kappa | Transfer-success kappa | Name-disclosure kappa | Qualification-question set F1 | Human outcome accuracy (50)
+Adopted gap filling | 0.5266 | 0.7505 | 0.3956 | 0.8366 | 0.0608 | 0.4718 | 0.6331 | 84.0%
+GPT-4.1 single | 0.5768 | 0.7716 | 0.3883 | 0.8795 | 0.2667 | 0.5284 | 0.6130 | 82.0%
+GPT-4.1 MAS | 0.5839 | 0.7716 | 0.3883 | 0.8833 | 0.2548 | 0.5462 | 0.6283 | 82.0%
+GPT-4.1 vote3 | 0.5906 | 0.7616 | 0.3351 | 0.8795 | 0.2750 | 0.5324 | 0.6204 | 82.0%
+Luna medium single | 0.4262 | 0.7878 | 0.1741 | 0.8868 | 0.4110 | 0.7691 | 0.6846 | 98.0%
+Luna medium MAS | 0.4667 | 0.7981 | 0.1584 | 0.8905 | 0.4320 | 0.7631 | 0.6840 | 96.0%
+Luna medium vote3 | 0.5304 | 0.7959 | 0.1772 | 0.8943 | 0.4007 | 0.7808 | 0.6777 | 98.0%
+Sol medium single | 0.3385 | 0.8245 | 0.1548 | 0.8679 | 0.4705 | 0.7872 | 0.6760 | 92.0%
+Sol medium MAS | 0.3905 | 0.8185 | 0.1584 | 0.8678 | 0.4022 | 0.7690 | 0.6726 | 92.0%
+Sol medium vote3 | 0.5569 | 0.8224 | 0.1611 | 0.8716 | 0.4705 | 0.7872 | 0.6758 | 92.0%
+
+HUMAN QUALIFICATION STUDY
+The same 50 finalized A/B/C outcomes are used for every system. Abstentions count as errors in primary accuracy/kappa; coverage and answered-only accuracy are separate. The mismatch class has one human reference example. This outcome study is not full-codebook reliability or a representative sample of all calls.
+System | Correct / 50 | Accuracy | Kappa | Coverage | Answered-only accuracy
+Adopted gap filling | 42/50 | 84.0% | 0.6602 | 90.0% | 93.3%
+GPT-4.1 single | 41/50 | 82.0% | 0.6318 | 94.0% | 87.2%
+GPT-4.1 MAS | 41/50 | 82.0% | 0.6324 | 90.0% | 91.1%
+GPT-4.1 vote3 | 41/50 | 82.0% | 0.6318 | 94.0% | 87.2%
+Luna medium single | 49/50 | 98.0% | 0.9531 | 100.0% | 98.0%
+Luna medium MAS | 48/50 | 96.0% | 0.9072 | 100.0% | 96.0%
+Luna medium vote3 | 49/50 | 98.0% | 0.9531 | 100.0% | 98.0%
+Sol medium single | 46/50 | 92.0% | 0.8247 | 100.0% | 92.0%
+Sol medium MAS | 46/50 | 92.0% | 0.8247 | 100.0% | 92.0%
+Sol medium vote3 | 46/50 | 92.0% | 0.8247 | 100.0% | 92.0%
+
+PAIRED COMPARISONS
+The analysis plan fixes 13 contrasts: each new arm versus adopted, MAS versus its single/vote controls, and Sol versus Luna at matching arms. All seven bounded release-label measures and the human-outcome accuracy contrast are reported. Whole calls are resampled together (1000 rounds, seed 598). Intervals are unadjusted for multiple comparisons; field-specific gains do not establish universal superiority. See MEDIUM_TEST_PAIRED_COMPARISONS_2026-12-01.csv for every result.
+
+ACTUAL NEW COMPUTE
+Model | Unique returned responses | Study USD | Input tokens | Output tokens incl. thinking | Native thinking tokens | Failed logical stages | Contract repairs | Mean provider seconds/response
+luna | 2356 | 4.7049240 | 12428695 | 2219185 | 1751760 | 0 | 24 | 6.21
+sol | 2335 | 36.0072720 | 12307901 | 1139147 | 667072 | 0 | 3 | 4.55
+Unique study charge: USD 40.7121960. One bounded live-quota/medium probe: USD 0.0002048. Total new recorded charge: USD 40.7124008.
+Actual shared interleaved inference/admission wall time: 6094.41 seconds. Implementation, setup/probe and offline analysis are excluded. Independent model/arm end-to-end wall times were not measured. Provider time is not human review time.
+Standalone logical-arm charges share A/B requests and must not be summed. Actual study cost deduplicates provider query IDs. Recorded returned usage is not a provider invoice; unreported failed requests can leave expense unaccounted for. Historical adopted/GPT-4.1 generation costs are excluded from this new experiment total.
+
+FAILURES AND REVIEW ROUTING
+Whole-record adopted-base fallbacks: {'luna': {}, 'sol': {}}. Parent validity: {'luna': {'judge_with_2_accepted_specialists': 583, 'independent_proposals_3': 583}, 'sol': {'judge_with_2_accepted_specialists': 583, 'independent_proposals_3': 583}}.
+A failed bounded proposal can retain the adopted base under the frozen merge policy; it must not be described as an independently successful proposal. Review flags route possible issues, not independently verified errors or measured human labor.
+Review-routed call counts: {'adopted': 579, 'gpt41_single': 577, 'gpt41_MAS': 577, 'gpt41_vote3': 578, 'luna_single': 575, 'luna_MAS': 575, 'luna_vote3': 575, 'sol_single': 576, 'sol_MAS': 577, 'sol_vote3': 578}.
+
+RATE LIMIT, SECURITY AND REPRODUCTION
+Peak recorded provider TPM 348,282 of 750,000; peak in flight 7; final concurrency cap 8; HTTP errors 0. Peak conservative admitted tokens 637,495.
+One shared model-priced guard uses the available monthly task budget, conservative in-flight token/cost reservations and live reconciliation. The TPM margin handles estimator/window uncertainty, not reservations for unrelated tasks.
+Each authenticated transmission rereads create-ai_api-key_mas.text. No credential is embedded in code, predictions, logs or documentation. The key files remain ignored/untracked; raw request/response archives remain local. Publication is separately authorized to the personal branch and PR, never a direct main push. Report drafts and private handoff files are excluded.
+Completed source/settings/ownership audit: {'all_checks_passed': True, 'request_payloads_checked': 4691, 'only_frozen_test_ids_sent': True, 'source_and_locked_fields_preserved': True, 'earlier_artifact_hashes_unchanged': True, 'design_sha256': 'f699f8e763495058761b6ec6e716d1515ede54671f11f36f7c979980bcd05705', 'analysis_plan_sha256': 'c5e885a45fc7c63c31748b37e788031eafd618eba19b28c175c82f72763fcea9', 'analysis_script_sha256': 'a4d47955d24c1023f4c7ac96878fdb18add4cd3f99975a9487ed2126eb016cc2', 'human_sheet_sha256': '77569f5b8e7ad11ea068eb8935b84cfbcf9247c91fe3b8eb88f2a4c369d92087'}. Earlier development and GPT-4.1 test artifacts are preserved.
+Run python3 tools/verify_medium_test.py to reproduce published point estimates, human metrics, paired point differences and compressed-archive checks without API access.
+
+GENERALIZABILITY
+The source is an LLM telephone honeypot with redacted text. Call-disjoint splitting can retain shared campaigns/scripts and collection dates. These results do not demonstrate transfer to future calls, new campaigns, other languages, human victims or missing audio properties. Duration, turn-count and category slices are descriptive; small groups can have undefined or unstable kappa. A new independently locked dataset is needed for confirmatory claims.

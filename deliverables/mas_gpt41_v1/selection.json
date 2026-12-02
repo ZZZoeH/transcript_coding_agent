@@ -1,0 +1,36 @@
+{
+ "mas": "specialist_judge",
+ "compute_control": "vote3",
+ "design_sha256": "260f878817c08971d9b7f6fd482809282a9507a5d281569572ab482fd5c0a3de",
+ "dev_summary_sha256": "e9e13267b58b7abd357423020ea64cb4c01a52c3990630132548f992b5358be8",
+ "rule": {
+  "primary": "Unweighted mean of six prespecified categorical kappas, used ONLY for architecture selection; report every field separately.",
+  "fields": [
+   "category",
+   "subcategory",
+   "hook_phase.consent",
+   "hook_phase.transfer.intent",
+   "hook_phase.transfer.success",
+   "hook_phase.caller_identification.name"
+  ],
+  "mas_candidates": [
+   "specialist_judge",
+   "debate"
+  ],
+  "compute_control_candidates": [
+   "vote3",
+   "self_refine3"
+  ],
+  "tie_break": "Fewer logical requests, then arm name.",
+  "test_arms": "historical adopted baseline, compact_single, selected MAS, selected compute control. Do not tune after test."
+ },
+ "scores": {
+  "adopted_baseline": 0.5545875309313006,
+  "compact_single": 0.6542515503542928,
+  "vote3": 0.6582197117099832,
+  "specialist_judge": 0.71777057950235,
+  "debate": 0.6941342258584804,
+  "self_refine3": 0.6497695244327779
+ },
+ "note": "Architecture comparison is frozen before new test inference. No per-field gold cherry-picking or post-test tuning."
+}

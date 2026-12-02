@@ -1,0 +1,31 @@
+{
+ "all_scores_unchanged": true,
+ "duplicate_envelopes": [
+  {
+   "copy": "test_run/calls/b1fccaad07aa0b363a327e53/judge/response_history_003_001.json",
+   "first": "test_run/calls/b1fccaad07aa0b363a327e53/judge/response_001.json",
+   "cost_usd": 0.020784
+  },
+  {
+   "copy": "test_run/calls/b54b6d381b20607de844bcfc/c/response_history_003_001.json",
+   "first": "test_run/calls/b54b6d381b20607de844bcfc/c/response_001.json",
+   "cost_usd": 0.021134
+  },
+  {
+   "copy": "test_run/calls/d718a6425324c47c745569ab/b/response_history_003_001.json",
+   "first": "test_run/calls/d718a6425324c47c745569ab/b/response_001.json",
+   "cost_usd": 0.021514
+  }
+ ],
+ "unique_test_usage": {
+  "recorded_usd": 36.504598,
+  "recorded_responses": 2718,
+  "tokens": 15745049,
+  "failed_stages": 326,
+  "sum_stage_seconds": 17897.752144291415,
+  "raw_saved_response_files": 2721,
+  "checkpoint_replay_copies_removed": 3
+ },
+ "correction_script_sha256": "22a3991af9b6256c6c5156518980be6654ea1f47596cab42c1489eb9b135d78e",
+ "scope": "Saved returned usage, not a provider invoice; no inference or credential access."
+}

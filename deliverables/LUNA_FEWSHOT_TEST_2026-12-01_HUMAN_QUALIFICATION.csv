@@ -1,0 +1,7 @@
+system,calls,accuracy,kappa,coverage,model_abstentions,answered_accuracy,accuracy_ci95_low,accuracy_ci95_high
+historical_single,50,0.98,0.9530516431924883,1.0,0,0.98,0.94,1.0
+fewshot_single,50,0.96,0.9079189686924493,1.0,0,0.96,0.9,1.0
+historical_MAS,50,0.96,0.9072356215213357,1.0,0,0.96,0.9,1.0
+fewshot_MAS,50,0.96,0.9079189686924493,1.0,0,0.96,0.9,1.0
+historical_vote3,50,0.98,0.9530516431924883,1.0,0,0.98,0.94,1.0
+fewshot_vote3,50,0.96,0.9079189686924493,1.0,0,0.96,0.9,1.0

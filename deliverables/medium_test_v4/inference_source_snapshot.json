@@ -1,0 +1,23 @@
+{
+  "design_sha256": "f699f8e763495058761b6ec6e716d1515ede54671f11f36f7c979980bcd05705",
+  "archive_sha256": "12fb6710cc1857f37ba957aff4960eb7bc45e09b49044adc376230a25c21cc11",
+  "files": {
+    "tools/run_medium_test.py": "0c2ab79b3877a9cad138b30baacbc230fbf7fb8d954ff007b20b348eb62e8b9b",
+    "coding/asu_medium_test_guard.py": "4e3c603e79ca290864af33fc613488a7f3a650e8869a584e86bb64be455307dd",
+    "coding/asu_responses_guard.py": "167317122b6a4f9125749b664260160d9dfd527f9f8b7ce58afe6bcc82640ef5",
+    "coding/asu_guarded.py": "0dcc471a777ed559078c9acbc5efaf6ad12999ea920f56400012233fadb24263",
+    "tools/run_luna_effort_dev30.py": "f8e6bb575cca9eaf63008c2dc3ecd1ff666c5d2c0538353c864e2e22e34155fc",
+    "tools/run_sol_effort_dev30.py": "09245d17c3bf5b425efbbadb1d2e9c606e4105dfbcd0b47e5f66935ab606aa8f",
+    "coding/agent.py": "d22f23e7063608cea3cdf50cda9cf3be3f42d27b38402682cc9b2c116c4cee3d",
+    "coding/prompts.py": "ac68a4e8205ae9af0456b7fbe73791c22132b0cf5902c913191c6fc0c1e6596f",
+    "coding/schema.py": "e29e8657886c68902af1f17e5ea3fbebb997cb1fc85f099948ffb0c69cc85ccc",
+    "coding/mas.py": "5b21fe6b6b9721d10eee54143cc435a34f1c392ba40bab1a9235b27b7384b458",
+    "coding/dev_profiles.py": "de0a19840edfc7069ff7f21f280191a0d1119306632b9d96f6e21d7025f8269b",
+    "coding/reviewed_policies.py": "a897d86d25aa8cfd5d6a467f6d9d9847fed3f533fc00054dd1c944cb92fadb65",
+    "coding/novelty.py": "8c72c5af9402af3084b6d2682d3a95767fca8900ef5233af502556a846512b9b",
+    "coding/novelty_refinement.py": "a9fd576ef89188bca08c9f382136472f1be211ed08b0622b7c427d1632756880",
+    "coding/labels.py": "c6483ae06a5cea578898239a9276dde8b2cb61b2545f9af9eecd1557de878c17",
+    "coding/io_utils.py": "4377c66d194383c7f3aee5e230a7638148880eb9c8d1fa3fec30e5dcecc0c765"
+  },
+  "scope": "Exact Python inference dependencies listed by the frozen design. No credentials, raw HTTP envelopes or transcript data."
+}

@@ -1,0 +1,49 @@
+{
+  "source": "https://api-main.aiml.asu.edu/v1/models",
+  "model": {
+    "id": "openai/gpt6_sol",
+    "object": "model",
+    "created": 1796169417,
+    "owned_by": "openai",
+    "canonical_slug": "openai/gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "description": "",
+    "context_length": 1050000,
+    "architecture": {
+      "modality": "text+image->text",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "tokenizer": "GPT"
+    },
+    "pricing": {
+      "prompt": "0.000002",
+      "completion": "0.00001",
+      "image_output": null,
+      "web_search": null
+    },
+    "top_provider": {
+      "context_length": 1050000,
+      "max_completion_tokens": 128000
+    },
+    "supported_parameters": [
+      "max_tokens",
+      "reasoning",
+      "include_reasoning"
+    ],
+    "default_parameters": {
+      "max_tokens": 64000
+    },
+    "expiration_date": null,
+    "reasoning": {
+      "mandatory": false,
+      "default_enabled": true,
+      "supported_efforts": null,
+      "default_effort": null
+    }
+  }
+}

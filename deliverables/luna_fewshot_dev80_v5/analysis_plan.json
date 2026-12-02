@@ -1,0 +1,42 @@
+{
+  "primary_metrics": {
+    "category": [
+      "kappa",
+      "accuracy",
+      "balanced_accuracy",
+      "recall:telemarketing",
+      "recall:vishing_gov",
+      "precision:telemarketing",
+      "precision:vishing_gov"
+    ],
+    "hook_phase.consent": [
+      "kappa",
+      "accuracy",
+      "balanced_accuracy",
+      "recall:yes",
+      "recall:no",
+      "precision:yes",
+      "precision:no",
+      "false_positive_rate",
+      "false_negative_rate"
+    ]
+  },
+  "secondary_existing_contract_fields": [
+    "subcategory",
+    "hook_phase.transfer.intent",
+    "hook_phase.transfer.success",
+    "hook_phase.caller_identification.name",
+    "hook_phase.qualification.question"
+  ],
+  "contrasts": "For each single/MAS/vote arm: shared_8_examples minus contemporary no_examples on the same ordered 80 calls.",
+  "bootstrap": {
+    "unit": "paired_whole_call",
+    "rounds": 1000,
+    "seed": 598,
+    "undefined_samples": "Skip and report counts; balanced accuracy requires all full-sample reference classes.",
+    "multiplicity_adjustment": false
+  },
+  "decision": "Report direction, paired intervals, category/consent raw confusion and balanced accuracy. Do not claim improvement based on accuracy alone or sacrifice rare-positive recall without noting the tradeoff. Do not tune examples after results.",
+  "limits": "Only 3 consent-positive references, 77 negatives and two category reference classes. Reused development only, one stochastic draw per condition. No test inference/scoring or new annotations.",
+  "inference_design_sha256": "61c367d23cf9c1e913df758c9b5b65b60094f9feef2d4fae57496b22da2ce42f"
+}

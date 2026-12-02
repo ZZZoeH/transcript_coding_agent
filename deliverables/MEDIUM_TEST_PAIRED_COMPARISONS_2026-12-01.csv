@@ -1,0 +1,105 @@
+comparison,field,difference,ci95_low,ci95_high,sample
+luna_single_minus_adopted,category,-0.10034119728255758,-0.171,-0.032,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,subcategory,0.037290381501771996,0.009,0.066,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,hook_phase.consent,-0.2214611648899223,-0.337,-0.078,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,hook_phase.transfer.intent,0.05017580211269501,0.015,0.088,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,hook_phase.transfer.success,0.3501728621894523,0.27,0.434,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,hook_phase.caller_identification.name,0.2973125893509076,0.204,0.391,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,hook_phase.qualification.question,0.05154163289756519,0.022,0.082,583 existing test calls; original missing-reference contract
+luna_single_minus_adopted,human_qualification_accuracy,0.14,0.06,0.24,50 finalized human qualification calls; abstentions remain errors
+luna_MAS_minus_adopted,category,-0.0598802816438016,-0.127,0.005,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,subcategory,0.0475761252404433,0.021,0.075,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,hook_phase.consent,-0.2371971398991719,-0.359,-0.094,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,hook_phase.transfer.intent,0.05394443916270841,0.02,0.091,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,hook_phase.transfer.success,0.37115470158413616,0.29,0.458,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,hook_phase.caller_identification.name,0.2913455181512445,0.192,0.388,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,hook_phase.qualification.question,0.05088851243312387,0.022,0.08,583 existing test calls; original missing-reference contract
+luna_MAS_minus_adopted,human_qualification_accuracy,0.12,0.02,0.24,50 finalized human qualification calls; abstentions remain errors
+luna_vote3_minus_adopted,category,0.003884371886616167,-0.054,0.058,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,subcategory,0.04538565646099435,0.017,0.075,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,hook_phase.consent,-0.2183906056940347,-0.338,-0.073,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,hook_phase.transfer.intent,0.05771350572985878,0.024,0.096,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,hook_phase.transfer.success,0.33989521720801164,0.258,0.423,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,hook_phase.caller_identification.name,0.3089821509356652,0.217,0.403,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,hook_phase.qualification.question,0.04461219869540356,0.017,0.074,583 existing test calls; original missing-reference contract
+luna_vote3_minus_adopted,human_qualification_accuracy,0.14,0.06,0.24,50 finalized human qualification calls; abstentions remain errors
+sol_single_minus_adopted,category,-0.18805667383771602,-0.282,-0.098,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,subcategory,0.07398509800547237,0.045,0.104,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,hook_phase.consent,-0.24075019764926203,-0.362,-0.099,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,hook_phase.transfer.intent,0.03127883884208793,-0.006,0.071,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,hook_phase.transfer.success,0.4097011989477111,0.328,0.493,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,hook_phase.caller_identification.name,0.31545508049177323,0.215,0.423,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,hook_phase.qualification.question,0.042969380021514736,0.014,0.074,583 existing test calls; original missing-reference contract
+sol_single_minus_adopted,human_qualification_accuracy,0.08,-0.04,0.18,50 finalized human qualification calls; abstentions remain errors
+sol_MAS_minus_adopted,category,-0.13607758327626046,-0.222,-0.05,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,subcategory,0.0680240276913664,0.04,0.098,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,hook_phase.consent,-0.2371971398991719,-0.361,-0.099,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,hook_phase.transfer.intent,0.03126377570952221,-0.008,0.069,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,hook_phase.transfer.success,0.3414430451945166,0.264,0.426,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,hook_phase.caller_identification.name,0.297194209015927,0.191,0.411,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,hook_phase.qualification.question,0.039500875147852055,0.009,0.07,583 existing test calls; original missing-reference contract
+sol_MAS_minus_adopted,human_qualification_accuracy,0.08,-0.04,0.18,50 finalized human qualification calls; abstentions remain errors
+sol_vote3_minus_adopted,category,0.03033432289316551,-0.031,0.094,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,subcategory,0.07196147198452663,0.044,0.101,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,hook_phase.consent,-0.23447261322055551,-0.357,-0.096,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,hook_phase.transfer.intent,0.03504704326107644,-0.004,0.076,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,hook_phase.transfer.success,0.4097011989477111,0.33,0.494,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,hook_phase.caller_identification.name,0.31545508049177323,0.215,0.423,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,hook_phase.qualification.question,0.042729650928683305,0.017,0.072,583 existing test calls; original missing-reference contract
+sol_vote3_minus_adopted,human_qualification_accuracy,0.08,-0.04,0.18,50 finalized human qualification calls; abstentions remain errors
+luna_MAS_minus_luna_single,category,0.04046091563875598,0.011,0.073,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,subcategory,0.010285743738671305,-0.004,0.024,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,hook_phase.consent,-0.015735975009249614,-0.031,-0.004,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,hook_phase.transfer.intent,0.0037686370500134014,0.0,0.011,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,hook_phase.transfer.success,0.020981839394683843,-0.017,0.06,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,hook_phase.caller_identification.name,-0.00596707119966311,-0.05,0.033,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,hook_phase.qualification.question,-0.0006531204644413258,-0.01,0.009,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_single,human_qualification_accuracy,-0.02,-0.06,0.0,50 finalized human qualification calls; abstentions remain errors
+luna_MAS_minus_luna_vote3,category,-0.06376465353041777,-0.107,-0.022,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,subcategory,0.002190468779448951,-0.01,0.013,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,hook_phase.consent,-0.0188065342051372,-0.034,-0.007,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,hook_phase.transfer.intent,-0.00376906656715037,-0.011,0.0,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,hook_phase.transfer.success,0.031259484376124524,0.0,0.067,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,hook_phase.caller_identification.name,-0.017636632784420736,-0.06,0.0,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,hook_phase.qualification.question,0.006276313737720307,-0.01,0.025,583 existing test calls; original missing-reference contract
+luna_MAS_minus_luna_vote3,human_qualification_accuracy,-0.02,-0.06,0.0,50 finalized human qualification calls; abstentions remain errors
+sol_MAS_minus_sol_single,category,0.051979090561455554,0.014,0.098,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,subcategory,-0.005961070314105976,-0.014,0.002,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,hook_phase.consent,0.0035530577500901273,-0.013,0.028,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,hook_phase.transfer.intent,-1.5063132565718007e-05,-0.011,0.011,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,hook_phase.transfer.success,-0.0682581537531945,-0.108,-0.035,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,hook_phase.caller_identification.name,-0.018260871475846208,-0.064,0.0,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,hook_phase.qualification.question,-0.003468504873662681,-0.012,0.005,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_single,human_qualification_accuracy,0.0,0.0,0.0,50 finalized human qualification calls; abstentions remain errors
+sol_MAS_minus_sol_vote3,category,-0.16641190616942597,-0.234,-0.109,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,subcategory,-0.0039374442931602305,-0.012,0.004,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,hook_phase.consent,-0.00272452667861639,-0.01,0.004,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,hook_phase.transfer.intent,-0.0037832675515542258,-0.015,0.0,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,hook_phase.transfer.success,-0.0682581537531945,-0.106,-0.033,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,hook_phase.caller_identification.name,-0.018260871475846208,-0.064,0.0,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,hook_phase.qualification.question,-0.00322877578083125,-0.021,0.015,583 existing test calls; original missing-reference contract
+sol_MAS_minus_sol_vote3,human_qualification_accuracy,0.0,0.0,0.0,50 finalized human qualification calls; abstentions remain errors
+sol_single_minus_luna_single,category,-0.08771547655515843,-0.164,-0.015,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,subcategory,0.036694716503700375,0.015,0.059,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,hook_phase.consent,-0.01928903275933974,-0.053,0.005,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,hook_phase.transfer.intent,-0.01889696327060708,-0.042,0.0,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,hook_phase.transfer.success,0.059528336758258804,0.0,0.115,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,hook_phase.caller_identification.name,0.018142491140865635,-0.034,0.079,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,hook_phase.qualification.question,-0.008572252876050457,-0.026,0.01,583 existing test calls; original missing-reference contract
+sol_single_minus_luna_single,human_qualification_accuracy,-0.06,-0.14,0.0,50 finalized human qualification calls; abstentions remain errors
+sol_MAS_minus_luna_MAS,category,-0.07619730163245886,-0.142,-0.006,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,subcategory,0.020447902450923094,0.002,0.04,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,hook_phase.consent,0.0,-0.016,0.016,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,hook_phase.transfer.intent,-0.0226806634531862,-0.043,-0.007,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,hook_phase.transfer.success,-0.029711656389619534,-0.083,0.024,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,hook_phase.caller_identification.name,0.0058486908646825375,-0.047,0.056,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,hook_phase.qualification.question,-0.011387637285271812,-0.027,0.004,583 existing test calls; original missing-reference contract
+sol_MAS_minus_luna_MAS,human_qualification_accuracy,-0.04,-0.12,0.04,50 finalized human qualification calls; abstentions remain errors
+sol_vote3_minus_luna_vote3,category,0.026449951006549344,-0.032,0.083,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,subcategory,0.026575815523532276,0.006,0.048,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,hook_phase.consent,-0.01608200752652081,-0.037,0.001,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,hook_phase.transfer.intent,-0.022666462468782345,-0.046,-0.004,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,hook_phase.transfer.success,0.06980598173969949,0.01,0.133,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,hook_phase.caller_identification.name,0.006472929556108009,-0.041,0.057,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,hook_phase.qualification.question,-0.001882547766720255,-0.021,0.019,583 existing test calls; original missing-reference contract
+sol_vote3_minus_luna_vote3,human_qualification_accuracy,-0.06,-0.14,0.0,50 finalized human qualification calls; abstentions remain errors

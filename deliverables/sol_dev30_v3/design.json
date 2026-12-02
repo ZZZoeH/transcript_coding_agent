@@ -1,0 +1,89 @@
+{
+ "created_utc": "2026-12-01T23:58:11.621310+00:00",
+ "partition": "development_only",
+ "test_forbidden": true,
+ "call_ids": [
+  "artifact_call_01385",
+  "artifact_call_02417",
+  "artifact_call_00989",
+  "artifact_call_01832",
+  "artifact_call_01667",
+  "artifact_call_01920",
+  "artifact_call_01411",
+  "artifact_call_01317",
+  "artifact_call_00480",
+  "artifact_call_01219",
+  "artifact_call_02209",
+  "artifact_call_01440",
+  "artifact_call_00400",
+  "artifact_call_01751",
+  "artifact_call_00726",
+  "artifact_call_01538",
+  "artifact_call_00783",
+  "artifact_call_00290",
+  "artifact_call_02337",
+  "artifact_call_02030",
+  "artifact_call_02376",
+  "artifact_call_02241",
+  "artifact_call_00460",
+  "artifact_call_00362",
+  "artifact_call_00829",
+  "artifact_call_00693",
+  "artifact_call_02061",
+  "artifact_call_02102",
+  "artifact_call_01759",
+  "artifact_call_00911"
+ ],
+ "conditions": [
+  "medium",
+  "high"
+ ],
+ "arms": {
+  "single": [
+   "a"
+  ],
+  "MAS": [
+   "a",
+   "b",
+   "judge"
+  ],
+  "vote3": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "model": "openai/gpt6_sol",
+ "input_usd_per_million": 2.0,
+ "output_usd_per_million": 10.0,
+ "matched_luna_design_sha256": "e7e1aa51ffa002d476f46ab3e6c1f9c0cbb6b4dcb83f99b6508077262d2ae135",
+ "temperature": "Omitted: unsupported in ASU Sol catalog. Same supported settings in both conditions.",
+ "max_output_tokens": 32768,
+ "contract_repairs": 1,
+ "sample_sha256": "8390804dc1ca6f22379dd61ed7a2c22ce71ce0c30ec167cf8a922549c275d2fb",
+ "source_hashes": {
+  "tools/run_sol_effort_dev30.py": "09245d17c3bf5b425efbbadb1d2e9c606e4105dfbcd0b47e5f66935ab606aa8f",
+  "coding/asu_responses_guard.py": "167317122b6a4f9125749b664260160d9dfd527f9f8b7ce58afe6bcc82640ef5",
+  "coding/asu_guarded.py": "0dcc471a777ed559078c9acbc5efaf6ad12999ea920f56400012233fadb24263",
+  "coding/mas.py": "5b21fe6b6b9721d10eee54143cc435a34f1c392ba40bab1a9235b27b7384b458",
+  "coding/agent.py": "d22f23e7063608cea3cdf50cda9cf3be3f42d27b38402682cc9b2c116c4cee3d",
+  "coding/prompts.py": "ac68a4e8205ae9af0456b7fbe73791c22132b0cf5902c913191c6fc0c1e6596f",
+  "coding/schema.py": "e29e8657886c68902af1f17e5ea3fbebb997cb1fc85f099948ffb0c69cc85ccc",
+  "runs/agent/reviewed_20261126/profile_v4.json": "54ddb5b269f05f8a6636c27dbedb6b3bd86aa42b02f7a6c92e845772d95718ce",
+  "runs/novelty/reference_calibrated.json": "2e14b0a1b18e4f101ef8031834f64883a6c8267ac518008e836409c8ca896688",
+  "qual_sample/coding_guide.md": "a926b0e1c0c09822eff04e3815de3a65f4c5bc1cd5c44ac5de6d073d16355659",
+  "codebook.txt": "83e8bb93d76c30a20aa17bce166f97fd8621a2ee20fc7f4fde3faaeeda302151",
+  "runs/agent/refined_v2_20261126/dev_ablations/gaps_only_predictions.json": "e3910e2afd52934606874633e6c369105903ce45bbf247de32167160983e012a",
+  "runs/agent/sol_effort_dev30_20261201/sample.json": "8390804dc1ca6f22379dd61ed7a2c22ce71ce0c30ec167cf8a922549c275d2fb"
+ },
+ "pairing": "Same 30 calls and prompt/schema/role/merge contract across reasoning conditions.",
+ "order": "Interleave medium/high per call; reverse the first condition on alternating calls.",
+ "cost": "Shared stages counted once for actual study cost and separately for logical arm costs. Include thinking tokens from native ASU metadata.",
+ "runtime": "Interleaved shared run; report actual wall time and per-request network latency, not invented independent-arm wall times.",
+ "selection": "Descriptive paired field metrics, repair/fallback rates, cost and latency. No test run or broad superiority claim from n=30.",
+ "previous_experiment_hashes": {
+  "runs/agent/luna_effort_dev30_20261201/design.json": "e7e1aa51ffa002d476f46ab3e6c1f9c0cbb6b4dcb83f99b6508077262d2ae135",
+  "runs/agent/luna_effort_dev30_20261201/manifest.json": "bf3e8cb3e1338cdc9ac44ed01070c3170e50914e7ac25b0bb13478eb0ffb5e91",
+  "runs/agent/mas_20261130_v2/test_run/manifest.json": "1f4f123d385d38e15194254f052ebe434caebc1e711865def90562e6350151bc"
+ }
+}

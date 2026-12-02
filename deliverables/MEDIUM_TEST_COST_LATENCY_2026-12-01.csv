@@ -1,0 +1,7 @@
+model,arm,calls,reasoning_effort,recorded_usd,unique_model_responses,input_tokens,output_tokens,native_thinking_tokens,failed_stages,repair_requests,merge_fallback_calls,mean_provider_seconds_per_response,note
+luna,single,583,medium,1.1678448000000001,593,3055919,556661,439481,0,10,0,6.231570797639123,Logical arm total; shared stages must not be summed as actual study cost.
+luna,MAS,583,medium,3.5349566,1769,9408158,1653325,1302152,0,20,0,6.140743014697569,Logical arm total; shared stages must not be summed as actual study cost.
+luna,vote3,583,medium,3.5266764,1771,9125992,1701478,1352517,0,22,0,6.3563056470920385,Logical arm total; shared stages must not be summed as actual study cost.
+sol,single,583,medium,9.01568,585,3008660,299836,181973,0,2,0,4.784288194871795,Logical arm total; shared stages must not be summed as actual study cost.
+sol,MAS,583,medium,26.890932,1751,9307976,827498,474433,0,2,0,4.406876663049686,Logical arm total; shared stages must not be summed as actual study cost.
+sol,vote3,583,medium,27.072328,1752,9008694,905494,551852,0,3,0,4.818319453196347,Logical arm total; shared stages must not be summed as actual study cost.

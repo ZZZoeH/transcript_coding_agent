@@ -1,0 +1,20 @@
+{
+ "scope": "Three fixed-example Luna medium test arms; historical no-example controls remain in medium_test_v4/luna. No raw HTTP data or credentials.",
+ "files": {
+  "single_predictions.json.gz": {
+   "sha256": "6a196e18d213f47fae5e960c2f4b5c2b0bf8a10a9c6c178e1d7502ca67187bd0",
+   "uncompressed_sha256": "0f6f327fb0652bd6d885b428ab604c7372ad790dead1d0c153b9752aae3b11b7",
+   "calls": 583
+  },
+  "MAS_predictions.json.gz": {
+   "sha256": "3b0f98a654ceb2ef7cd6b8d37149b8c0720cea1d43d380242588a6aabf420be4",
+   "uncompressed_sha256": "a2c59a44118786b1a1365241377d7f9071bfcbe97ece5e59fbc2d62c22fcd9b9",
+   "calls": 583
+  },
+  "vote3_predictions.json.gz": {
+   "sha256": "9353517e87ccac1d8ab5b1f6943e0a6e1ba7278f4ebd9e2a3f3f23c0a0768aea",
+   "uncompressed_sha256": "d5ea612765c04f83b69b3be97bd58bd2cc1b503d452eb73961a546a1f193ad5e",
+   "calls": 583
+  }
+ }
+}

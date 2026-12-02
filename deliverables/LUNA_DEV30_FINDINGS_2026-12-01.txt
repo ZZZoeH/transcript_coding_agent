@@ -1,0 +1,60 @@
+GPT-6 LUNA MEDIUM/HIGH DEVELOPMENT PILOT
+Completed: 2026-12-01 (America/Phoenix)
+
+DECISION
+High reasoning did not consistently outperform medium. Retain medium as the efficient reference; this pilot does not justify automatically switching all roles to high. No test run was performed.
+
+DESIGN
+The same frozen 30 development calls were evaluated under both efforts (seed 5981201). Duration strata were sampled for coverage, with modest oversampling of longer calls. This is a development pilot, not a population or held-out performance estimate.
+Model: ASU openai/gpt6_luna via the Responses API; explicit reasoning.effort=medium/high was verified in returned metadata. Identical prompts, codebook, schemas, merge rules, output limits (32768), and at most one contract repair were used. No temperature was sent.
+Single uses context specialist A. MAS uses context specialist A, dialogue-sequence specialist B, and an evidence judge. Vote3 uses A, B, and independent evidence auditor C with a deterministic field vote. All roles use the same model and effort within a condition.
+A/B responses are reused across controls. Four unique stages (A/B/C/judge) are executed per call per effort. This isolates aggregation differences while reducing duplicate cost. These are correlated controls, not independent replications.
+The experiment preserves the existing bounded MAS field contract; turn labels and excluded call-level fields remain anchored to the single-agent output. It is not an unrestricted multi-agent recoding of every field. Medium and high were interleaved, with alternating condition order.
+
+FIELD RESULTS
+Scores measure agreement with existing release labels. All listed measures are Cohen's kappa except qualification-question set F1. Reference missingness is excluded using the existing scorer.
+Field | Measure | Reference calls | Single M/H | MAS M/H | Vote3 M/H
+Category | kappa | 30 | 0.6341/0.6341 | 0.6341/0.6341 | 0.6341/0.6341
+Topic | kappa | 30 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000
+Consent | kappa | 30 | 0.1290/0.1124 | 0.1290/0.1124 | 0.1124/0.1124
+Transfer intent | kappa | 30 | 0.9327/0.9327 | 0.9327/0.9327 | 0.9327/0.9327
+Transfer success | kappa | 13 | 0.4348/0.6829 | 0.6829/0.5517 | 0.4348/0.6829
+Name disclosure | kappa | 30 | 0.7143/0.7143 | 0.7143/0.8387 | 0.7143/0.7143
+Qualification-question set | F1 | 30 | 0.7009/0.7069 | 0.6724/0.7009 | 0.7379/0.7193
+
+INTERPRETATION AND UNCERTAINTY
+High improved transfer-success kappa for single and vote3 (0.435 to 0.683), but reduced MAS transfer-success kappa (0.683 to 0.552). MAS name disclosure improved (0.714 to 0.839). Qualification-question F1 changed only modestly and favored vote3/medium in the point estimates. Consent agreement remained low.
+Every reported high-minus-medium 95% paired whole-call bootstrap interval includes zero (1000 rounds, seed 598). With 30 calls and only 13 annotated transfer-success references, the pilot does not establish general superiority of either effort. A zero-width interval for identical outputs does not establish equivalence beyond this sample.
+Perfect topic agreement in this small sample is not evidence of generalization to new scam topics. Existing release labels may contain ambiguity. No human qualification-outcome accuracy was computed: those development references are unavailable, and test annotations were not used.
+Intervals and all seven field results are provided in LUNA_DEV30_FIELD_RESULTS_2026-12-01.csv. Additional unchanged/anchored metrics are retained in the JSON and should not be presented as independent MAS improvements.
+
+ACTUAL USAGE, COST AND TIME
+Effort | Unique responses | Input tokens | Output tokens | Native thinking tokens | Study USD | Mean provider seconds/response
+medium | 121 | 676363 | 126214 | 101728 | 0.2614866 | 7.81
+high | 120 | 669105 | 196309 | 171789 | 0.3301300 | 11.71
+Total unique study charge: USD 0.5916166. Two small configuration probes: USD 0.0000810. Total new recorded charge: USD 0.5916976.
+High cost 26.25% more and increased mean provider response time by 50.02%.
+Actual interleaved study wall time: 561.95 seconds (9 minutes 22 seconds), including queue/admission time and excluding implementation, configuration probes and offline analysis. Medium/high do not have separately measured end-to-end wall times because requests were interleaved.
+Mean observed network time per response: medium 8.57 seconds, high 12.47 seconds. Provider processing times above are not full-call or human-review times.
+Logical standalone arm costs are available in LUNA_DEV30_COST_LATENCY_2026-12-01.csv. Do not sum those rows: A/B stages are shared across arms. Actual unique study totals above count every response once.
+One medium contract-repair request was needed; high needed none. All 240 logical stages completed successfully. Thinking counts use ASU native usage metadata; the compatibility field reported zero and was not used. ASU recorded charges, rather than another provider's public prices, determine the cost figures.
+
+RATE LIMIT AND SECURITY
+Concurrency increased 2 -> 3 -> 4 -> 6 -> 8 as actual usage was observed; realized peak in-flight requests was 7. The project TPM allowance was 750,000; peak recorded provider TPM was 307,380 (40.98%). No HTTP or rate-limit errors occurred.
+The shared admission guard reserves conservative input plus full output bounds, reconciles actual native usage/cost, and checks the available monthly project budget. Its 85% TPM admission target is an estimator/window margin, not a reserve for other tasks. Peak conservative admitted tokens: 637481.
+The API key was reread from create-ai_api-key_mas.text immediately before every authenticated transmission. It was not embedded in code, printed, committed or pushed. The credential file remains ignored and untracked. No Git push was performed during inference. Publication is a subsequent, separately authorized step.
+
+VALIDATION
+The local offline suite passed 106 tests, including 11 new guard/design tests. The completed-run audit checked 241 study payloads, confirmed only the frozen 30 development call IDs were transmitted, and confirmed the old test manifest was unchanged.
+The current design hash is e7e1aa51ffa002d476f46ab3e6c1f9c0cbb6b4dcb83f99b6508077262d2ae135.
+No test inference, test evaluation or test-driven model selection was performed for this pilot.
+
+OUTPUTS
+LUNA_DEV30_MEDIUM_HIGH_2026-12-01.json: complete scores, paired differences, usage and audit.
+LUNA_DEV30_FIELD_RESULTS_2026-12-01.csv: 42 field rows with paired intervals.
+LUNA_DEV30_COST_LATENCY_2026-12-01.csv: six logical arm cost/latency rows (shared stages must not be double counted).
+LUNA_DEV30_MEDIUM_HIGH_2026-12-01.png: visually checked summary figure.
+Local checkpoints and request/response evidence: runs/agent/luna_effort_dev30_20261201/ (ignored).
+
+PUBLICATION ADDENDUM
+The English README links this pilot separately from Version 1 GPT-4.1 results. The portable sample/design and six prediction archives are in deliverables/luna_dev30_v2/. Verify them without API requests using: python3 tools/verify_published_experiments.py --version luna
