@@ -1,0 +1,4 @@
+arm,calls,unique_model_responses,recorded_usd,input_tokens,output_tokens,native_thinking_tokens,mean_provider_seconds_per_response,p95_provider_seconds_per_response,logical_stages,accepted_stages,failed_stages,repair_requests,failure_reasons,note
+single,583,597,1.5606196,5021073,556405,439202,5.755064572864321,9.910273,583,583,0,14,{},Logical arm costs overlap; do not sum as unique experiment cost.
+MAS,583,1776,4.6419088,15240334,1593842,1244467,5.50771748536036,9.918482,1749,1749,0,27,{},Logical arm costs overlap; do not sum as unique experiment cost.
+vote3,583,1790,4.6811086,15068478,1667413,1316328,5.743203997206704,10.121271,1749,1749,0,41,{},Logical arm costs overlap; do not sum as unique experiment cost.

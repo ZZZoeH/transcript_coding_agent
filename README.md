@@ -136,11 +136,63 @@ Total new recorded expense including the quota probe: **USD 40.712401**. Shared 
 
 Read the [English findings](deliverables/MEDIUM_TEST_FINDINGS_2026-12-01.txt), [complete result JSON](deliverables/MEDIUM_TEST_RESULTS_2026-12-01.json), [all field scores](deliverables/MEDIUM_TEST_FIELD_RESULTS_2026-12-01.csv), [all paired contrasts](deliverables/MEDIUM_TEST_PAIRED_COMPARISONS_2026-12-01.csv), [human qualification results](deliverables/MEDIUM_TEST_HUMAN_QUALIFICATION_2026-12-01.csv), [class confusion counts](deliverables/MEDIUM_TEST_HUMAN_CONFUSION_2026-12-01.csv), [subgroups](deliverables/MEDIUM_TEST_SUBGROUP_RESULTS_2026-12-01.csv), [logical costs/latencies](deliverables/MEDIUM_TEST_COST_LATENCY_2026-12-01.csv), and [frozen design/prediction bundle](deliverables/medium_test_v4/). The analysis reports all prespecified outcomes with paired whole-call bootstrap intervals; unadjusted field comparisons do not establish universal superiority or support post-test prompt tuning.
 
+## Version 5: matched few-shot development comparison
+
+Luna medium was compared on the same **80 existing development calls**, with a fresh no-example control and **one fixed bank of eight full fitting transcripts**. The same category/consent labels and example order were attached to every single, specialist, independent voter and judge request. Labels come from existing released fitting annotations; no human labels or synthetic teacher answers were added. Fitting, evaluation and test IDs are disjoint. Only the demonstration list differs between the two conditions; model/effort, common explanation, schema and merge/repair policy are matched.
+
+| Architecture | Category kappa, 0 / 8 examples | Consent kappa, 0 / 8 examples | Consent false positives, 0 / 8 examples |
+|---|---:|---:|---:|
+| single | 0.531 / 0.863 | 0.222 / 0.310 | 16 / 11 |
+| MAS | 0.637 / 0.906 | 0.197 / 0.252 | 18 / 14 |
+| vote3 | 0.739 / 0.906 | 0.186 / 0.310 | 19 / 11 |
+
+Category improves in all three arms. Its paired kappa interval excludes zero for single and MAS, but not voting. Consent false alarms decrease in all arms, while all three consent-positive calls are retained. Consent remains weak (few-shot yes precision 17.6% to 21.4%); three positives cannot establish stable rare-positive recall. The sample has only 68 telemarketing and 12 government-vishing reference calls. Intervals are exploratory and unadjusted.
+
+New total including the quota probe: **USD 1.517673**; shared inference/admission wall time **1054.9 seconds**. No test inference/scoring was part of Version 5.
+
+![Matched Luna few-shot development comparison](deliverables/LUNA_FEWSHOT_DEV80_2026-12-01.png)
+
+Read the [English findings](deliverables/LUNA_FEWSHOT_DEV80_FINDINGS_2026-12-01.txt), [complete JSON](deliverables/LUNA_FEWSHOT_DEV80_2026-12-01.json), [primary metrics](deliverables/LUNA_FEWSHOT_DEV80_PRIMARY_2026-12-01.csv), [paired comparisons](deliverables/LUNA_FEWSHOT_DEV80_PAIRED_2026-12-01.csv), [class metrics](deliverables/LUNA_FEWSHOT_DEV80_CLASS_METRICS_2026-12-01.csv), [confusion counts](deliverables/LUNA_FEWSHOT_DEV80_CONFUSION_2026-12-01.csv), [logical costs](deliverables/LUNA_FEWSHOT_DEV80_COST_2026-12-01.csv), and [fixed examples/design/predictions](deliverables/luna_fewshot_dev80_v5/).
+
+## Version 6: fixed few-shot test comparison
+
+**Completed:** all **583 existing test calls** with the exact Version 5 eight-example bank, Luna medium and all three architectures. The bank and prompts were frozen before inference, with no test-guided modifications or selective reruns. Historical Version 4 Luna no-example predictions provide the same-call control without repeated inference. Their service window and common example-contract wording differ; this is an **exploratory version comparison**, not a contemporaneous isolated few-shot causal estimate. The test had already been inspected in earlier work.
+
+| Architecture | Category kappa, historical / few-shot | Category accuracy, historical / few-shot | Consent kappa, historical / few-shot | Consent FP, historical / few-shot | Consent FN, historical / few-shot |
+|---|---:|---:|---:|---:|---:|
+| single | 0.426 / 0.538 | 81.8% / 82.0% | 0.174 / 0.212 | 130 / 102 | 5 / 6 |
+| MAS | 0.467 / 0.541 | 82.8% / 82.0% | 0.158 / 0.206 | 141 / 105 | 5 / 6 |
+| vote3 | 0.530 / 0.540 | 84.7% / 82.2% | 0.177 / 0.212 | 128 / 102 | 5 / 6 |
+
+**Interpretation:** test gains are smaller and mixed. Category correct counts change from 477 to 478 for single, 483 to 478 for MAS, and 494 to 479 for voting. Balanced accuracy improves (0.524 to 0.678; 0.552 to 0.681; 0.592 to 0.669) as government/company-vishing recall rises, while telemarketing recall declines. Category-kappa paired intervals exclude zero for single/MAS, but not voting. The test has 463 telemarketing, 95 government-vishing and 25 company-vishing references, with no nuisance/others references.
+
+Consent uses **580 annotated references (26 yes, 554 no)**; three missing references are excluded. Every few-shot arm gains one false negative (5 to 6), reducing positive recall from 80.8% to 76.9%, despite fewer false positives. Positive precision remains only 16.0% to 16.4%. All few-shot arms score **48/50 (96%)** on existing human outcomes, versus historical single/MAS/vote 49/50, 48/50, 49/50; all still miss the sole mismatch case. These tradeoffs preclude a blanket improvement claim.
+
+Within few-shot, architecture differences in category kappa are tiny and their paired intervals include zero; human accuracy is identical. Logical charges are single **USD 1.560620**, MAS **USD 4.641909**, vote3 **USD 4.681109**. MAS does not establish an overall advantage over the cheaper single pass. Preserve these fixed-bank results as an exploratory comparison; do not adopt a post-test per-field hybrid or replace the whole pipeline from these results.
+
+| Few-shot architecture | Topic kappa | Transfer-intent kappa | Transfer-success kappa | Name-disclosure kappa | Question-set F1 | Human outcome accuracy (50) |
+|---|---:|---:|---:|---:|---:|---:|
+| single | 0.808 | 0.883 | 0.426 | 0.740 | 0.670 | 96% |
+| MAS | 0.810 | 0.883 | 0.437 | 0.763 | 0.681 | 96% |
+| vote3 | 0.808 | 0.891 | 0.449 | 0.752 | 0.683 | 96% |
+
+Every predefined outcome and all requested calls remain in the comparison. Primary class metrics, confusion matrices and balanced accuracy expose majority-class effects; human qualification uses the existing finalized 50-call A/B/C sheet and counts abstentions as errors. It is a different outcome/reference from category and consent. Turn labels and excluded call fields inherit the saved base. Do not infer universal architecture superiority or deploy a post-test per-field combination from this exploratory test.
+
+New total including the quota probe: **USD 6.217608**; shared inference/admission wall time **4622.1 seconds**. Unique returned responses **2375**, contract repairs **43**, failed stages **0**, HTTP errors **0**. Peak provider TPM **424,628 / 750,000**. Logical arm costs share A/B requests and must not be summed as actual experiment expense. Historical control costs are excluded from new expense.
+
+![Fixed few-shot test primary metrics and errors](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_PRIMARY.png)
+
+![Fixed few-shot test bounded fields and human outcomes](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_FIELDS.png)
+
+Read the [English findings](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_FINDINGS.txt), [complete JSON](deliverables/LUNA_FEWSHOT_TEST_2026-12-01.json), [primary metrics](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_PRIMARY.csv), [all field scores](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_FIELD_RESULTS.csv), [all paired contrasts](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_PAIRED.csv), [per-class metrics](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_CLASS_METRICS.csv), [confusion counts](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_CONFUSION.csv), [human outcomes](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_QUALIFICATION.csv), [human confusion](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_HUMAN_CONFUSION.csv), [logical costs](deliverables/LUNA_FEWSHOT_TEST_2026-12-01_COST.csv), and [fixed design/examples/source snapshot/predictions](deliverables/luna_fewshot_test_v6/).
+
+Offline verification: `python3 tools/verify_luna_fewshot_dev80.py` and `python3 tools/verify_luna_fewshot_test.py`. Regenerate the English figures with `python3 tools/plot_luna_fewshot_dev80.py` and `python3 tools/plot_luna_fewshot_test.py` (Matplotlib/NumPy required).
+
 ## Few-shot prompting scope
 
 The earlier full-codebook reviewed coder uses **eight retrieved labeled examples per request**, drawn from **72 fitting snippets in 68 calls**. This is in-context learning, not model fine-tuning. Test cases and finalized human test answers are excluded from the demonstration pool.
 
-The newer bounded single/MAS/vote passes do not attach those demonstrations; they share the codebook and reviewed conventions. Their locked fields inherit the earlier few-shot base predictions. Judge proposals are model outputs, not human-labeled demonstrations. Accordingly, these results do not isolate a few-shot effect or establish an end-to-end zero-shot system. See [methods](docs/METHODS.md).
+Versions 1-4 bounded single/MAS/vote passes do not attach those retrieved turn snippets. Versions 5-6 explicitly attach a separate fixed bank of eight full fitting transcripts with category/consent labels only; Version 5 supplies the matched empty-list control. Locked fields retain the earlier base influence in every version. Judge hypotheses are generated proposals, not labeled demonstrations. This is in-context learning, not weight fine-tuning; neither control is an end-to-end zero-shot system. See [methods](docs/METHODS.md).
 
 ## Motivation and scope of generalization
 

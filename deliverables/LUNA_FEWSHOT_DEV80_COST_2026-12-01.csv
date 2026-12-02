@@ -1,0 +1,7 @@
+condition,arm,unique_model_responses,recorded_usd,input_tokens,output_tokens,native_thinking_tokens,mean_provider_seconds_per_response,p95_provider_seconds_per_response,logical_stages,accepted_stages,failed_stages,repair_requests,failure_reasons
+no_examples,single,82,0.1641038,439234,76257,59982,5.432573524390244,9.307736,80,80,0,2,{}
+no_examples,MAS,245,0.4896878,1350244,219639,170679,5.2343597428571425,9.523046,240,240,0,5,{}
+no_examples,vote3,247,0.49708220000000003,1323981,232286,183179,5.489781165991903,10.128363,240,240,0,7,{}
+shared_8_examples,single,82,0.21968880000000002,692549,81179,64978,5.887990951219512,9.897055,80,80,0,2,{}
+shared_8_examples,MAS,244,0.6473988,2103164,226766,178137,5.508548147540983,9.580975,240,240,0,4,{}
+shared_8_examples,vote3,244,0.6496448,2062429,237159,188916,5.787409631147541,9.550313,240,240,0,4,{}

@@ -9,7 +9,10 @@ Completed experiment versions:
 3. Matched GPT-6 Sol medium/high and Sol-minus-Luna comparisons on those same development calls. High did not establish a clear overall benefit.
 4. The user fixed medium. Both Luna and Sol completed all 583 existing test calls with the same frozen single/MAS/vote controls. Exact results, human outcome comparisons, paired intervals, technical failures, costs and shared wall time are linked in the root README. No test-stage prompt tuning or high rerun was performed.
 
-The earlier full-codebook coder used eight retrieved fitting examples per request; the newer bounded passes do not attach those demonstrations and inherit locked base fields. No target/test labels or finalized human answers entered prompts. The README/methods distinguish this scope from an end-to-end zero-shot or few-shot ablation claim.
+5. Matched fixed eight-example versus empty-example Luna medium on all 80 existing development calls, across single/MAS/vote. Category improves; consent false positives fall but only three positives limit interpretation.
+6. Exact development bank retained on all 583 existing test calls, with historical Version 4 Luna controls, all three architectures and the same finalized 50 human outcomes. Complete English results, paired intervals, errors, costs and source/prediction audits are linked in the README. Historical control differences and prior test exposure remain explicit.
+
+The earlier full-codebook coder used eight retrieved fitting examples per request; Versions 1-4 bounded passes omit those demonstrations. Versions 5-6 attach the exact same fixed eight full fitting transcripts with category/consent labels, while retaining locked base fields. No target/test labels or finalized human answers entered prompts. The README/methods distinguish this scope from an end-to-end zero-shot or few-shot ablation claim.
 
 The test split had already been inspected, so every later test comparison is exploratory. New codebooks, campaigns, languages, collection settings and future periods require separate labeled validation. Review routing and machine runtime do not establish net measured human savings.
 

@@ -1,0 +1,128 @@
+LUNA MEDIUM: FIXED EIGHT-EXAMPLE TEST COMPARISON
+Completed December 1, 2026 (America/Phoenix)
+
+PROTOCOL
+The exact eight full fitting transcripts and released category/consent labels selected before the completed 80-call development comparison are reused without modification. Every role and target, including the evidence judge, receives the same examples in the same order. No new human annotations or synthetic teacher labels.
+One new eight-example condition on all 583 existing test calls, using medium reasoning, max_output_tokens=32768, no temperature, the same bounded schema/merge/evidence policy, and at most one contract repair. Single uses context A; MAS uses context A plus sequence B and an evidence judge; vote3 uses context A, sequence B and independent evidence C. A/B are shared, so four unique logical stages serve all arms.
+Controls reuse the prior Version 4 Luna medium no-example predictions on the same test calls. They ran in a different service window and predate the common demonstration-contract explanation introduced in Version 5. Thus few-shot-minus-historical comparisons are exploratory version contrasts, not a contemporaneous isolated few-shot causal estimate. The development comparison used a fresh matched empty-list control.
+The test was previously inspected in project development. This is not an untouched confirmatory holdout. No results-guided bank/prompt changes, selective reruns or per-field pipeline adoption were performed. Locked turn labels and excluded call fields inherit the same adopted base.
+
+PRIMARY OUTCOMES
+System | Category kappa | Category accuracy | Category balanced accuracy | Consent kappa | Consent accuracy | Consent balanced accuracy | Consent FP | Consent FN | Consent yes precision | Consent yes recall
+historical_single | 0.4262 | 0.8182 | 0.5236 | 0.1741 | 0.7672 | 0.7865 | 130 | 5 | 0.1391 | 0.8077
+fewshot_single | 0.5376 | 0.8199 | 0.6781 | 0.2120 | 0.8138 | 0.7926 | 102 | 6 | 0.1639 | 0.7692
+historical_MAS | 0.4667 | 0.8285 | 0.5517 | 0.1584 | 0.7483 | 0.7766 | 141 | 5 | 0.1296 | 0.8077
+fewshot_MAS | 0.5408 | 0.8199 | 0.6809 | 0.2060 | 0.8086 | 0.7899 | 105 | 6 | 0.1600 | 0.7692
+historical_vote3 | 0.5304 | 0.8473 | 0.5918 | 0.1772 | 0.7707 | 0.7883 | 128 | 5 | 0.1409 | 0.8077
+fewshot_vote3 | 0.5402 | 0.8216 | 0.6690 | 0.2120 | 0.8138 | 0.7926 | 102 | 6 | 0.1639 | 0.7692
+
+MAIN FINDINGS AND TRADEOFFS
+The large development gains do not carry over in magnitude. Category kappa rises from 0.4262 to 0.5376 for single, 0.4667 to 0.5408 for MAS, and 0.5304 to 0.5402 for vote3. Paired differences are +0.1113 [0.0394, 0.1890], +0.0741 [0.0047, 0.1489], and +0.0098 [-0.0535, 0.0806]. These are unadjusted exploratory version contrasts, not confirmatory causal effects.
+Category correct counts are 477 to 478 (single), 483 to 478 (MAS), and 494 to 479 (vote3), out of 583. Higher kappa therefore does not imply fewer errors for every arm. Reference classes are 463 telemarketing, 95 vishing_gov and 25 vishing_co, with no nuisance/others references. Balanced accuracy rises from 0.524 to 0.678, 0.552 to 0.681, and 0.592 to 0.669: government/company-vishing recall improves at the expense of telemarketing recall and government-vishing precision. Single government-vishing recall rises from 42/95 to 70/95, while telemarketing correct calls fall from 430/463 to 397/463.
+Consent has 580 annotated references: 26 yes and 554 no; three missing references are excluded consistently. False positives fall 130 to 102 (single), 141 to 105 (MAS), and 128 to 102 (vote3). All arms gain one false negative, 5 to 6, reducing positive recall from 21/26 (80.8%) to 20/26 (76.9%). Few-shot positive precision remains only 16.4%, 16.0% and 16.4%. Consent kappa improves modestly but remains weak; fewer false alarms does not establish reliable consent detection.
+Secondary results are mixed. Single question-set F1 falls 0.6846 to 0.6696 and name-disclosure kappa falls 0.7691 to 0.7402, while topic and transfer-success kappa rise. MAS question F1 slips 0.6840 to 0.6812; vote3 question F1 rises 0.6777 to 0.6827. All three few-shot arms score 48/50 (96%) on the existing human qualification outcomes, versus historical 49/50, 48/50 and 49/50. Every few-shot arm misses the sole mismatch reference.
+Within few-shot, category kappa is nearly identical across architectures (0.538, 0.541, 0.540), and paired architecture differences include zero. Human accuracy is identical. MAS and vote3 logical costs are about three times single (USD 4.6419088 and 4.6811086 versus 1.5606196). This study does not establish an MAS advantage over the simpler single pass.
+Recommendation: preserve the fixed-bank experiment as an exploratory tradeoff result, without wholesale pipeline replacement or a post-test per-field hybrid. Luna medium single remains the efficient comparison reference; few-shot helps minority-category recall and consent specificity but sacrifices other outcomes. An independently locked dataset and adequate minority references are needed for confirmatory claims.
+
+ALL BOUNDED FIELD SCORES
+Cohen kappa except qualification question-set F1. Missing references follow the existing scorer; primary precision/recall and confusion counts have explicit annotated denominators.
+System | Category | Topic | Consent | Transfer intent | Transfer success | Name disclosure | Question-set F1
+historical_single | 0.4262 | 0.7878 | 0.1741 | 0.8868 | 0.4110 | 0.7691 | 0.6846
+fewshot_single | 0.5376 | 0.8082 | 0.2120 | 0.8829 | 0.4260 | 0.7402 | 0.6696
+historical_MAS | 0.4667 | 0.7981 | 0.1584 | 0.8905 | 0.4320 | 0.7631 | 0.6840
+fewshot_MAS | 0.5408 | 0.8103 | 0.2060 | 0.8829 | 0.4366 | 0.7631 | 0.6812
+historical_vote3 | 0.5304 | 0.7959 | 0.1772 | 0.8943 | 0.4007 | 0.7808 | 0.6777
+fewshot_vote3 | 0.5402 | 0.8081 | 0.2120 | 0.8905 | 0.4491 | 0.7515 | 0.6827
+
+EXISTING HUMAN QUALIFICATION OUTCOMES
+The same finalized 50 A/B/C labels are evaluated, without any new human annotation. Abstentions count as errors. These are qualification outcomes, not category/consent references or full-codebook reliability. References are 35 matches_profile, one mismatch_call_continues and 14 call_terminates; one mismatch case cannot establish reliable minority-class performance.
+System | Correct / 50 | Accuracy | Kappa | Coverage
+historical_single | 49/50 | 98.0% | 0.9531 | 100.0%
+fewshot_single | 48/50 | 96.0% | 0.9079 | 100.0%
+historical_MAS | 48/50 | 96.0% | 0.9072 | 100.0%
+fewshot_MAS | 48/50 | 96.0% | 0.9079 | 100.0%
+historical_vote3 | 49/50 | 98.0% | 0.9531 | 100.0%
+fewshot_vote3 | 48/50 | 96.0% | 0.9079 | 100.0%
+
+PAIRED UNCERTAINTY
+Six prespecified comparisons: each few-shot arm versus its historical same-architecture control, plus all three within-few-shot architecture pairs. Primary metrics, five secondary bounded scores and human outcome accuracy are all reported. Whole calls are resampled together (1000 draws, seed 598); undefined draws are skipped and counted. Balanced accuracy requires all nonempty full-sample reference classes. Intervals are exploratory and unadjusted for multiple comparisons.
+Comparison | Field | Metric | Difference | CI95 | Defined draws
+fewshot_single_minus_historical_single | category | kappa | 0.1113 | [0.03944523307570613, 0.18899125651189286] | 1000/1000
+fewshot_single_minus_historical_single | category | accuracy | 0.0017 | [-0.02572898799313894, 0.030874785591766707] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.consent | kappa | 0.0379 | [0.0020424755285217977, 0.07145880828239318] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.consent | accuracy | 0.0466 | [0.027491408934707917, 0.0688468158347677] | 1000/1000
+fewshot_single_minus_historical_single | subcategory | existing_contract_score | 0.0204 | [-0.0020588052879370045, 0.04153240128783764] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.transfer.intent | existing_contract_score | -0.0038 | [-0.019524323831540236, 0.0112074902572884] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.transfer.success | existing_contract_score | 0.0150 | [-0.03466959598180802, 0.06723930637592535] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.caller_identification.name | existing_contract_score | -0.0289 | [-0.08635658407826563, 0.01858585040674643] | 1000/1000
+fewshot_single_minus_historical_single | hook_phase.qualification.question | existing_contract_score | -0.0150 | [-0.03171128080456398, 0.0016005678226125308] | 1000/1000
+fewshot_single_minus_historical_single | human_qualification_accuracy | accuracy | -0.0200 | [-0.08, 0.0] | 1000/1000
+fewshot_MAS_minus_historical_MAS | category | kappa | 0.0741 | [0.004732152930814526, 0.14891204485859333] | 1000/1000
+fewshot_MAS_minus_historical_MAS | category | accuracy | -0.0086 | [-0.03430531732418529, 0.018867924528301883] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.consent | kappa | 0.0476 | [0.011960109553778214, 0.07931725152541877] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.consent | accuracy | 0.0603 | [0.04137931034482756, 0.08247422680412375] | 1000/1000
+fewshot_MAS_minus_historical_MAS | subcategory | existing_contract_score | 0.0123 | [-0.008157299125355344, 0.030891524278537474] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.transfer.intent | existing_contract_score | -0.0076 | [-0.022820355540235093, 0.0038451340407720247] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.transfer.success | existing_contract_score | 0.0047 | [-0.04095040687036289, 0.048493515207415516] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.caller_identification.name | existing_contract_score | 0.0000 | [0.0, 0.0] | 1000/1000
+fewshot_MAS_minus_historical_MAS | hook_phase.qualification.question | existing_contract_score | -0.0028 | [-0.012793495780856201, 0.0059898354307841295] | 1000/1000
+fewshot_MAS_minus_historical_MAS | human_qualification_accuracy | accuracy | 0.0000 | [-0.06, 0.06] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | category | kappa | 0.0098 | [-0.053460104243297724, 0.08060317210514334] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | category | accuracy | -0.0257 | [-0.04974271012006859, 0.0017152658662092923] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.consent | kappa | 0.0348 | [0.0011414243776745325, 0.06411745472726973] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.consent | accuracy | 0.0431 | [0.025996533795493937, 0.06034482758620696] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | subcategory | existing_contract_score | 0.0122 | [-0.005911589070230927, 0.03051056562487975] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.transfer.intent | existing_contract_score | -0.0038 | [-0.011781532128060102, 0.0] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.transfer.success | existing_contract_score | 0.0484 | [-0.007248566513187449, 0.11014187624908478] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.caller_identification.name | existing_contract_score | -0.0292 | [-0.07906644439152177, 0.0] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | hook_phase.qualification.question | existing_contract_score | 0.0051 | [-0.010958823127328876, 0.021807558745834843] | 1000/1000
+fewshot_vote3_minus_historical_vote3 | human_qualification_accuracy | accuracy | -0.0200 | [-0.08, 0.0] | 1000/1000
+fewshot_MAS_minus_fewshot_single | category | kappa | 0.0032 | [-0.014381147511282943, 0.02254560881500378] | 1000/1000
+fewshot_MAS_minus_fewshot_single | category | accuracy | 0.0000 | [-0.00857632933104635, 0.00857632933104635] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.consent | kappa | -0.0061 | [-0.019346636917703053, 0.004519270173205969] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.consent | accuracy | -0.0052 | [-0.015463917525773252, 0.003454231433506094] | 1000/1000
+fewshot_MAS_minus_fewshot_single | subcategory | existing_contract_score | 0.0021 | [-0.01010241312816551, 0.014144092402259889] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.transfer.intent | existing_contract_score | 0.0000 | [0.0, 0.0] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.transfer.success | existing_contract_score | 0.0106 | [-0.027964621029288428, 0.04783690826648995] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.caller_identification.name | existing_contract_score | 0.0229 | [0.0, 0.058591481560953285] | 1000/1000
+fewshot_MAS_minus_fewshot_single | hook_phase.qualification.question | existing_contract_score | 0.0116 | [-0.0003292760043852594, 0.02588028005749521] | 1000/1000
+fewshot_MAS_minus_fewshot_single | human_qualification_accuracy | accuracy | 0.0000 | [0.0, 0.0] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | category | kappa | 0.0006 | [-0.020213192821733228, 0.021832832385629608] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | category | accuracy | -0.0017 | [-0.012006861063464824, 0.00857632933104624] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.consent | kappa | -0.0061 | [-0.017864946439853313, 0.004694366529691324] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.consent | accuracy | -0.0052 | [-0.01384083044982709, 0.00347222222222221] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | subcategory | existing_contract_score | 0.0022 | [-0.01172606014307409, 0.014506463690286853] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.transfer.intent | existing_contract_score | -0.0076 | [-0.019050714549794456, 0.0] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.transfer.success | existing_contract_score | -0.0125 | [-0.05165135423690731, 0.024715453445251] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.caller_identification.name | existing_contract_score | 0.0116 | [0.0, 0.038881535809302425] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | hook_phase.qualification.question | existing_contract_score | -0.0016 | [-0.014425665450722436, 0.01380637450811606] | 1000/1000
+fewshot_MAS_minus_fewshot_vote3 | human_qualification_accuracy | accuracy | 0.0000 | [0.0, 0.0] | 1000/1000
+fewshot_vote3_minus_fewshot_single | category | kappa | 0.0026 | [-0.023657177712455013, 0.027476936668011098] | 1000/1000
+fewshot_vote3_minus_fewshot_single | category | accuracy | 0.0017 | [-0.010291595197255532, 0.013722126929674117] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.consent | kappa | 0.0000 | [-0.010167486918926494, 0.010711709186455476] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.consent | accuracy | 0.0000 | [-0.008620689655172487, 0.008620689655172487] | 1000/1000
+fewshot_vote3_minus_fewshot_single | subcategory | existing_contract_score | -0.0001 | [-0.014352372645855094, 0.013989830217609689] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.transfer.intent | existing_contract_score | 0.0076 | [0.0, 0.019050714549794456] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.transfer.success | existing_contract_score | 0.0232 | [-0.010915407330206794, 0.06190907301735227] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.caller_identification.name | existing_contract_score | 0.0113 | [0.0, 0.03966961845910699] | 1000/1000
+fewshot_vote3_minus_fewshot_single | hook_phase.qualification.question | existing_contract_score | 0.0132 | [-0.005421076253949608, 0.030916997761140874] | 1000/1000
+fewshot_vote3_minus_fewshot_single | human_qualification_accuracy | accuracy | 0.0000 | [0.0, 0.0] | 1000/1000
+
+COST, TIME AND TECHNICAL OUTCOMES
+New unique study USD 6.2173852; quota probe USD 0.0002224; total new recorded USD 6.2176076. Historical inference costs are not charged again or included.
+Shared inference/admission wall time 4622.11 seconds; setup/probe/offline analysis excluded. This is shared study wall time, not independent-arm end-to-end time or human review time.
+Unique responses 2375; logical stages 2332; contract repairs 43; failed stages 0. Input tokens 20280126; output including thinking 2161360; native thinking 1693237.
+Peak provider TPM 424,628/750,000; peak conservative admitted tokens 637,460; peak in flight 5; HTTP errors 0.
+Logical-arm charges overlap because stages are shared; do not sum them as unique experiment cost. Native recorded charges are not a provider invoice.
+Arm | Recorded logical USD | Responses | Repairs | Mean provider seconds/response
+single | 1.5606196 | 597 | 14 | 5.76
+MAS | 4.6419088 | 1776 | 27 | 5.51
+vote3 | 4.6811086 | 1790 | 41 | 5.74
+
+AUDIT AND LIMITS
+Whole-record base fallbacks: {}; vote no-majority base retention: {'category': 0, 'hook_phase.consent': 0}.
+Exact demonstration/test text overlap: {'full_two_speaker_normalized_exact_matches': [], 'caller_only_normalized_exact_matches': [], 'rule': 'Casefold and collapse whitespace; an exact-text audit does not establish campaign independence.'}. Absence of exact overlap does not establish campaign independence.
+Completed audit: {'all_checks_passed': True, 'request_payloads_checked': 2375, 'only_frozen_test_ids_sent': True, 'exact_development_bank_in_all_roles': True, 'no_new_human_labels': True, 'prior_artifacts_unchanged': True, 'source_and_locked_fields_preserved': True, 'design_sha256': '3a2e230db3f53700413aedf1c364b1b5ee60aa06715159ae32b59990d21ef2c4', 'analysis_plan_sha256': '06b435f5425214a589802ad4f44ccbcc00cab6316c9f7943bdabb3236fd6105c', 'analysis_script_sha256': '12e6a5edf578b300746fd9806b01adea000cb01da3438bea3ecb5ee60b2a8c9a'}.
+Previously inspected test; one stochastic run; historical no-example controls differ in service window/common example-contract wording. Exploratory, unadjusted intervals. Fixed-bank development selection precedes this test. No test-guided prompt changes or per-field pipeline adoption; no fresh independent holdout. Turn/excluded fields inherit the saved adopted base. Missing references excluded as declared; vote ties and failed stages can retain the common base.
+API keys remain local ignored files, reopened immediately before each authenticated transmission. No key value, authorization header, raw request/response archive, report draft or private handoff file belongs in this publication. Selected English evidence is published only to the authorized personal branch/PR, never directly to main.
+Offline point-score/confusion/paired-difference verification: python3 tools/verify_luna_fewshot_test.py. Figure generation: python3 tools/plot_luna_fewshot_test.py. Both require no API access; the plot requires Matplotlib/NumPy.

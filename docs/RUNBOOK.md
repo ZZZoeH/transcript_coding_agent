@@ -73,3 +73,16 @@ python3 tools/export_medium_test.py
 ```
 
 The frozen runner is `tools/run_medium_test.py`; a completed run exits without additional requests. Do not edit design/source hashes to force a new run. The shared `coding/asu_medium_test_guard.py` uses medium only and reserves model-specific prices against one TPM/monthly ledger. Unknown transmissions require receipt/ledger review before recovery. Report drafts and private handoff notes remain outside the result publication.
+
+## Fixed few-shot evidence
+
+Versions 5-6 use the exact same eight full fitting transcripts. Public bundles are `deliverables/luna_fewshot_dev80_v5/` and `deliverables/luna_fewshot_test_v6/`. Offline verification and chart regeneration do not read keys or call a model:
+
+```bash
+python3 tools/verify_luna_fewshot_dev80.py
+python3 tools/verify_luna_fewshot_test.py
+python3 tools/plot_luna_fewshot_dev80.py
+python3 tools/plot_luna_fewshot_test.py
+```
+
+Local raw checkpoints are in `runs/agent/luna_fewshot_dev80_20261201/` and `runs/agent/luna_fewshot_test_20261201/`. Their distinct frozen runners exit on completed manifests, preserving source hashes and checkpoints. Do not edit source/design hashes to force a rerun. The development study has a fresh matched empty-example control; the test extension reuses historical Version 4 no-example controls and reports that design limitation. Reconstruct English result bundles offline with the corresponding `summarize_luna_fewshot_*` and `export_luna_fewshot_*` tools. The original local archive is required for raw transport/usage audits, but not public point verification. `tools/update_luna_fewshot_docs.py` updates English experiment documentation from completed audited summaries only; it does not touch report drafts or handoff files.

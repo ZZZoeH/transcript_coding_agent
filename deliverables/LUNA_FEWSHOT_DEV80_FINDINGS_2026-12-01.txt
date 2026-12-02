@@ -1,0 +1,97 @@
+LUNA MEDIUM: MATCHED FEW-SHOT DEVELOPMENT COMPARISON
+Completed December 1, 2026 (America/Phoenix)
+
+DESIGN
+Use the same 80 existing development calls for a fresh no-example control and a fixed eight-example condition. Each condition supports context-only single, context/sequence/evidence-judge MAS, and three-independent-proposal vote controls. Identical A/B stages are shared within each condition. Medium, schemas, evidence/merge/repair policy and 32768 output bound are matched. No temperature is sent.
+The same eight complete fitting transcripts, same labels and order are attached to every treatment role and target, including the judge. Their category and consent labels come directly from existing normalized released fitting annotations. No target/test answers, new human coding, synthetic demonstration labels or model-generated teacher rationales are added. Other demonstration fields are deliberately unannotated.
+Demonstrations are selected deterministically (seed 5981202) for fitting-label coverage among complete 6-28-turn, 50-300-word calls, excluding unresolved/excluded cases. Example IDs are disjoint from evaluation and test. A shared explanation is present in both conditions, and only the example list is empty versus eight entries. Judge hypotheses and repair feedback derive from each condition and can differ.
+This is a reused development study with one stochastic run per condition. Evaluation has 68 telemarketing and 12 vishing_gov calls, and 77 consent=no versus only 3 consent=yes calls. There are no evaluation examples of vishing_co, nuisance or others. No test inference, scoring or new human labels are performed. Protected prior test hashes remain unchanged.
+
+PRIMARY RESULTS
+Field | Arm | Examples | Kappa | Accuracy | Balanced accuracy | Consent FP | Consent FN | Yes recall
+category | single | 0 | 0.5308 | 0.9000 | 0.7010 | n/a | n/a | undefined
+category | single | 8 | 0.8633 | 0.9625 | 0.9436 | n/a | n/a | undefined
+category | MAS | 0 | 0.6373 | 0.9125 | 0.7770 | n/a | n/a | undefined
+category | MAS | 8 | 0.9059 | 0.9750 | 0.9510 | n/a | n/a | undefined
+category | vote3 | 0 | 0.7389 | 0.9375 | 0.8260 | n/a | n/a | undefined
+category | vote3 | 8 | 0.9059 | 0.9750 | 0.9510 | n/a | n/a | undefined
+hook_phase.consent | single | 0 | 0.2224 | 0.8000 | 0.8961 | 16 | 0 | 1.0000
+hook_phase.consent | single | 8 | 0.3103 | 0.8625 | 0.9286 | 11 | 0 | 1.0000
+hook_phase.consent | MAS | 0 | 0.1973 | 0.7750 | 0.8831 | 18 | 0 | 1.0000
+hook_phase.consent | MAS | 8 | 0.2523 | 0.8250 | 0.9091 | 14 | 0 | 1.0000
+hook_phase.consent | vote3 | 0 | 0.1863 | 0.7625 | 0.8766 | 19 | 0 | 1.0000
+hook_phase.consent | vote3 | 8 | 0.3103 | 0.8625 | 0.9286 | 11 | 0 | 1.0000
+
+INTERPRETATION
+Category improves directionally in all three architectures: single kappa 0.5308 to 0.8633 (72 to 77 correct), MAS 0.6373 to 0.9059 (73 to 78), and vote3 0.7389 to 0.9059 (75 to 78). Government-vishing recall rises from 5/12, 7/12 and 8/12 to 11/12 in each arm. The paired kappa interval excludes zero for single and MAS, but includes zero for vote3; these are exploratory, unadjusted intervals from one development run.
+Consent false positives decrease from 16 to 11 for single, 18 to 14 for MAS, and 19 to 11 for vote3, with no false negatives among the same three reference-positive calls in either condition. Kappa rises to only 0.3103, 0.2523 and 0.3103 respectively. Consent=yes precision remains low: 21.4%, 17.6% and 21.4%. Thus fewer false alarms is supported on these calls, while reliable consent recognition is not established.
+Few-shot MAS and vote3 tie on category aggregate metrics; few-shot single and vote3 tie on consent aggregate metrics. This study does not demonstrate an MAS advantage over the simpler few-shot single. Single is the cheapest candidate (USD 0.2196888 per 80-call logical arm, versus 0.6473988 for MAS and 0.6496448 for vote3). Shared A/B requests make logical-arm costs overlap in the actual experiment.
+Secondary changes are mixed and exploratory: qualification-question F1 changes by -0.0043, +0.0096 and -0.0115 for single, MAS and vote3, while transfer-success kappa improves in all three. Demonstration labels target category/consent; no global improvement is claimed. Retain this fixed bank as a candidate for later authorized evaluation; do not change the adopted pipeline from development evidence alone.
+
+PAIRED UNCERTAINTY
+Few-shot minus control, same 80 calls; 1000 whole-call bootstrap draws, seed 598. Undefined draws are skipped and counted explicitly. Balanced accuracy requires every full-sample reference class in the draw; precision can be undefined when no positives are predicted. Intervals are unadjusted for multiple comparisons. Three consent-positive calls cannot establish stable rare-positive performance.
+Field | Arm | Metric | Difference | CI95 | Valid bootstrap draws
+category | single | kappa | 0.3325339514626017 | [0.058562091503267966, 0.6730769230769232] | 1000/1000
+category | single | accuracy | 0.0625 | [-0.012499999999999956, 0.13750000000000007] | 1000/1000
+category | single | balanced_accuracy | 0.24264705882352933 | [0.09956709956709964, 0.3928571428571429] | 1000/1000
+category | single | recall:telemarketing | -0.014705882352941235 | [-0.0625, 0.030303030303030276] | 1000/1000
+category | single | recall:vishing_gov | 0.49999999999999994 | [0.20000000000000007, 0.8] | 1000/1000
+category | single | precision:telemarketing | 0.0821917808219178 | [0.02631578947368418, 0.15068493150684936] | 1000/1000
+category | single | precision:vishing_gov | 0.012820512820512775 | [-0.3125, 0.40259740259740256] | 998/1000
+hook_phase.consent | single | kappa | 0.08798759793857619 | [0.0, 0.21576198046786307] | 1000/1000
+hook_phase.consent | single | accuracy | 0.0625 | [0.012499999999999956, 0.125] | 1000/1000
+hook_phase.consent | single | balanced_accuracy | 0.032467532467532534 | [0.00649350649350644, 0.06493506493506485] | 960/1000
+hook_phase.consent | single | recall:yes | 0.0 | [0.0, 0.0] | 960/1000
+hook_phase.consent | single | recall:no | 0.06493506493506485 | [0.012987012987012991, 0.1282051282051282] | 1000/1000
+hook_phase.consent | single | precision:yes | 0.05639097744360902 | [0.0, 0.1647058823529412] | 1000/1000
+hook_phase.consent | single | precision:no | 0.0 | [0.0, 0.0] | 1000/1000
+hook_phase.consent | single | false_positive_rate | -0.06493506493506496 | [-0.1282051282051282, -0.012987012987012991] | 1000/1000
+hook_phase.consent | single | false_negative_rate | 0.0 | [0.0, 0.0] | 960/1000
+category | MAS | kappa | 0.26857665345931125 | [0.023930180180180227, 0.5731832139201638] | 1000/1000
+category | MAS | accuracy | 0.0625 | [0.0, 0.13749999999999996] | 1000/1000
+category | MAS | balanced_accuracy | 0.1740196078431372 | [0.021126760563380254, 0.3300803673938002] | 1000/1000
+category | MAS | recall:telemarketing | 0.014705882352941235 | [-0.03125, 0.0625] | 1000/1000
+category | MAS | recall:vishing_gov | 0.33333333333333326 | [0.0, 0.6363636363636364] | 1000/1000
+category | MAS | precision:telemarketing | 0.05714285714285716 | [0.0, 0.11842105263157898] | 1000/1000
+category | MAS | precision:vishing_gov | 0.04166666666666663 | [-0.23076923076923073, 0.4] | 1000/1000
+hook_phase.consent | MAS | kappa | 0.05501203388241144 | [0.0, 0.14045292521591135] | 1000/1000
+hook_phase.consent | MAS | accuracy | 0.04999999999999993 | [0.012499999999999956, 0.09999999999999998] | 1000/1000
+hook_phase.consent | MAS | balanced_accuracy | 0.025974025974025983 | [0.006329113924050556, 0.051948051948051965] | 960/1000
+hook_phase.consent | MAS | recall:yes | 0.0 | [0.0, 0.0] | 960/1000
+hook_phase.consent | MAS | recall:no | 0.051948051948051965 | [0.012658227848101222, 0.10389610389610393] | 1000/1000
+hook_phase.consent | MAS | precision:yes | 0.03361344537815128 | [0.0, 0.10227272727272729] | 1000/1000
+hook_phase.consent | MAS | precision:no | 0.0 | [0.0, 0.0] | 1000/1000
+hook_phase.consent | MAS | false_positive_rate | -0.05194805194805194 | [-0.1038961038961039, -0.01265822784810125] | 1000/1000
+hook_phase.consent | MAS | false_negative_rate | 0.0 | [0.0, 0.0] | 960/1000
+category | vote3 | kappa | 0.16697895868530166 | [-0.043124696098321924, 0.44788777299537696] | 1000/1000
+category | vote3 | accuracy | 0.03749999999999998 | [-0.012500000000000067, 0.09999999999999998] | 1000/1000
+category | vote3 | balanced_accuracy | 0.125 | [0.0, 0.26548089591567847] | 1000/1000
+category | vote3 | recall:telemarketing | 0.0 | [-0.042857142857142816, 0.04225352112676062] | 1000/1000
+category | vote3 | recall:vishing_gov | 0.25 | [0.0, 0.5384615384615384] | 1000/1000
+category | vote3 | precision:telemarketing | 0.042857142857142816 | [0.0, 0.09459459459459463] | 1000/1000
+category | vote3 | precision:vishing_gov | 0.02777777777777779 | [-0.23076923076923073, 0.33333333333333337] | 1000/1000
+hook_phase.consent | vote3 | kappa | 0.12404932437421576 | [0.0, 0.2776528776978416] | 1000/1000
+hook_phase.consent | vote3 | accuracy | 0.10000000000000009 | [0.03749999999999998, 0.17499999999999993] | 1000/1000
+hook_phase.consent | vote3 | balanced_accuracy | 0.051948051948051965 | [0.019230769230769273, 0.08974358974358965] | 960/1000
+hook_phase.consent | vote3 | recall:yes | 0.0 | [0.0, 0.0] | 960/1000
+hook_phase.consent | vote3 | recall:no | 0.10389610389610382 | [0.038461538461538436, 0.1794871794871794] | 1000/1000
+hook_phase.consent | vote3 | precision:yes | 0.07792207792207792 | [0.0, 0.20833333333333334] | 1000/1000
+hook_phase.consent | vote3 | precision:no | 0.0 | [0.0, 0.0] | 1000/1000
+hook_phase.consent | vote3 | false_positive_rate | -0.1038961038961039 | [-0.17948717948717946, -0.038461538461538464] | 1000/1000
+hook_phase.consent | vote3 | false_negative_rate | 0.0 | [0.0, 0.0] | 960/1000
+
+COST AND TIME
+Condition | Unique responses | Recorded USD | Input tokens | Output tokens incl. thinking | Native thinking tokens | Repairs | Failed stages
+no_examples | 327 | 0.6580438 | 1790579 | 299928 | 234540 | 7 | 0
+shared_8_examples | 324 | 0.8594200 | 2778235 | 303773 | 239347 | 4 | 0
+Total new recorded charge including one bounded quota probe: USD 1.5176732. Shared inference/admission wall time: 1054.88 seconds, excluding preparation/probe/offline analysis. Logical-arm costs share requests and must not be summed. Recorded native usage is not a provider invoice.
+Peak recorded provider TPM: 382,113 of 750,000; peak in-flight 6; HTTP errors 0.
+
+SCOPE AND REPRODUCTION
+Vote ties without a strict majority retain the common saved base; primary-field counts are {'no_examples': {'category': 1, 'hook_phase.consent': 0}, 'shared_8_examples': {'category': 0, 'hook_phase.consent': 0}}. Whole-record merge fallbacks are {'no_examples': {}, 'shared_8_examples': {}}.
+Demonstration/evaluation text-overlap audit: {'full_two_speaker_exact_matches': [], 'caller_only_exact_matches': [], 'note': 'Case-folded, whitespace-normalized text; IDs/turn-index numbers ignored. Absence of exact matches does not establish campaign independence.'}.
+All turn labels and excluded fields inherit the saved adopted base. Secondary bounded-field point scores and paired differences are retained; no human test qualification outcome scores are computed. This experiment does not automatically replace the adopted pipeline or authorize a test rerun.
+Source/role/example audit: {'request_payloads_checked': 651, 'actual_shared_demo_requests': 324, 'actual_control_requests': 327, 'all_checks_passed': True, 'only_frozen_development_targets_sent': True, 'same_fixed_examples_in_all_treatment_roles': True, 'demonstrations_disjoint_from_evaluation_and_test': True, 'no_test_inference_or_scoring': True, 'no_new_human_labels': True, 'protected_test_artifacts_unchanged': True, 'design_sha256': '61c367d23cf9c1e913df758c9b5b65b60094f9feef2d4fae57496b22da2ce42f', 'analysis_script_sha256': '206eebc94ae58767ca33fc72fa76f82262b047b1fa07277ee468a2e127cc53e9', 'analysis_plan_sha256': '57bcf03e3a0fa870718131cc2a999f30f5ee9a74a5196c503788a510a58b0602'}.
+The designated create-ai_api-key_mas.text is reopened immediately before every authenticated transmission. Key values are never embedded in code, saved request bodies, artifacts, logs or environment variables. Only selected English evidence is eligible for explicitly authorized personal-branch/PR publication; raw HTTP archives and credentials stay local.
+Verify without API access or private checkpoints: python3 tools/verify_luna_fewshot_dev80.py
+Files: LUNA_FEWSHOT_DEV80_2026-12-01.json; PRIMARY, PAIRED, CLASS_METRICS, CONFUSION and COST CSVs; English comparison PNG; and luna_fewshot_dev80_v5/ with exact demos, frozen design and six compressed predictions.

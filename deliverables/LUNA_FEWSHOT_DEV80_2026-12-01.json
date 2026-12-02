@@ -1,0 +1,2941 @@
+{
+ "partition": "development_only",
+ "calls_per_condition": 80,
+ "model": "openai/gpt6_luna",
+ "reasoning_effort": "medium",
+ "primary": {
+  "no_examples": {
+   "single": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 67,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 6,
+        "vishing_gov": 5,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 73,
+        "correct": 67,
+        "precision": 0.9178082191780822,
+        "recall": 0.9852941176470589
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 6,
+        "correct": 5,
+        "precision": 0.8333333333333334,
+        "recall": 0.4166666666666667
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.5307917888563051,
+       "ci95": [
+        0.2251815980629539,
+        0.7727272727272725
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.9,
+       "ci95": [
+        0.8375,
+        0.9625
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.7009803921568628,
+       "ci95": [
+        0.5625,
+        0.8461538461538461
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9852941176470589,
+       "ci95": [
+        0.9552238805970149,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.4166666666666667,
+       "ci95": [
+        0.14285714285714285,
+        0.7
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 0.9178082191780822,
+       "ci95": [
+        0.8493150684931506,
+        0.9736842105263158
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.8333333333333334,
+       "ci95": [
+        0.45454545454545453,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 998,
+       "bootstrap_undefined_rounds": 2
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 16,
+        "no": 61,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 19,
+        "correct": 3,
+        "precision": 0.15789473684210525,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 61,
+        "correct": 61,
+        "precision": 1.0,
+        "recall": 0.7922077922077922
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 61,
+      "false_positives": 16,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.22235722964763083,
+       "ci95": [
+        0.0,
+        0.4482758620689655
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.8,
+       "ci95": [
+        0.7125,
+        0.8875
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.8961038961038961,
+       "ci95": [
+        0.8525641025641026,
+        0.9407894736842105
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.7922077922077922,
+       "ci95": [
+        0.7051282051282052,
+        0.8831168831168831
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.15789473684210525,
+       "ci95": [
+        0.0,
+        0.3333333333333333
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.2077922077922078,
+       "ci95": [
+        0.11688311688311688,
+        0.2948717948717949
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   },
+   "MAS": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 66,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 1
+       },
+       "vishing_gov": {
+        "telemarketing": 4,
+        "vishing_gov": 7,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 70,
+        "correct": 66,
+        "precision": 0.9428571428571428,
+        "recall": 0.9705882352941176
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 8,
+        "correct": 7,
+        "precision": 0.875,
+        "recall": 0.5833333333333334
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.6373056994818651,
+       "ci95": [
+        0.35643564356435636,
+        0.8455598455598454
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.9125,
+       "ci95": [
+        0.85,
+        0.975
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.7769607843137255,
+       "ci95": [
+        0.6256410256410256,
+        0.9253034547152195
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9705882352941176,
+       "ci95": [
+        0.927536231884058,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.5833333333333334,
+       "ci95": [
+        0.2857142857142857,
+        0.8888888888888888
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 0.9428571428571428,
+       "ci95": [
+        0.881578947368421,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.875,
+       "ci95": [
+        0.5714285714285714,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 18,
+        "no": 59,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 21,
+        "correct": 3,
+        "precision": 0.14285714285714285,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 59,
+        "correct": 59,
+        "precision": 1.0,
+        "recall": 0.7662337662337663
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 59,
+      "false_positives": 18,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.19732441471571904,
+       "ci95": [
+        0.0,
+        0.39849624060150374
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.775,
+       "ci95": [
+        0.6875,
+        0.8625
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.8831168831168832,
+       "ci95": [
+        0.8356164383561644,
+        0.9285714285714286
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.7662337662337663,
+       "ci95": [
+        0.6712328767123288,
+        0.8571428571428571
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.14285714285714285,
+       "ci95": [
+        0.0,
+        0.3103448275862069
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.23376623376623376,
+       "ci95": [
+        0.14285714285714285,
+        0.3287671232876712
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   },
+   "vote3": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 67,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 3,
+        "vishing_gov": 8,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 70,
+        "correct": 67,
+        "precision": 0.9571428571428572,
+        "recall": 0.9852941176470589
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 9,
+        "correct": 8,
+        "precision": 0.8888888888888888,
+        "recall": 0.6666666666666666
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.7389033942558747,
+       "ci95": [
+        0.4871794871794871,
+        0.9302832244008714
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.9375,
+       "ci95": [
+        0.8875,
+        0.9875
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.8259803921568627,
+       "ci95": [
+        0.6805555555555556,
+        0.958974358974359
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9852941176470589,
+       "ci95": [
+        0.9552238805970149,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.6666666666666666,
+       "ci95": [
+        0.375,
+        0.9285714285714286
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 0.9571428571428572,
+       "ci95": [
+        0.9054054054054054,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.8888888888888888,
+       "ci95": [
+        0.625,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 19,
+        "no": 58,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 22,
+        "correct": 3,
+        "precision": 0.13636363636363635,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 58,
+        "correct": 58,
+        "precision": 1.0,
+        "recall": 0.7532467532467533
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 58,
+      "false_positives": 19,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.18629550321199126,
+       "ci95": [
+        0.0,
+        0.38402309913378263
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.7625,
+       "ci95": [
+        0.675,
+        0.85
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.8766233766233766,
+       "ci95": [
+        0.8289473684210527,
+        0.9230769230769231
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.7532467532467533,
+       "ci95": [
+        0.6578947368421053,
+        0.8461538461538461
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.13636363636363635,
+       "ci95": [
+        0.0,
+        0.3
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.24675324675324675,
+       "ci95": [
+        0.15384615384615385,
+        0.34210526315789475
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   }
+  },
+  "shared_8_examples": {
+   "single": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 66,
+        "vishing_gov": 2,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 0,
+        "vishing_gov": 11,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 66,
+        "correct": 66,
+        "precision": 1.0,
+        "recall": 0.9705882352941176
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 13,
+        "correct": 11,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.8633257403189067,
+       "ci95": [
+        0.6891191709844561,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.9625,
+       "ci95": [
+        0.9125,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9436274509803921,
+       "ci95": [
+        0.8333333333333333,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9705882352941176,
+       "ci95": [
+        0.927536231884058,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.9166666666666666,
+       "ci95": [
+        0.7142857142857143,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.8461538461538461,
+       "ci95": [
+        0.6153846153846154,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 11,
+        "no": 66,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 14,
+        "correct": 3,
+        "precision": 0.21428571428571427,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 66,
+        "correct": 66,
+        "precision": 1.0,
+        "recall": 0.8571428571428571
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 66,
+      "false_positives": 11,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.310344827586207,
+       "ci95": [
+        0.0,
+        0.5897435897435901
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.8625,
+       "ci95": [
+        0.7875,
+        0.9375
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9285714285714286,
+       "ci95": [
+        0.888157894736842,
+        0.967948717948718
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.8571428571428571,
+       "ci95": [
+        0.7763157894736842,
+        0.9358974358974359
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.21428571428571427,
+       "ci95": [
+        0.0,
+        0.45454545454545453
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.14285714285714285,
+       "ci95": [
+        0.0641025641025641,
+        0.2236842105263158
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   },
+   "MAS": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 67,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 0,
+        "vishing_gov": 11,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 67,
+        "correct": 67,
+        "precision": 1.0,
+        "recall": 0.9852941176470589
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 12,
+        "correct": 11,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.9058823529411764,
+       "ci95": [
+        0.7520661157024795,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.975,
+       "ci95": [
+        0.9375,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9509803921568627,
+       "ci95": [
+        0.8434442270058709,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9852941176470589,
+       "ci95": [
+        0.9538461538461539,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.9166666666666666,
+       "ci95": [
+        0.7142857142857143,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.9166666666666666,
+       "ci95": [
+        0.7142857142857143,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 14,
+        "no": 63,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 17,
+        "correct": 3,
+        "precision": 0.17647058823529413,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 63,
+        "correct": 63,
+        "precision": 1.0,
+        "recall": 0.8181818181818182
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 63,
+      "false_positives": 14,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.2523364485981305,
+       "ci95": [
+        0.0,
+        0.5114503816793895
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.825,
+       "ci95": [
+        0.7375,
+        0.9
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9090909090909092,
+       "ci95": [
+        0.8653846153846154,
+        0.9487179487179487
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.8181818181818182,
+       "ci95": [
+        0.7307692307692307,
+        0.8974358974358975
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.17647058823529413,
+       "ci95": [
+        0.0,
+        0.38461538461538464
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.18181818181818182,
+       "ci95": [
+        0.10256410256410256,
+        0.2692307692307692
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   },
+   "vote3": {
+    "category": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "telemarketing": {
+        "telemarketing": 67,
+        "vishing_gov": 1,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_gov": {
+        "telemarketing": 0,
+        "vishing_gov": 11,
+        "vishing_co": 0,
+        "nuisance": 1,
+        "others": 0,
+        "abstain": 0
+       },
+       "vishing_co": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "nuisance": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       },
+       "others": {
+        "telemarketing": 0,
+        "vishing_gov": 0,
+        "vishing_co": 0,
+        "nuisance": 0,
+        "others": 0,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "telemarketing": {
+        "reference_calls": 68,
+        "predicted_calls": 67,
+        "correct": 67,
+        "precision": 1.0,
+        "recall": 0.9852941176470589
+       },
+       "vishing_gov": {
+        "reference_calls": 12,
+        "predicted_calls": 12,
+        "correct": 11,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666
+       },
+       "vishing_co": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       },
+       "nuisance": {
+        "reference_calls": 0,
+        "predicted_calls": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": null
+       },
+       "others": {
+        "reference_calls": 0,
+        "predicted_calls": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": null
+       }
+      }
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.9058823529411764,
+       "ci95": [
+        0.7520661157024795,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.975,
+       "ci95": [
+        0.9375,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9509803921568627,
+       "ci95": [
+        0.8434442270058709,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:telemarketing": {
+       "value": 0.9852941176470589,
+       "ci95": [
+        0.9538461538461539,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "recall:vishing_gov": {
+       "value": 0.9166666666666666,
+       "ci95": [
+        0.7142857142857143,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:telemarketing": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:vishing_gov": {
+       "value": 0.9166666666666666,
+       "ci95": [
+        0.7142857142857143,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      }
+     }
+    },
+    "hook_phase.consent": {
+     "distribution": {
+      "confusion_rows_reference_columns_model": {
+       "yes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+       },
+       "no": {
+        "yes": 11,
+        "no": 66,
+        "abstain": 0
+       }
+      },
+      "per_class": {
+       "yes": {
+        "reference_calls": 3,
+        "predicted_calls": 14,
+        "correct": 3,
+        "precision": 0.21428571428571427,
+        "recall": 1.0
+       },
+       "no": {
+        "reference_calls": 77,
+        "predicted_calls": 66,
+        "correct": 66,
+        "precision": 1.0,
+        "recall": 0.8571428571428571
+       }
+      },
+      "true_positives": 3,
+      "true_negatives": 66,
+      "false_positives": 11,
+      "false_negatives": 0,
+      "abstentions": 0
+     },
+     "metrics": {
+      "kappa": {
+       "value": 0.310344827586207,
+       "ci95": [
+        0.0,
+        0.5897435897435901
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "accuracy": {
+       "value": 0.8625,
+       "ci95": [
+        0.7875,
+        0.9375
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "balanced_accuracy": {
+       "value": 0.9285714285714286,
+       "ci95": [
+        0.888157894736842,
+        0.967948717948718
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:yes": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      },
+      "recall:no": {
+       "value": 0.8571428571428571,
+       "ci95": [
+        0.7763157894736842,
+        0.9358974358974359
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:yes": {
+       "value": 0.21428571428571427,
+       "ci95": [
+        0.0,
+        0.45454545454545453
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "precision:no": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_positive_rate": {
+       "value": 0.14285714285714285,
+       "ci95": [
+        0.0641025641025641,
+        0.2236842105263158
+       ],
+       "bootstrap_valid_rounds": 1000,
+       "bootstrap_undefined_rounds": 0
+      },
+      "false_negative_rate": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "bootstrap_valid_rounds": 960,
+       "bootstrap_undefined_rounds": 40
+      }
+     }
+    }
+   }
+  }
+ },
+ "secondary_scores": {
+  "no_examples": {
+   "single": {
+    "category": 0.5307917888563051,
+    "subcategory": 0.9014373716632444,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.22235722964763083,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.4108527131782946,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6906474820143884
+   },
+   "MAS": {
+    "category": 0.6373056994818651,
+    "subcategory": 0.9176785346779173,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.19732441471571904,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.4695431472081218,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6783216783216782
+   },
+   "vote3": {
+    "category": 0.7389033942558747,
+    "subcategory": 0.9013968775677897,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.18629550321199126,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.4108527131782946,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.7084870848708488
+   }
+  },
+  "shared_8_examples": {
+   "single": {
+    "category": 0.8633257403189067,
+    "subcategory": 0.9341969977380218,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.310344827586207,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.44999999999999996,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6863468634686347
+   },
+   "MAS": {
+    "category": 0.9058823529411764,
+    "subcategory": 0.9177631578947368,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.2523364485981305,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.4906166219839141,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6879432624113475
+   },
+   "vote3": {
+    "category": 0.9058823529411764,
+    "subcategory": 0.9177631578947368,
+    "hook_phase.execution": 0.015425008204791597,
+    "hook_phase.consent": 0.310344827586207,
+    "hook_phase.only_greeting_turns": 0.4631261011829851,
+    "hook_phase.transfer.intent": 0.945945945945946,
+    "hook_phase.transfer.success": 0.55,
+    "hook_phase.exists": 0.08496732026143783,
+    "hook_phase.caller_identification.name": 0.7794117647058826,
+    "hook_phase.caller_identification.organization": 0.4688221709006929,
+    "hook_phase.transfer.failure_reason": 0.0,
+    "persuasion": 0.5610859728506787,
+    "complementary_persuasion": 0.6236559139784946,
+    "functional_states": 0.6402439024390244,
+    "requested_info": 0.7021276595744682,
+    "hook_phase.qualification.question": 0.6969696969696969
+   }
+  }
+ },
+ "fewshot_minus_control": {
+  "single": {
+   "category": {
+    "kappa": {
+     "value": 0.3325339514626017,
+     "ci95": [
+      0.058562091503267966,
+      0.6730769230769232
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.0625,
+     "ci95": [
+      -0.012499999999999956,
+      0.13750000000000007
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.24264705882352933,
+     "ci95": [
+      0.09956709956709964,
+      0.3928571428571429
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:telemarketing": {
+     "value": -0.014705882352941235,
+     "ci95": [
+      -0.0625,
+      0.030303030303030276
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:vishing_gov": {
+     "value": 0.49999999999999994,
+     "ci95": [
+      0.20000000000000007,
+      0.8
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:telemarketing": {
+     "value": 0.0821917808219178,
+     "ci95": [
+      0.02631578947368418,
+      0.15068493150684936
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:vishing_gov": {
+     "value": 0.012820512820512775,
+     "ci95": [
+      -0.3125,
+      0.40259740259740256
+     ],
+     "bootstrap_valid_rounds": 998,
+     "bootstrap_undefined_rounds": 2
+    }
+   },
+   "hook_phase.consent": {
+    "kappa": {
+     "value": 0.08798759793857619,
+     "ci95": [
+      0.0,
+      0.21576198046786307
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.0625,
+     "ci95": [
+      0.012499999999999956,
+      0.125
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.032467532467532534,
+     "ci95": [
+      0.00649350649350644,
+      0.06493506493506485
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:yes": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:no": {
+     "value": 0.06493506493506485,
+     "ci95": [
+      0.012987012987012991,
+      0.1282051282051282
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:yes": {
+     "value": 0.05639097744360902,
+     "ci95": [
+      0.0,
+      0.1647058823529412
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:no": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_positive_rate": {
+     "value": -0.06493506493506496,
+     "ci95": [
+      -0.1282051282051282,
+      -0.012987012987012991
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_negative_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    }
+   },
+   "subcategory": {
+    "existing_contract_score": {
+     "value": 0.03275962607477734,
+     "ci95": [
+      0.0,
+      0.08176365298693944
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.intent": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.success": {
+    "existing_contract_score": {
+     "value": 0.039147286821705374,
+     "ci95": [
+      -0.09085750892285133,
+      0.18682646946321574
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.caller_identification.name": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.qualification.question": {
+    "existing_contract_score": {
+     "value": -0.004300618545753698,
+     "ci95": [
+      -0.03394196872457744,
+      0.027590435315757222
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   }
+  },
+  "MAS": {
+   "category": {
+    "kappa": {
+     "value": 0.26857665345931125,
+     "ci95": [
+      0.023930180180180227,
+      0.5731832139201638
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.0625,
+     "ci95": [
+      0.0,
+      0.13749999999999996
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.1740196078431372,
+     "ci95": [
+      0.021126760563380254,
+      0.3300803673938002
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:telemarketing": {
+     "value": 0.014705882352941235,
+     "ci95": [
+      -0.03125,
+      0.0625
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:vishing_gov": {
+     "value": 0.33333333333333326,
+     "ci95": [
+      0.0,
+      0.6363636363636364
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:telemarketing": {
+     "value": 0.05714285714285716,
+     "ci95": [
+      0.0,
+      0.11842105263157898
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:vishing_gov": {
+     "value": 0.04166666666666663,
+     "ci95": [
+      -0.23076923076923073,
+      0.4
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.consent": {
+    "kappa": {
+     "value": 0.05501203388241144,
+     "ci95": [
+      0.0,
+      0.14045292521591135
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.04999999999999993,
+     "ci95": [
+      0.012499999999999956,
+      0.09999999999999998
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.025974025974025983,
+     "ci95": [
+      0.006329113924050556,
+      0.051948051948051965
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:yes": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:no": {
+     "value": 0.051948051948051965,
+     "ci95": [
+      0.012658227848101222,
+      0.10389610389610393
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:yes": {
+     "value": 0.03361344537815128,
+     "ci95": [
+      0.0,
+      0.10227272727272729
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:no": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_positive_rate": {
+     "value": -0.05194805194805194,
+     "ci95": [
+      -0.1038961038961039,
+      -0.01265822784810125
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_negative_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    }
+   },
+   "subcategory": {
+    "existing_contract_score": {
+     "value": 8.462321681956819e-05,
+     "ci95": [
+      -0.04826497845669819,
+      0.04807187965507831
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.intent": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.success": {
+    "existing_contract_score": {
+     "value": 0.0210734747757923,
+     "ci95": [
+      -0.1520494618731395,
+      0.16429347077986656
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.caller_identification.name": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.qualification.question": {
+    "existing_contract_score": {
+     "value": 0.009621584089669288,
+     "ci95": [
+      -0.010989458260409424,
+      0.03286702767749694
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   }
+  },
+  "vote3": {
+   "category": {
+    "kappa": {
+     "value": 0.16697895868530166,
+     "ci95": [
+      -0.043124696098321924,
+      0.44788777299537696
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.03749999999999998,
+     "ci95": [
+      -0.012500000000000067,
+      0.09999999999999998
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.125,
+     "ci95": [
+      0.0,
+      0.26548089591567847
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:telemarketing": {
+     "value": 0.0,
+     "ci95": [
+      -0.042857142857142816,
+      0.04225352112676062
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "recall:vishing_gov": {
+     "value": 0.25,
+     "ci95": [
+      0.0,
+      0.5384615384615384
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:telemarketing": {
+     "value": 0.042857142857142816,
+     "ci95": [
+      0.0,
+      0.09459459459459463
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:vishing_gov": {
+     "value": 0.02777777777777779,
+     "ci95": [
+      -0.23076923076923073,
+      0.33333333333333337
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.consent": {
+    "kappa": {
+     "value": 0.12404932437421576,
+     "ci95": [
+      0.0,
+      0.2776528776978416
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "accuracy": {
+     "value": 0.10000000000000009,
+     "ci95": [
+      0.03749999999999998,
+      0.17499999999999993
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "balanced_accuracy": {
+     "value": 0.051948051948051965,
+     "ci95": [
+      0.019230769230769273,
+      0.08974358974358965
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:yes": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    },
+    "recall:no": {
+     "value": 0.10389610389610382,
+     "ci95": [
+      0.038461538461538436,
+      0.1794871794871794
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:yes": {
+     "value": 0.07792207792207792,
+     "ci95": [
+      0.0,
+      0.20833333333333334
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "precision:no": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_positive_rate": {
+     "value": -0.1038961038961039,
+     "ci95": [
+      -0.17948717948717946,
+      -0.038461538461538464
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    },
+    "false_negative_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 960,
+     "bootstrap_undefined_rounds": 40
+    }
+   },
+   "subcategory": {
+    "existing_contract_score": {
+     "value": 0.01636628032694709,
+     "ci95": [
+      0.0,
+      0.05034419110577948
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.intent": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.transfer.success": {
+    "existing_contract_score": {
+     "value": 0.13914728682170546,
+     "ci95": [
+      0.0,
+      0.31257454729461076
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.caller_identification.name": {
+    "existing_contract_score": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   },
+   "hook_phase.qualification.question": {
+    "existing_contract_score": {
+     "value": -0.011517387901151865,
+     "ci95": [
+      -0.04289551546883741,
+      0.01786346645681669
+     ],
+     "bootstrap_valid_rounds": 1000,
+     "bootstrap_undefined_rounds": 0
+    }
+   }
+  }
+ },
+ "usage": {
+  "no_examples": {
+   "study": {
+    "unique_model_responses": 327,
+    "recorded_usd": 0.6580438000000001,
+    "input_tokens": 1790579,
+    "output_tokens": 299928,
+    "native_thinking_tokens": 234540,
+    "mean_provider_seconds_per_response": 5.351011535168196,
+    "p95_provider_seconds_per_response": 9.690933,
+    "logical_stages": 320,
+    "accepted_stages": 320,
+    "failed_stages": 0,
+    "repair_requests": 7,
+    "failure_reasons": {}
+   },
+   "arms": {
+    "single": {
+     "unique_model_responses": 82,
+     "recorded_usd": 0.1641038,
+     "input_tokens": 439234,
+     "output_tokens": 76257,
+     "native_thinking_tokens": 59982,
+     "mean_provider_seconds_per_response": 5.432573524390244,
+     "p95_provider_seconds_per_response": 9.307736,
+     "logical_stages": 80,
+     "accepted_stages": 80,
+     "failed_stages": 0,
+     "repair_requests": 2,
+     "failure_reasons": {}
+    },
+    "MAS": {
+     "unique_model_responses": 245,
+     "recorded_usd": 0.4896878,
+     "input_tokens": 1350244,
+     "output_tokens": 219639,
+     "native_thinking_tokens": 170679,
+     "mean_provider_seconds_per_response": 5.2343597428571425,
+     "p95_provider_seconds_per_response": 9.523046,
+     "logical_stages": 240,
+     "accepted_stages": 240,
+     "failed_stages": 0,
+     "repair_requests": 5,
+     "failure_reasons": {}
+    },
+    "vote3": {
+     "unique_model_responses": 247,
+     "recorded_usd": 0.49708220000000003,
+     "input_tokens": 1323981,
+     "output_tokens": 232286,
+     "native_thinking_tokens": 183179,
+     "mean_provider_seconds_per_response": 5.489781165991903,
+     "p95_provider_seconds_per_response": 10.128363,
+     "logical_stages": 240,
+     "accepted_stages": 240,
+     "failed_stages": 0,
+     "repair_requests": 7,
+     "failure_reasons": {}
+    }
+   }
+  },
+  "shared_8_examples": {
+   "study": {
+    "unique_model_responses": 324,
+    "recorded_usd": 0.8594200000000001,
+    "input_tokens": 2778235,
+    "output_tokens": 303773,
+    "native_thinking_tokens": 239347,
+    "mean_provider_seconds_per_response": 5.570146302469136,
+    "p95_provider_seconds_per_response": 9.550313,
+    "logical_stages": 320,
+    "accepted_stages": 320,
+    "failed_stages": 0,
+    "repair_requests": 4,
+    "failure_reasons": {}
+   },
+   "arms": {
+    "single": {
+     "unique_model_responses": 82,
+     "recorded_usd": 0.21968880000000002,
+     "input_tokens": 692549,
+     "output_tokens": 81179,
+     "native_thinking_tokens": 64978,
+     "mean_provider_seconds_per_response": 5.887990951219512,
+     "p95_provider_seconds_per_response": 9.897055,
+     "logical_stages": 80,
+     "accepted_stages": 80,
+     "failed_stages": 0,
+     "repair_requests": 2,
+     "failure_reasons": {}
+    },
+    "MAS": {
+     "unique_model_responses": 244,
+     "recorded_usd": 0.6473988,
+     "input_tokens": 2103164,
+     "output_tokens": 226766,
+     "native_thinking_tokens": 178137,
+     "mean_provider_seconds_per_response": 5.508548147540983,
+     "p95_provider_seconds_per_response": 9.580975,
+     "logical_stages": 240,
+     "accepted_stages": 240,
+     "failed_stages": 0,
+     "repair_requests": 4,
+     "failure_reasons": {}
+    },
+    "vote3": {
+     "unique_model_responses": 244,
+     "recorded_usd": 0.6496448,
+     "input_tokens": 2062429,
+     "output_tokens": 237159,
+     "native_thinking_tokens": 188916,
+     "mean_provider_seconds_per_response": 5.787409631147541,
+     "p95_provider_seconds_per_response": 9.550313,
+     "logical_stages": 240,
+     "accepted_stages": 240,
+     "failed_stages": 0,
+     "repair_requests": 4,
+     "failure_reasons": {}
+    }
+   }
+  }
+ },
+ "merge_fallback_calls": {
+  "no_examples": {},
+  "shared_8_examples": {}
+ },
+ "vote_no_majority_base_retention_counts": {
+  "no_examples": {
+   "category": 1,
+   "hook_phase.consent": 0
+  },
+  "shared_8_examples": {
+   "category": 0,
+   "hook_phase.consent": 0
+  }
+ },
+ "demonstration_text_overlap_audit": {
+  "full_two_speaker_exact_matches": [],
+  "caller_only_exact_matches": [],
+  "note": "Case-folded, whitespace-normalized text; IDs/turn-index numbers ignored. Absence of exact matches does not establish campaign independence."
+ },
+ "actual_unique_study_usd": 1.5174638000000003,
+ "preflight_usd": 0.0002094,
+ "total_new_recorded_usd": 1.5176732000000002,
+ "interleaved_wall_seconds": 1054.882368291961,
+ "guard": {
+  "project_id": "6d3937f7af584645ac5b8931b45d0959",
+  "tpm": 750000,
+  "budget": 100.0,
+  "spent": 54.95209620000001,
+  "base_spent": 53.434632400000005,
+  "recorded_request_cost": 1.5174638000000011,
+  "entries": [
+   {
+    "id": "7194be4e461348369585cab3572bef6f",
+    "status": "complete",
+    "time": 1796185911.077384,
+    "tokens": 13195,
+    "reserved_usd": 0.043607,
+    "actual_usd": 0.0038133999999999998,
+    "network_seconds": 9.272319416049868
+   },
+   {
+    "id": "0cf6790a1f114f079f23c7bfe1f0d852",
+    "status": "complete",
+    "time": 1796185913.8738492,
+    "tokens": 11310,
+    "reserved_usd": 0.0418896,
+    "actual_usd": 0.0037012,
+    "network_seconds": 10.320944292005152
+   },
+   {
+    "id": "5bc4f4e8ab444236a9a4a02c1cdd77d3",
+    "status": "complete",
+    "time": 1796185910.819468,
+    "tokens": 8113,
+    "reserved_usd": 0.0401324,
+    "actual_usd": 0.0022834,
+    "network_seconds": 5.431575083988719
+   },
+   {
+    "id": "d3d9fff6bfff4b0fa692845be71fb30d",
+    "status": "complete",
+    "time": 1796185915.939523,
+    "tokens": 8105,
+    "reserved_usd": 0.040125,
+    "actual_usd": 0.0022834,
+    "network_seconds": 5.107330625061877
+   },
+   {
+    "id": "68d6aacee915498e9b6d7f3059e809c1",
+    "status": "complete",
+    "time": 1796185918.245334,
+    "tokens": 11591,
+    "reserved_usd": 0.0425812,
+    "actual_usd": 0.0032726,
+    "network_seconds": 7.142304040957242
+   },
+   {
+    "id": "3b06ab0d1a3b40ee827623fbd384decb",
+    "status": "complete",
+    "time": 1796185915.914926,
+    "tokens": 8407,
+    "reserved_usd": 0.0406178,
+    "actual_usd": 0.0022462000000000003,
+    "network_seconds": 4.808569208020344
+   },
+   {
+    "id": "64dd8cf502424150b8d69302bc37736c",
+    "status": "complete",
+    "time": 1796185921.062091,
+    "tokens": 10607,
+    "reserved_usd": 0.041882199999999994,
+    "actual_usd": 0.0030062,
+    "network_seconds": 7.173691333038732
+   },
+   {
+    "id": "54f58a8ccee642be8c0c95de0acb018d",
+    "status": "complete",
+    "time": 1796185921.541872,
+    "tokens": 8773,
+    "reserved_usd": 0.0406108,
+    "actual_usd": 0.0024858000000000002,
+    "network_seconds": 5.591261666966602
+   },
+   {
+    "id": "a0ad209c8c1341a4ba88c8baa4d67364",
+    "status": "complete",
+    "time": 1796185925.547047,
+    "tokens": 8473,
+    "reserved_usd": 0.039932800000000004,
+    "actual_usd": 0.0027386,
+    "network_seconds": 9.54765987501014
+   },
+   {
+    "id": "87b0fb88ad2a400ca38037b71da769dd",
+    "status": "complete",
+    "time": 1796185923.990348,
+    "tokens": 11287,
+    "reserved_usd": 0.042588,
+    "actual_usd": 0.0029638000000000004,
+    "network_seconds": 5.73224216606468
+   },
+   {
+    "id": "61df6ed767b04d6989d136f834df479b",
+    "status": "complete",
+    "time": 1796185928.5185401,
+    "tokens": 11495,
+    "reserved_usd": 0.0423858,
+    "actual_usd": 0.003415,
+    "network_seconds": 7.436125166947022
+   },
+   {
+    "id": "968e76a23a3c402c89d25d3187e1b51a",
+    "status": "complete",
+    "time": 1796185930.79097,
+    "tokens": 11768,
+    "reserved_usd": 0.042395800000000004,
+    "actual_usd": 0.003532,
+    "network_seconds": 9.203381416969933
+   },
+   {
+    "id": "256d2cbb3ead4f6da6ccc8a25f42ecce",
+    "status": "complete",
+    "time": 1796185929.86006,
+    "tokens": 11254,
+    "reserved_usd": 0.042580599999999996,
+    "actual_usd": 0.0029388,
+    "network_seconds": 5.854510874953121
+   },
+   {
+    "id": "ee790463072c42da9d9e811797f93aa7",
+    "status": "complete",
+    "time": 1796185936.449549,
+    "tokens": 8913,
+    "reserved_usd": 0.0402142,
+    "actual_usd": 0.002909,
+    "network_seconds": 7.9040069580078125
+   },
+   {
+    "id": "767a795e2e5e48cf9ab46edef7ccebe7",
+    "status": "complete",
+    "time": 1796185933.94607,
+    "tokens": 9061,
+    "reserved_usd": 0.041039599999999996,
+    "actual_usd": 0.0025114,
+    "network_seconds": 5.344218667014502
+   },
+   {
+    "id": "e03e1a67ffbe49bc872e0c16db0a8917",
+    "status": "complete",
+    "time": 1796185935.109956,
+    "tokens": 11804,
+    "reserved_usd": 0.0430666,
+    "actual_usd": 0.0030272000000000003,
+    "network_seconds": 5.233575916965492
+   },
+   {
+    "id": "f93e196b818349e89312287be6da398c",
+    "status": "complete",
+    "time": 1796185941.062439,
+    "tokens": 12005,
+    "reserved_usd": 0.0423884,
+    "actual_usd": 0.003777,
+    "network_seconds": 10.254162000026554
+   },
+   {
+    "id": "f9a8d984a8de4dbaaa1ef18d14fecd11",
+    "status": "complete",
+    "time": 1796185940.618138,
+    "tokens": 13031,
+    "reserved_usd": 0.0440798,
+    "actual_usd": 0.0031942000000000003,
+    "network_seconds": 5.435491707990877
+   },
+   {
+    "id": "7a28f5e036324c58a4711c1073da8dce",
+    "status": "complete",
+    "time": 1796185942.2956412,
+    "tokens": 12139,
+    "reserved_usd": 0.0434892,
+    "actual_usd": 0.0031038000000000003,
+    "network_seconds": 5.834682374959812
+   },
+   {
+    "id": "9288d2839a0e4bd7af9638475424ed62",
+    "status": "complete",
+    "time": 1796185951.1332328,
+    "tokens": 9637,
+    "reserved_usd": 0.040411800000000005,
+    "actual_usd": 0.0034506000000000003,
+    "network_seconds": 10.457093124976382
+   },
+   {
+    "id": "37b64754a5cb4358bbd13e78e16a40b3",
+    "status": "complete",
+    "time": 1796185949.306421,
+    "tokens": 12244,
+    "reserved_usd": 0.0428796,
+    "actual_usd": 0.0035528,
+    "network_seconds": 8.22972962493077
+   },
+   {
+    "id": "24466c46b5e14d8bbf86d267bfa20647",
+    "status": "complete",
+    "time": 1796185948.643303,
+    "tokens": 12567,
+    "reserved_usd": 0.0436446,
+    "actual_usd": 0.0032926,
+    "network_seconds": 6.2482992499135435
+   },
+   {
+    "id": "370ea78bb4aa4b80be75f1b3294beffc",
+    "status": "complete",
+    "time": 1796185957.940623,
+    "tokens": 16340,
+    "reserved_usd": 0.04607,
+    "actual_usd": 0.0044568,
+    "network_seconds": 9.211931125028059
+   },
+   {
+    "id": "b2f5b37536884521a83eb107760b5310",
+    "status": "complete",
+    "time": 1796185966.6096158,
+    "tokens": 16215,
+    "reserved_usd": 0.046062599999999995,
+    "actual_usd": 0.0043398,
+    "network_seconds": 8.64923441701103
+   },
+   {
+    "id": "37a6c3057786410b81c6ba76076c7a50",
+    "status": "complete",
+    "time": 1796185973.722101,
+    "tokens": 16493,
+    "reserved_usd": 0.0465184,
+    "actual_usd": 0.0041882,
+    "network_seconds": 7.0938116669422016
+   }
+  ],
+  "observations": [
+   {
+    "time": 1796185910.8194811,
+    "tokens": 313350
+   },
+   {
+    "time": 1796185911.0773911,
+    "tokens": 313200
+   },
+   {
+    "time": 1796185913.8738601,
+    "tokens": 317707
+   },
+   {
+    "time": 1796185915.914931,
+    "tokens": 297701
+   },
+   {
+    "time": 1796185915.9395268,
+    "tokens": 290414
+   },
+   {
+    "time": 1796185918.245337,
+    "tokens": 300885
+   },
+   {
+    "time": 1796185921.062101,
+    "tokens": 307426
+   },
+   {
+    "time": 1796185921.541882,
+    "tokens": 316335
+   },
+   {
+    "time": 1796185923.9903622,
+    "tokens": 323204
+   },
+   {
+    "time": 1796185925.5470562,
+    "tokens": 323602
+   },
+   {
+    "time": 1796185928.518548,
+    "tokens": 315246
+   },
+   {
+    "time": 1796185929.860068,
+    "tokens": 318947
+   },
+   {
+    "time": 1796185930.790978,
+    "tokens": 325327
+   },
+   {
+    "time": 1796185933.946079,
+    "tokens": 318898
+   },
+   {
+    "time": 1796185935.109968,
+    "tokens": 337609
+   },
+   {
+    "time": 1796185936.449555,
+    "tokens": 318750
+   },
+   {
+    "time": 1796185940.618145,
+    "tokens": 323432
+   },
+   {
+    "time": 1796185941.062446,
+    "tokens": 349962
+   },
+   {
+    "time": 1796185942.295647,
+    "tokens": 335952
+   },
+   {
+    "time": 1796185948.643311,
+    "tokens": 342309
+   },
+   {
+    "time": 1796185949.306429,
+    "tokens": 341200
+   },
+   {
+    "time": 1796185951.1332428,
+    "tokens": 331152
+   },
+   {
+    "time": 1796185957.9406369,
+    "tokens": 323106
+   },
+   {
+    "time": 1796185966.6096268,
+    "tokens": 300505
+   },
+   {
+    "time": 1796185973.72211,
+    "tokens": 277819
+   }
+  ],
+  "blocked": null,
+  "concurrency": 8,
+  "completed": 651,
+  "events": [
+   {
+    "time": 1796184919.020391,
+    "concurrency": 2,
+    "reason": "Conservative start"
+   },
+   {
+    "time": 1796184940.792896,
+    "concurrency": 3,
+    "reason": "Increase after observed low token pressure",
+    "completed": 8,
+    "provider_tokens": 45882
+   },
+   {
+    "time": 1796184954.632521,
+    "concurrency": 4,
+    "reason": "Increase after observed low token pressure",
+    "completed": 16,
+    "provider_tokens": 99416
+   },
+   {
+    "time": 1796184966.563812,
+    "concurrency": 6,
+    "reason": "Increase after observed low token pressure",
+    "completed": 24,
+    "provider_tokens": 154040
+   },
+   {
+    "time": 1796184982.1367779,
+    "concurrency": 8,
+    "reason": "Increase after observed low token pressure",
+    "completed": 40,
+    "provider_tokens": 263409
+   }
+  ],
+  "peak_inflight": 6,
+  "peak_admitted_tokens": 637490,
+  "peak_provider_tokens": 382113,
+  "HTTP_errors": 0,
+  "requests": 651,
+  "model_price_policy": {
+   "effort": "medium",
+   "model_prices_usd_per_million": {
+    "openai/gpt6_luna": {
+     "input": 0.19999999999999998,
+     "output": 1.0
+    }
+   }
+  }
+ },
+ "audit": {
+  "request_payloads_checked": 651,
+  "actual_shared_demo_requests": 324,
+  "actual_control_requests": 327,
+  "all_checks_passed": true,
+  "only_frozen_development_targets_sent": true,
+  "same_fixed_examples_in_all_treatment_roles": true,
+  "demonstrations_disjoint_from_evaluation_and_test": true,
+  "no_test_inference_or_scoring": true,
+  "no_new_human_labels": true,
+  "protected_test_artifacts_unchanged": true,
+  "design_sha256": "61c367d23cf9c1e913df758c9b5b65b60094f9feef2d4fae57496b22da2ce42f",
+  "analysis_script_sha256": "206eebc94ae58767ca33fc72fa76f82262b047b1fa07277ee468a2e127cc53e9",
+  "analysis_plan_sha256": "57bcf03e3a0fa870718131cc2a999f30f5ee9a74a5196c503788a510a58b0602"
+ },
+ "demonstration_bank_sha256": "ddb0e196417f46a1058dbe0d4948a19878a4490cb40694ac1194da6eefbc6036",
+ "demonstration_ids": [
+  "artifact_call_00479",
+  "artifact_call_00450",
+  "artifact_call_00918",
+  "artifact_call_00972",
+  "artifact_call_00854",
+  "artifact_call_01772",
+  "artifact_call_02021",
+  "artifact_call_01231"
+ ],
+ "reference_counts": {
+  "category": {
+   "telemarketing": 68,
+   "vishing_gov": 12
+  },
+  "consent": {
+   "no": 77,
+   "yes": 3
+  }
+ },
+ "bootstrap": {
+  "rounds": 1000,
+  "seed": 598,
+  "unit": "paired_whole_call",
+  "undefined_draws": "Skipped and counted explicitly. Balanced accuracy requires every full-sample reference class in the draw.",
+  "multiplicity_adjustment": false
+ },
+ "limits": "Reused development sample and one stochastic run per condition. Only 3 consent=yes references and two category reference classes; no claims about missing/rare classes. Demonstrations are existing released labels, not new adjudication. No bank/prompt tuning after results. Existing test outputs are preserved, not rescored. All locked fields retain inherited base output; vote ties and declared failures retain the common saved base as in prior experiments."
+}

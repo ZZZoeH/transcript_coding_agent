@@ -1,0 +1,35 @@
+{
+ "scope": "Existing development labels only; all evaluation and demonstration calls are disjoint from test. No new human annotations, raw HTTP envelopes or credentials.",
+ "files": {
+  "no_examples/single_predictions.json.gz": {
+   "sha256": "bde0af1164427e241abeec03142da4ddbb3c1a1ac580f9db15fe77569e1d2549",
+   "uncompressed_sha256": "b66d42630898ad6c51ca092cbfc4235df0e11d8fe16ff1551e3a4bc428ff66b8",
+   "calls": 80
+  },
+  "no_examples/MAS_predictions.json.gz": {
+   "sha256": "0899fbd2726c4dac4f429cf77d7efd7c13a891f7c91bf4282704785b25257e6a",
+   "uncompressed_sha256": "781ef90d433cda55655cb7919200b22edb353bdc0c868c24542505edee5b76d3",
+   "calls": 80
+  },
+  "no_examples/vote3_predictions.json.gz": {
+   "sha256": "dee0bf862a9607c033e8a0602052e41530519cd27a47d72c4ad7cfdeca9a1d58",
+   "uncompressed_sha256": "a411ad6a3ba7caf30ef7e2d8acd9d1c623cc190aa9103390233209d12e196e09",
+   "calls": 80
+  },
+  "shared_8_examples/single_predictions.json.gz": {
+   "sha256": "a0c183e1a7b6df6d804ba0b74172446f312fb103b4c78cdc72709c68fdfe0c28",
+   "uncompressed_sha256": "328c6584ee11dc582b845f28a1d8220626fed4bcc7a36fb2af51f1c2c0656255",
+   "calls": 80
+  },
+  "shared_8_examples/MAS_predictions.json.gz": {
+   "sha256": "4e3d9705dce2c2d4c172ae4c577218862ec8bfe8e1ea0c8fe04c3923b95159a6",
+   "uncompressed_sha256": "16b8931f81452c47c95697ad4d2b18f74fad8cf49c4188ab3c6d54b5314cb13b",
+   "calls": 80
+  },
+  "shared_8_examples/vote3_predictions.json.gz": {
+   "sha256": "364b6a87a6d1c52d10264c1e990d3c0c56c980930a556d32e10b89333281dd0e",
+   "uncompressed_sha256": "13a619de751575e13ebe6e3d5a71d666a74eacc4529e79948fc71abbd672af90",
+   "calls": 80
+  }
+ }
+}
